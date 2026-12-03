@@ -1,0 +1,41 @@
+产品图片配置说明（2026-12-03）
+
+32款产品各使用一张独立图片，图片文件内容均不重复。
+按当前产品的代表形态、结构、材料外观生成；同一产品可包含其不同结构示例。图片不能用于精确量取线径、孔径、过滤精度、锌层或性能；具体规格以产品参数及供货确认文件为准。
+网站保留已有AI生成示意标记，不将生成图片作为实物或本厂照片。
+本次仅修改产品图片字段，同步草稿、发布内容、三语页面和部署ZIP。未改功能、布局、产品参数、分类图片、应用场景图片或工厂图片区。
+生成提示词见images/generated/individual/PROMPTS.txt及generation-log.json；部分早期素材记录为提示内容摘要。
+
+产品对应文件：
+GW-001 | 热镀锌丝 | images/generated/individual/GW-001.png
+GW-002 | 电镀锌丝 | images/generated/individual/GW-002.png
+GW-003 | 高锌层镀锌丝 | images/generated/individual/GW-003.png
+GW-004 | 软态镀锌绑扎丝 | images/generated/individual/GW-004.png
+GW-005 | 硬态镀锌丝 | images/generated/individual/GW-005.png
+GW-006 | 小盘镀锌丝 | images/generated/individual/GW-006.png
+GW-007 | 大盘镀锌丝 | images/generated/individual/GW-007.png
+GW-008 | 轴装镀锌丝 | images/generated/individual/GW-008.png
+GW-009 | 镀锌截断丝 | images/generated/individual/GW-009.png
+GW-010 | 镀锌 U 型丝 | images/generated/individual/GW-010.png
+GW-011 | 镀锌环扣丝 | images/generated/individual/GW-011.png
+GW-012 | 编网用镀锌丝 | images/generated/individual/GW-012.png
+FT-001 | 不锈钢编织过滤网 | images/generated/individual/FT-001.png
+FT-002 | 席型过滤网 | images/generated/individual/FT-002.png
+FT-003 | 多层金属烧结网 | images/generated/individual/FT-003.png
+FT-004 | 金属纤维烧结毡 | images/generated/individual/FT-004.png
+FT-005 | 金属折波滤芯 | images/generated/individual/FT-005.png
+FT-006 | 楔形丝筛管与筛板 | images/generated/individual/FT-006.png
+FT-007 | 石油振动筛网 | images/generated/individual/FT-007.png
+FT-008 | 过滤网片、滤筒与网篮 | images/generated/individual/FT-008.png
+CF-001 | 异形切片与包边过滤网 | images/generated/individual/CF-001.png
+CF-002 | 过滤帽与过滤杯 | images/generated/individual/CF-002.png
+CF-003 | 锥形过滤网与滤篮 | images/generated/individual/CF-003.png
+CF-004 | 过滤筒与定制滤芯 | images/generated/individual/CF-004.png
+CF-005 | 楔形丝筛分组件 | images/generated/individual/CF-005.png
+CF-006 | 丝网除沫器 | images/generated/individual/CF-006.png
+MX-001 | 金属编织网 | images/generated/individual/MX-001.png
+MX-002 | 焊接网与网片 | images/generated/individual/MX-002.png
+MX-003 | 钢板网 | images/generated/individual/MX-003.png
+MX-004 | 冲孔金属板网 | images/generated/individual/MX-004.png
+MX-005 | 金属围栏与防护网 | images/generated/individual/MX-005.png
+MX-006 | 金属丝网定制加工 | images/generated/individual/MX-006.png

@@ -1,4 +1,12 @@
-Generation paused at user request on 2026-12-03. These previously saved candidates are not used by the website.
+Generation resumed at user request on 2026-12-03. These images are individual product illustrations now assigned to the website.
 GW-001.png: Photorealistic studio product illustration, single large horizontal coil of hot-dip galvanized wire, matte silver zinc surface, three ties, cool gray background, no text or logo.
 GW-002.png: Photorealistic studio product illustration, two tidy small coils of electro-galvanized fine bright steel wire, cool gray background, no text or logo.
 AI-generated illustrations, not actual company product photographs. Descriptions above summarize the generation subjects.
+
+Previously generated candidates reused for their matching product:
+GW-003.png: Thick heavy-zinc-coated steel wire coil, crystalline zinc texture.
+GW-004.png: Loose soft galvanized binding wire coil with curved free end.
+GW-005.png: Rigid galvanized wire coil alongside straight wire samples.
+GW-006.png: Three small galvanized wire coils.
+GW-007.png: Large industrial galvanized wire coil on a small wooden pallet.
+New per-product prompts and source file paths are logged in generation-log.json as generation finishes.

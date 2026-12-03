@@ -104,7 +104,7 @@
         "en": "Hot-dip galvanizing; select diameter, coating and temper.",
         "ru": "Горячее цинкование; подбор диаметра, покрытия и состояния."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-001.png",
       "specs": {
         "basis": {
           "label": {
@@ -289,7 +289,7 @@
         "en": "Electro-galvanizing; select for surface and service conditions.",
         "ru": "Электролитическое цинкование; подбор по поверхности и условиям применения."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-002.png",
       "specs": {
         "basis": {
           "label": {
@@ -474,7 +474,7 @@
         "en": "For heavier zinc coatings; coating specification confirmed per order.",
         "ru": "Для усиленного цинкового покрытия; параметры согласуются по заказу."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-003.png",
       "specs": {
         "basis": {
           "label": {
@@ -659,7 +659,7 @@
         "en": "For tying; confirm flexibility and handling requirements.",
         "ru": "Для вязки; уточняются гибкость и требования применения."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-004.png",
       "specs": {
         "basis": {
           "label": {
@@ -844,7 +844,7 @@
         "en": "For forming and mesh; confirm strength and temper.",
         "ru": "Для формования и сеток; уточняются прочность и состояние."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-005.png",
       "specs": {
         "basis": {
           "label": {
@@ -1029,7 +1029,7 @@
         "en": "Small-coil format for site handling and repacking.",
         "ru": "Малые бухты для работ на объекте и расфасовки."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-006.png",
       "specs": {
         "basis": {
           "label": {
@@ -1214,7 +1214,7 @@
         "en": "Large coils; weight and diameters matched to equipment.",
         "ru": "Большие бухты; масса и диаметры под оборудование."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-007.png",
       "specs": {
         "basis": {
           "label": {
@@ -1399,7 +1399,7 @@
         "en": "Spooled delivery; spool size and winding matched to equipment.",
         "ru": "Поставка на катушках; размеры и намотка под оборудование."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-008.png",
       "specs": {
         "basis": {
           "label": {
@@ -1584,7 +1584,7 @@
         "en": "Straight cut lengths; specify length, tolerance and packaging.",
         "ru": "Прямые отрезки; укажите длину, допуск и упаковку."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-009.png",
       "specs": {
         "basis": {
           "label": {
@@ -1769,7 +1769,7 @@
         "en": "U-shaped wire; confirm leg length, bend dimensions and packaging.",
         "ru": "U-образная проволока; длина плеч, изгиб и упаковка по запросу."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-010.png",
       "specs": {
         "basis": {
           "label": {
@@ -1954,7 +1954,7 @@
         "en": "Loop ties; single/double loops and dimensions per order.",
         "ru": "Вязальная проволока с одной или двумя петлями; размеры по заказу."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-011.png",
       "specs": {
         "basis": {
           "label": {
@@ -2139,7 +2139,7 @@
         "en": "For mesh production; match wire to weaving or welding.",
         "ru": "Для производства сеток; подбор под плетение или сварку."
       },
-      "image": "",
+      "image": "images/generated/individual/GW-012.png",
       "specs": {
         "basis": {
           "label": {
@@ -2324,7 +2324,7 @@
         "en": "Woven filter media selected by material, wire and aperture.",
         "ru": "Тканый фильтроматериал: материал, проволока и ячейка."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-001.png",
       "specs": {
         "basis": {
           "label": {
@@ -2485,7 +2485,7 @@
         "en": "Dutch-weave media selected by weave and filtration needs.",
         "ru": "Голландское плетение по структуре и требованиям фильтрации."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-002.png",
       "specs": {
         "basis": {
           "label": {
@@ -2646,7 +2646,7 @@
         "en": "Multilayer sintered mesh; specify layers and filtration needs.",
         "ru": "Многослойная спечённая сетка; слои и требования фильтрации."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-003.png",
       "specs": {
         "basis": {
           "label": {
@@ -2807,7 +2807,7 @@
         "en": "Metal-fiber media selected for fluid, temperature and cleaning.",
         "ru": "Металловолокнистый материал по среде, температуре и очистке."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-004.png",
       "specs": {
         "basis": {
           "label": {
@@ -2968,7 +2968,7 @@
         "en": "Pleated metal elements selected by connection, flow and pressure drop.",
         "ru": "Гофрированные металлические элементы по соединению, расходу и перепаду давления."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-005.png",
       "specs": {
         "basis": {
           "label": {
@@ -3129,7 +3129,7 @@
         "en": "Wedge-wire tubes and panels; specify slot, flow and size.",
         "ru": "Щелевые трубы и панели; щель, поток и размеры."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-006.png",
       "specs": {
         "basis": {
           "label": {
@@ -3290,7 +3290,7 @@
         "en": "Drilling-fluid screens matched to shaker model and separation needs.",
         "ru": "Сита для буровых растворов под модель вибросита и требования разделения."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-007.png",
       "specs": {
         "basis": {
           "label": {
@@ -3451,7 +3451,7 @@
         "en": "Common filter discs, cylinders and baskets by size and connection.",
         "ru": "Типовые диски, цилиндры и корзины по размеру и соединению."
       },
-      "image": "images/generated/filtration-family.png",
+      "image": "images/generated/individual/FT-008.png",
       "specs": {
         "basis": {
           "label": {
@@ -3612,7 +3612,7 @@
         "en": "Custom outlines, rims and multilayer packs from drawings.",
         "ru": "Контуры, ободки и многослойные пакеты по чертежам."
       },
-      "image": "",
+      "image": "images/generated/individual/CF-001.png",
       "specs": {
         "basis": {
           "label": {
@@ -3773,7 +3773,7 @@
         "en": "Custom cap, cup and flanged filters from drawings.",
         "ru": "Колпачки, чашки и фланцевые элементы по чертежам."
       },
-      "image": "",
+      "image": "images/generated/individual/CF-002.png",
       "specs": {
         "basis": {
           "label": {
@@ -3934,7 +3934,7 @@
         "en": "Custom conical screens, baskets and support structures.",
         "ru": "Конические сетки, корзины и опорные конструкции на заказ."
       },
-      "image": "",
+      "image": "images/generated/individual/CF-003.png",
       "specs": {
         "basis": {
           "label": {
@@ -4095,7 +4095,7 @@
         "en": "Filter assemblies tailored to equipment size, connections and end caps.",
         "ru": "Фильтрующие узлы под размеры оборудования, соединения и торцы."
       },
-      "image": "",
+      "image": "images/generated/individual/CF-004.png",
       "specs": {
         "basis": {
           "label": {
@@ -4256,7 +4256,7 @@
         "en": "Custom sieve bends, baskets and shaped screen assemblies.",
         "ru": "Дуговые сита, корзины и фигурные ситовые узлы по чертежам."
       },
-      "image": "",
+      "image": "images/generated/individual/CF-005.png",
       "specs": {
         "basis": {
           "label": {
@@ -4417,7 +4417,7 @@
         "en": "Demister pads specified by tower duty and installation size.",
         "ru": "Сетчатые каплеуловители по режиму колонны и монтажным размерам."
       },
-      "image": "",
+      "image": "images/generated/individual/CF-006.png",
       "specs": {
         "basis": {
           "label": {
@@ -4578,7 +4578,7 @@
         "en": "General woven metal mesh by material, aperture and size.",
         "ru": "Тканая металлическая сетка по материалу, ячейке и размерам."
       },
-      "image": "images/generated/metal-mesh-family.png",
+      "image": "images/generated/individual/MX-001.png",
       "specs": {
         "basis": {
           "label": {
@@ -4715,7 +4715,7 @@
         "en": "Welded rolls and panels by wire diameter, aperture and finish.",
         "ru": "Сварные рулоны и панели по диаметру, ячейке и покрытию."
       },
-      "image": "images/generated/metal-mesh-family.png",
+      "image": "images/generated/individual/MX-002.png",
       "specs": {
         "basis": {
           "label": {
@@ -4852,7 +4852,7 @@
         "en": "Slit-and-expanded metal specified by thickness and aperture.",
         "ru": "Просечно-вытяжной металл по толщине и ячейке."
       },
-      "image": "images/generated/metal-mesh-family.png",
+      "image": "images/generated/individual/MX-003.png",
       "specs": {
         "basis": {
           "label": {
@@ -4989,7 +4989,7 @@
         "en": "Perforated sheet specified by hole pattern, diameter and thickness.",
         "ru": "Перфорированный лист по форме, диаметру отверстий и толщине."
       },
-      "image": "images/generated/metal-mesh-family.png",
+      "image": "images/generated/individual/MX-004.png",
       "specs": {
         "basis": {
           "label": {
@@ -5126,7 +5126,7 @@
         "en": "Fencing and guards by site dimensions and installation needs.",
         "ru": "Ограждения и защитные сетки по размерам объекта и монтажу."
       },
-      "image": "images/generated/metal-mesh-family.png",
+      "image": "images/generated/individual/MX-005.png",
       "specs": {
         "basis": {
           "label": {
@@ -5263,7 +5263,7 @@
         "en": "General mesh cutting, bending and assembly from drawings.",
         "ru": "Раскрой, гибка и сборка сетки общего назначения по чертежам."
       },
-      "image": "images/generated/metal-mesh-family.png",
+      "image": "images/generated/individual/MX-006.png",
       "specs": {
         "basis": {
           "label": {
