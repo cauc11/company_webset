@@ -9,9 +9,9 @@
     "email": "123123132@163.com",
     "phone": "+86158918918918",
     "heroTitle": {
-      "zh": "自有镀锌丝工厂\n专注金属丝与工业过滤",
-      "en": "Our wire factory.\nYour industrial connection.",
-      "ru": "Собственное производство проволоки.\nРешения для промышленности."
+      "zh": "镀锌丝生产\n工业过滤与金属丝网",
+      "en": "Galvanized wire manufacturing\nIndustrial filtration & metal mesh",
+      "ru": "Производство оцинкованной проволоки\nПромышленная фильтрация и металлические сетки"
     },
     "heroText": {
       "zh": "以镀锌丝为核心，连接石油化工过滤、工业筛分与金属丝网需求。从使用场景出发，与我们确认合适的材料和规格。",
@@ -1811,9 +1811,9 @@
       "id": "filtration-applications",
       "type": "applications",
       "title": {
-        "zh": "从工况出发，选择过滤方案",
-        "en": "Start with the process",
-        "ru": "Подбор под рабочие условия"
+        "zh": "石油化工与工业过滤",
+        "en": "Petrochemical & industrial filtration",
+        "ru": "Фильтрация для нефтехимии и промышленности"
       },
       "description": {
         "zh": "请提供介质、温度、压力、流量和目标过滤要求，避免仅凭目数选型。",
@@ -1827,8 +1827,8 @@
         {
           "id": "petrochemical",
           "title": {
-            "zh": "石油化工工艺过滤",
-            "en": "Petrochemical process filtration",
+            "zh": "石油化工过滤",
+            "en": "Petrochemical filtration",
             "ru": "Фильтрация в нефтехимии"
           },
           "description": {
@@ -1863,9 +1863,9 @@
         {
           "id": "industrial",
           "title": {
-            "zh": "工业液体过滤与分离",
-            "en": "Industrial liquid filtration",
-            "ru": "Фильтрация промышленных жидкостей"
+            "zh": "工业用水与循环液过滤",
+            "en": "Process water & circulating fluids",
+            "ru": "Фильтрация технологической воды и циркуляционных жидкостей"
           },
           "description": {
             "zh": "覆盖工艺用水、循环介质与设备配套，结合清洗方式讨论选型。",
@@ -1885,9 +1885,9 @@
       "id": "wire-applications",
       "type": "applications",
       "title": {
-        "zh": "镀锌丝，连接实际用途",
-        "en": "Wire for real applications",
-        "ru": "Проволока для ваших задач"
+        "zh": "镀锌丝的主要用途",
+        "en": "Galvanized wire applications",
+        "ru": "Применение оцинкованной проволоки"
       },
       "description": {
         "zh": "从镀层到交付形式，把需求说清楚。",
@@ -1901,9 +1901,9 @@
         {
           "id": "binding",
           "title": {
-            "zh": "建筑与包装绑扎",
-            "en": "Construction & packing ties",
-            "ru": "Строительная вязка и упаковка"
+            "zh": "建筑绑扎与包装捆扎",
+            "en": "Construction & packaging ties",
+            "ru": "Вязка в строительстве и обвязка упаковки"
           },
           "description": {
             "zh": "按柔韧性、长度及操作方式选择盘丝、截断丝或环扣丝。",
@@ -1939,9 +1939,9 @@
         {
           "id": "processing",
           "title": {
-            "zh": "编网与连续加工",
-            "en": "Mesh & continuous processing",
-            "ru": "Сетки и непрерывная обработка"
+            "zh": "编网与线材加工",
+            "en": "Mesh making & wire processing",
+            "ru": "Изготовление сеток и обработка проволоки"
           },
           "description": {
             "zh": "提供设备放线要求，沟通丝径一致性、盘重与轴装形式。",
@@ -1961,9 +1961,9 @@
       "id": "factory",
       "type": "quality",
       "title": {
-        "zh": "自己的镀锌丝工厂",
-        "en": "Our own galvanized wire factory",
-        "ru": "Собственное производство оцинкованной проволоки"
+        "zh": "走进我们的工厂",
+        "en": "Inside our factory",
+        "ru": "Наше производство"
       },
       "description": {
         "zh": "工厂实景位置已预留。具体设备、检验项目与交付能力按实际资料补充。",
@@ -1977,9 +1977,9 @@
         {
           "id": "factory-floor",
           "title": {
-            "zh": "生产现场",
-            "en": "Production floor",
-            "ru": "Производственный участок"
+            "zh": "生产车间",
+            "en": "Production workshop",
+            "ru": "Производственный цех"
           },
           "description": {
             "zh": "展示自有镀锌丝工厂的真实车间与生产环节，照片待补充。",
@@ -1992,9 +1992,9 @@
         {
           "id": "inspection",
           "title": {
-            "zh": "规格与检验",
-            "en": "Specification & inspection",
-            "ru": "Параметры и контроль"
+            "zh": "质量检验",
+            "en": "Quality inspection",
+            "ru": "Контроль качества"
           },
           "description": {
             "zh": "围绕丝径、镀层和力学要求沟通检验项目，资料待补充。",
@@ -2007,9 +2007,9 @@
         {
           "id": "delivery",
           "title": {
-            "zh": "包装与交付",
-            "en": "Packaging & delivery",
-            "ru": "Упаковка и поставка"
+            "zh": "包装发货",
+            "en": "Packing & shipping",
+            "ru": "Упаковка и отгрузка"
           },
           "description": {
             "zh": "盘卷、轴装及成形包装按订单确认，实物包装照片待补充。",
