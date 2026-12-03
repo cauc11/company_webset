@@ -2,7 +2,7 @@
   "version": 1,
   "site": {
     "brand": {
-      "zh": "918918918",
+      "zh": "天津健美时代金属新材料有限公司",
       "en": "",
       "ru": ""
     },
@@ -5566,9 +5566,9 @@
         "ru": "Наше производство"
       },
       "description": {
-        "zh": "工厂实景位置已预留。具体设备、检验项目与交付能力按实际资料补充。",
-        "en": "Spaces reserved for real factory photographs. Equipment, inspection and delivery information will be completed with verified details.",
-        "ru": "Места для реальных фото цеха. Данные об оборудовании, контроле и поставках будут дополнены."
+        "zh": "从车间到收线，再到整装待发，看看线材在这里的日常。以下为依据本厂实拍创作的插画，人物与部分场景经过艺术化处理。",
+        "en": "From the workshop to winding and packing: a look at everyday wire production. Illustrations based on our factory photographs; people and some details are artistic adaptations.",
+        "ru": "От цеха до намотки и упаковки: повседневная работа с проволокой. Иллюстрации по фотографиям нашего производства; персонажи и отдельные детали художественно переработаны."
       },
       "visible": true,
       "columns": 3,
@@ -5577,47 +5577,47 @@
         {
           "id": "factory-floor",
           "title": {
-            "zh": "生产车间",
-            "en": "Production workshop",
-            "ru": "Производственный цех"
+            "zh": "走进生产车间",
+            "en": "Inside the workshop",
+            "ru": "В производственном цехе"
           },
           "description": {
-            "zh": "展示自有镀锌丝工厂的真实车间与生产环节，照片待补充。",
-            "en": "Real workshop and production-stage photographs to be added.",
-            "ru": "Реальные фото цеха и этапов производства будут добавлены."
+            "zh": "沿着车间走一走，认识我们的线材加工设备与生产环境。",
+            "en": "Take a look around our wire-processing equipment and workshop.",
+            "ru": "Познакомьтесь с оборудованием для обработки проволоки и нашим цехом."
           },
           "productIds": [],
-          "image": ""
+          "image": "images/factory-illustrations/factory-floor.png"
         },
         {
           "id": "inspection",
           "title": {
-            "zh": "质量检验",
-            "en": "Quality inspection",
-            "ru": "Контроль качества"
+            "zh": "一轴好丝，细心收整",
+            "en": "Carefully wound, reel by reel",
+            "ru": "Аккуратная намотка каждой катушки"
           },
           "description": {
-            "zh": "围绕丝径、镀层和力学要求沟通检验项目，资料待补充。",
-            "en": "Discuss inspection requirements for diameter, coating and mechanical properties. Documentation to follow.",
-            "ru": "Контроль диаметра, покрытия и механических свойств; документы будут добавлены."
+            "zh": "从线材到轴装，关注排线与收整；丝径、轴型及包装要求可按订单沟通。",
+            "en": "From wire to reels, with attention to winding and handling. Discuss diameter, reel type and packaging for your order.",
+            "ru": "От проволоки к катушке — внимание к укладке и намотке. Диаметр, тип катушки и упаковку согласуем при заказе."
           },
           "productIds": [],
-          "image": ""
+          "image": "images/factory-illustrations/factory-winding.png"
         },
         {
           "id": "delivery",
           "title": {
-            "zh": "包装发货",
-            "en": "Packing & shipping",
-            "ru": "Упаковка и отгрузка"
+            "zh": "整装待发，交付有序",
+            "en": "Packed and ready for dispatch",
+            "ru": "Упаковано и готово к отправке"
           },
           "description": {
-            "zh": "盘卷、轴装及成形包装按订单确认，实物包装照片待补充。",
-            "en": "Coil, spool and formed-wire packaging confirmed per order. Actual packaging photographs to follow.",
-            "ru": "Упаковка бухт, катушек и изделий по заказу. Реальные фото будут добавлены."
+            "zh": "轴装、捆扎与托盘包装按订单确认，让备货与交接更清楚。",
+            "en": "Reels, strapping and pallet packing agreed for each order, with clear preparation and handover requirements.",
+            "ru": "Катушки, обвязка и паллетная упаковка согласуются по заказу для понятной подготовки и передачи груза."
           },
           "productIds": [],
-          "image": ""
+          "image": "images/factory-illustrations/factory-delivery.png"
         }
       ]
     }

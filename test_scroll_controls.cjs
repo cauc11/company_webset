@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+let observer,scroll,reduced=false;
+const el=()=>({attrs:{},events:{},children:[],setAttribute(k,v){this.attrs[k]=v},append(...v){this.children.push(...v)},addEventListener(k,f){this.events[k]=f}});
+const body=el();body.scrollHeight=2500;
+const document={body,documentElement:{lang:'zh-CN',scrollHeight:2500},getElementById:()=>null,createElement:el};
+vm.runInNewContext(fs.readFileSync('js/scroll-controls.js','utf8'),{document,window:{innerHeight:800,scrollTo:o=>scroll=o,matchMedia:()=>({matches:reduced})},MutationObserver:class{constructor(f){observer=f}observe(){}}});
+const panel=body.children[0],[top,bottom]=panel.children;
+assert.equal(top.attrs['aria-label'],'回到顶部');bottom.events.click();assert.equal(scroll.top,1700);assert.equal(scroll.behavior,'smooth');
+top.events.click();assert.equal(scroll.top,0);reduced=true;bottom.events.click();assert.equal(scroll.behavior,'instant');
+document.documentElement.lang='ru';observer();assert.equal(bottom.attrs['aria-label'],'Вниз');
+document.documentElement.lang='en';observer();assert.equal(top.attrs['aria-label'],'Back to top');
+console.log('PASS: top/bottom destinations, reduced motion, and live labels in three languages');

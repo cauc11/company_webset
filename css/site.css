@@ -37,3 +37,9 @@
 .detail{align-items:start}.detail .media{position:sticky;top:24px}.detail table{font-size:15px}.detail th{width:28%;vertical-align:top}
 @media(max-width:900px){.hero-new{padding:48px 0}.hero-grid{grid-template-columns:1fr;gap:32px}.hero-media{max-width:680px;width:100%}.hero-new h1{font-size:38px}.section-heading{display:block}.section-heading p{margin-top:16px}.detail .media{position:relative;top:auto}.content-section{padding:48px 0}}
 @media(max-width:560px){.hero-new h1{font-size:30px;letter-spacing:-.6px}.hero-new p{font-size:16px}.nav{min-height:80px}.card-body{padding:22px}.image-caption{font-size:11px}.detail{gap:28px}.detail h1{font-size:28px}}
+/* Floating page shortcuts: large touch targets and safe-area spacing. */
+.scroll-controls{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:900;display:flex;flex-direction:column;gap:8px}
+.scroll-controls button{width:46px;height:46px;border:1px solid #cbd9dc;border-radius:50%;background:#123c47;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #102f3826;display:grid;place-items:center}
+.scroll-controls button:hover{background:#206070}.scroll-controls button:focus-visible{outline:3px solid #e5ad44;outline-offset:3px}
+@media(max-width:560px){.scroll-controls{right:max(10px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}.scroll-controls button{width:44px;height:44px;font-size:22px}}
+@media print{.scroll-controls{display:none}}

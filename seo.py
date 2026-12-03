@@ -108,7 +108,7 @@ def build(data, translations):
             head+=f'<meta property="og:url" content="{esc(canonical)}">'
         if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
         head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title+" | "+brand)}"><meta property="og:description" content="{esc(description[:300])}">'
-        scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in (['i18n.js','content.js','seo-routes.js','site.js'] if legacy else ['localized.js']))
+        scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in (['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']))
         return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title+" | "+brand)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
     output={}
     for lang in LANGS:
