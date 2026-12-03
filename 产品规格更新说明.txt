@@ -1,0 +1,13 @@
+产品规格更新说明（2026-12-03）
+
+本次仅更新32款产品的规格内容，已同步草稿、发布内容、中英俄静态页面和部署ZIP。未更改网站功能、布局或询价表单；询价选项以现有产品规格文本展示。
+镀锌丝系列提供0.38–4.00 mm选型入口，并区分成形产品和高锌层产品的参考范围。锌层、强度、线径与加工工艺需联动确认，表中数值不是本厂实测或供货保证。
+过滤产品区分网孔、名义过滤要求、楔形丝缝隙、API筛号及除雾目标液滴尺寸，不互相换算。工作压力不是允许压差，所列温度和压力只是询价输入示例，不能作为耐温耐压额定值。未列规格通过图纸、样品和工况询价，不能穷尽所有可能组合。
+图片生成已按用户要求停止；先前复制到images/generated/individual的两张图片保留为待选素材，未替换任何页面图片。
+
+选型资料参考（用于理解规格字段，不代表本企业具备资料中厂家能力）：
+https://sidenor.gr/en/products-and-solutions/wire-products/galvanised-wire/
+https://www.georgantas.gr/en/products/wires/galvanized/common-soft.html
+https://www.gkd-group.com/wp-content/uploads/2024/11/brochure_wire_mesh_filters_polymer_filtration_gkd.pdf
+https://www.pall.com/content/dam/pall/chemicals-polymers/literature-library/non-gated/GDS110.pdf
+https://derrick.com/wp-content/uploads/2024/03/Derrick-Screen-Technology-Brochure_LR.pdf
