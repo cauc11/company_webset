@@ -1,0 +1,90 @@
+import copy
+import json
+import posixpath
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+from xml.etree import ElementTree as ET
+
+import seo
+
+ROOT=Path(__file__).resolve().parent
+
+class Page(HTMLParser):
+    def __init__(self,source):
+        super().__init__();self.links=[];self.anchors=[];self.text=[];self.lang='';self.feed(source)
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if tag=='link': self.links.append(attrs)
+        if tag=='a': self.anchors.append(attrs)
+        if tag=='html': self.lang=attrs['lang']
+    def handle_data(self,value): self.text.append(value)
+
+class SEOTests(unittest.TestCase):
+    def setUp(self):
+        self.data=json.loads((ROOT/'data/published.json').read_text(encoding='utf-8'))
+        self.data['site']['publicUrl']='https://example.org/company'
+        self.translations=json.loads((ROOT/'data/translations.json').read_text(encoding='utf-8'))
+        self.files=seo.build(self.data,self.translations)
+    def test_localized_pages_and_reciprocal_links(self):
+        localized=[name for name in self.files if name.split('/')[0] in seo.LANGS]
+        self.assertEqual(len(localized),3*(3+len(self.data['products'])+len(self.data['categories'])))
+        for name in localized:
+            page=Page(self.files[name]);lang=name.split('/')[0]
+            self.assertEqual(page.lang,lang)
+            canonical=[l['href'] for l in page.links if l.get('rel')=='canonical']
+            self.assertEqual(canonical,['https://example.org/company/'+name])
+            alternatives=[l for l in page.links if l.get('rel')=='alternate']
+            self.assertEqual({l['hreflang'] for l in alternatives},{'zh','en','ru','x-default'})
+            for alt in alternatives:
+                target=alt['href'].removeprefix('https://example.org/company/')
+                self.assertIn(target,self.files)
+                self.assertIn(canonical[0],self.files[target])
+            for link in page.anchors:
+                url=urlparse(link.get('href',''))
+                if not url.scheme and url.path:
+                    target=posixpath.normpath(posixpath.join(posixpath.dirname(name),url.path))
+                    self.assertIn(target,self.files,(name,target))
+            self.assertNotIn('name="robots" content="noindex',self.files[name])
+    def test_product_body_and_metadata_without_javascript(self):
+        for p in self.data['products']:
+            for lang in seo.LANGS:
+                source=self.files[lang+'/'+seo.filename('products'[:-1],p['id'])]
+                page=Page(source)
+                self.assertIn(seo.tr(p['name'],lang),''.join(page.text))
+                self.assertIn('<table>',source)
+                self.assertIn('name="description"',source)
+                self.assertNotIn('js/site.js',source)
+        self.data['products'][0]['name']['en']='<script>alert("x")</script>'
+        source=seo.build(self.data,self.translations)['en/'+seo.filename('product',self.data['products'][0]['id'])]
+        self.assertNotIn('<script>alert',source)
+        self.assertIn('&lt;script&gt;',source)
+    def test_sitemap_and_unconfigured_domain(self):
+        tree=ET.fromstring(self.files['sitemap.xml'])
+        urls=[el.text for el in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(len(urls),len(set(urls)))
+        self.assertEqual(len(urls),3*(3+len(self.data['products'])+len(self.data['categories'])))
+        self.assertIn('Sitemap: https://example.org/company/sitemap.xml',self.files['robots.txt'])
+        self.data['site']['publicUrl']=''
+        files=seo.build(self.data,self.translations)
+        self.assertNotIn('sitemap.xml',files)
+        self.assertIn('noindex,follow',files['en/index.html'])
+        self.assertNotIn('rel="canonical"',files['en/index.html'])
+    def test_deleted_product_and_old_sitemap_removed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'data').mkdir();(root/'data/translations.json').write_text(json.dumps(self.translations),encoding='utf-8')
+            seo.publish(root,self.data)
+            old=self.data['products'].pop();self.data['site']['publicUrl']=''
+            seo.publish(root,self.data)
+            self.assertFalse((root/'en'/seo.filename('product',old['id'])).exists())
+            self.assertFalse((root/'sitemap.xml').exists())
+    def test_safe_stable_paths_and_bad_domain(self):
+        self.assertNotEqual(seo.filename('product','A/B'),seo.filename('product','A-B'))
+        for identifier in ['../escape','中文编号','A/B']:
+            self.assertNotIn('/',seo.filename('product',identifier))
+        for bad in ['http://example.com','https://example.com/?x=1','https://u:p@example.com','https://example.com/#test']:
+            with self.assertRaises(ValueError): seo.base_url({'publicUrl':bad})
+
+if __name__=='__main__': unittest.main()

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Configure publicUrl and publish to generate sitemap.xml.

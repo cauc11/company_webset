@@ -1,0 +1,151 @@
+"""Local editing service. Python 3.9+, standard library only."""
+import json, os, secrets, threading, webbrowser, zipfile, io
+import re
+import seo
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+TOKEN = secrets.token_urlsafe(32)
+LOCK = threading.Lock()
+
+def atomic(path, content):
+    temp = path.with_suffix(path.suffix + '.tmp')
+    temp.write_text(content, encoding='utf-8')
+    os.replace(temp, path)
+
+def validate(data):
+    if not isinstance(data, dict): raise ValueError('备份必须是网站内容对象')
+    if data.get('version') != 1 or not isinstance(data.get('site'), dict):
+        raise ValueError('无效的网站数据')
+    if not isinstance(data['site'].get('publicUrl',''),str): raise ValueError('正式网站地址必须是文字')
+    seo.base_url(data['site'])
+    def translation(value):
+        if not isinstance(value,dict) or any(not isinstance(value.get(l),str) for l in ('zh','en','ru')): raise ValueError('三语字段必须包含中文、英文和俄文')
+    if not isinstance(data['site'].get('brand'),str): translation(data['site'].get('brand'))
+    for key in ('email','phone','heroImage'):
+        if not isinstance(data['site'].get(key),str): raise ValueError('企业信息字段缺失: '+key)
+    for key in ('heroTitle','heroText','about'): translation(data['site'].get(key))
+    for key in ('linkedin','telegram','facebook','instagram','youtube'):
+        value=data['site'].get(key,'')
+        if not isinstance(value,str): raise ValueError('联系方式必须为文字')
+        if value:
+            url=urlparse(value)
+            if url.scheme!='https' or not url.hostname or url.username or url.password or re.search(r'\s',value): raise ValueError(key+' 请填写有效 HTTPS 链接')
+    wa=data['site'].get('whatsapp','')
+    if not isinstance(wa,str): raise ValueError('WhatsApp 号码无效')
+    if wa and (not re.fullmatch(r'\+?[1-9][0-9 ()-]{5,24}',wa) or not re.fullmatch(r'[1-9]\d{6,14}',re.sub(r'[ ()+-]','',wa))): raise ValueError('WhatsApp 请填写带国家代码的电话号码')
+    for key in ('categories', 'products', 'sections'):
+        if not isinstance(data.get(key), list): raise ValueError('缺少列表: '+key)
+        if any(not isinstance(item,dict) or not isinstance(item.get('id'),str) for item in data[key]): raise ValueError('项目编号无效')
+        ids = [item['id'] for item in data[key]]
+        if len(ids) != len(set(ids)): raise ValueError('编号不能重复: '+key)
+    for c in data['categories']:
+        translation(c.get('title'));translation(c.get('description'))
+        if not isinstance(c.get('image'),str): raise ValueError('分类图片字段缺失')
+    categories = {c['id'] for c in data['categories']}
+    for p in data['products']:
+        if p['category'] not in categories: raise ValueError('产品分类不存在')
+        translation(p.get('name'))
+        if 'description' in p: translation(p['description'])
+        if not isinstance(p.get('image'),str): raise ValueError('产品图片字段缺失')
+        if not isinstance(p['specs'], dict): raise ValueError('规格格式错误')
+        for key,spec in p['specs'].items():
+            if not key or '.' in key or key in ('__proto__','constructor','prototype'): raise ValueError('规格字段名称无效')
+            if not isinstance(spec,dict): raise ValueError('规格格式错误')
+            if 'value' in spec: translation(spec.get('label'));translation(spec['value'])
+            else: translation(spec)
+    for s in data['sections']:
+        translation(s.get('title'));translation(s.get('description'))
+        if not isinstance(s.get('visible'),bool): raise ValueError('模块显示设置无效')
+        if s['type'] not in ('categories','applications','quality'): raise ValueError('模块类型错误')
+        if s['columns'] not in (1,2,3,4) or s['ratio'] not in ('4/3','1/1','16/9'): raise ValueError('布局参数错误')
+        if not isinstance(s['items'], list): raise ValueError('模块内容错误')
+        for item in s['items']:
+            if not isinstance(item,dict): raise ValueError('图文项目无效')
+            translation(item.get('title'));translation(item.get('description'))
+            if not isinstance(item.get('image'),str) or not isinstance(item.get('productIds'),list): raise ValueError('图文项目字段缺失')
+            if any(product_id not in {p['id'] for p in data['products']} for product_id in item['productIds']): raise ValueError('关联产品不存在')
+    def walk(value):
+        if isinstance(value, dict):
+            for k,v in value.items():
+                if k in ('image','heroImage') and v:
+                    if not isinstance(v,str) or not v.startswith('images/') or '..' in v or '\\' in v or any(c in v for c in '<>"\''): raise ValueError('图片路径无效')
+                walk(v)
+        elif isinstance(value,list):
+            for v in value: walk(v)
+    walk(data)
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
+    def end_headers(self):
+        self.send_header('Cache-Control','no-store')
+        self.send_header('X-Content-Type-Options','nosniff')
+        super().end_headers()
+    def reply(self, data, code=200):
+        body=json.dumps(data,ensure_ascii=False).encode()
+        self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(body)
+    def do_GET(self):
+        path=urlparse(self.path).path
+        if path=='/api/session': return self.reply({'token':TOKEN})
+        if path=='/api/draft': return self.reply(json.loads((ROOT/'data/draft.json').read_text(encoding='utf-8')))
+        if path=='/api/export':
+            buffer=io.BytesIO()
+            with LOCK, zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
+                published=json.loads((ROOT/'data/published.json').read_text(encoding='utf-8'))
+                generated=seo.publish(ROOT,published)
+                image_paths={published['site'].get('heroImage','')}
+                image_paths.update(p.get('image','') for p in published['products'])
+                image_paths.update(c.get('image','') for c in published['categories'])
+                image_paths.update(item.get('image','') for section in published['sections'] if section['visible'] for item in section['items'])
+                for name in sorted(image_paths-{''}):
+                    asset=(ROOT/name).resolve()
+                    if asset.is_relative_to((ROOT/'images').resolve()) and asset.is_file(): z.write(asset,name)
+                for folder in ('css','js','products'):
+                    for p in (ROOT/folder).rglob('*'):
+                        if p.is_file() and p.name!='admin.js' and p.relative_to(ROOT).as_posix() not in generated: z.write(p,p.relative_to(ROOT))
+                for name in generated: z.write(ROOT/name,name)
+                z.write(ROOT/'data/published.json','content-backup.json')
+            self.send_response(200);self.send_header('Content-Type','application/zip');self.send_header('Content-Disposition','attachment; filename="wire-portal.zip"');self.end_headers();self.wfile.write(buffer.getvalue());return
+        if path.startswith('/data/') or path.endswith(('.py','.cjs','.cmd')): return self.send_error(403)
+        return super().do_GET()
+    def do_POST(self):
+        if self.headers.get('X-Editor-Token') != TOKEN: return self.reply({'error':'请刷新管理页面后重试'},403)
+        origin=self.headers.get('Origin')
+        if origin and origin != 'http://'+self.headers.get('Host',''): return self.reply({'error':'来源不允许'},403)
+        try:
+            length=int(self.headers.get('Content-Length','0'))
+            if length>30*1024*1024: raise ValueError('文件过大，上限 30MB')
+            raw=self.rfile.read(length)
+            path=urlparse(self.path).path
+            with LOCK:
+                if path=='/api/upload':
+                    ext='.jpg' if raw.startswith(b'\xff\xd8\xff') else '.png' if raw.startswith(b'\x89PNG\r\n\x1a\n') else '.webp' if raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' else None
+                    if not ext: raise ValueError('仅支持 JPG、PNG、WebP 图片')
+                    relative='images/uploads/'+secrets.token_hex(12)+ext
+                    (ROOT/'images/uploads').mkdir(exist_ok=True)
+                    (ROOT/relative).write_bytes(raw)
+                    return self.reply({'path':relative})
+                data=json.loads(raw);validate(data)
+                payload=json.dumps(data,ensure_ascii=False,indent=2)
+                if path=='/api/save': atomic(ROOT/'data/draft.json',payload)
+                elif path=='/api/publish':
+                    seo.publish(ROOT,data)
+                    atomic(ROOT/'data/draft.json',payload)
+                    atomic(ROOT/'data/published.json',payload)
+                    atomic(ROOT/'js/content.js','window.SITE_DATA = '+json.dumps(data,ensure_ascii=False)+';')
+                else: return self.reply({'error':'接口不存在'},404)
+            self.reply({'ok':True})
+        except (ValueError,KeyError,TypeError) as e: self.reply({'error':str(e)},400)
+        except OSError: self.reply({'error':'写入失败，请检查磁盘空间与目录权限'},500)
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--no-browser',action='store_true');parser.add_argument('--port',type=int,default=8765);args=parser.parse_args()
+    seo.publish(ROOT,json.loads((ROOT/'data/published.json').read_text(encoding='utf-8')))
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    url=f'http://127.0.0.1:{args.port}/admin.html'
+    print('Editor: '+url,flush=True)
+    if not args.no_browser: threading.Timer(0.7,lambda:webbrowser.open(url)).start()
+    server.serve_forever()

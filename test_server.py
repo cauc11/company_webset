@@ -1,0 +1,43 @@
+"""Integration test in an isolated copy; never changes real site content."""
+import copy, io, json, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.error, zipfile
+from pathlib import Path
+root=Path(__file__).resolve().parent
+with tempfile.TemporaryDirectory() as tmp:
+    site=Path(tmp)/'site';shutil.copytree(root,site,ignore=shutil.ignore_patterns('__pycache__'))
+    proc=subprocess.Popen([sys.executable,str(site/'server.py'),'--no-browser','--port','18766'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    base='http://127.0.0.1:18766'
+    def get(path): return urllib.request.urlopen(base+path).read()
+    def post(path,data,token,raw=False):
+        req=urllib.request.Request(base+path,data=data if raw else json.dumps(data).encode(),headers={'X-Editor-Token':token,'Content-Type':'application/octet-stream' if raw else 'application/json'})
+        return json.loads(urllib.request.urlopen(req).read())
+    try:
+        for _ in range(30):
+            try: token=json.loads(get('/api/session'))['token'];break
+            except OSError: time.sleep(.1)
+        draft=json.loads(get('/api/draft'));published=(site/'js/content.js').read_bytes()
+        draft['sections'].reverse();draft['sections'][0]['columns']=2;draft['site']['brand']='Integration Test'
+        draft['site']['publicUrl']='https://example.org/company'
+        post('/api/save',draft,token)
+        assert json.loads(get('/api/draft'))==draft
+        assert (site/'js/content.js').read_bytes()==published
+        image=(site/'images/galvanized-wire/gw-001.jpg').read_bytes()
+        upload=post('/api/upload',image,token,True);assert get('/'+upload['path'])==image
+        draft['site']['heroImage']=upload['path'];post('/api/publish',draft,token)
+        assert b'Integration Test' in get('/js/content.js')
+        package=zipfile.ZipFile(io.BytesIO(get('/api/export')))
+        assert 'admin.html' not in package.namelist() and 'server.py' not in package.namelist()
+        assert upload['path'] in package.namelist()
+        assert json.loads(package.read('content-backup.json'))==draft
+        for page in ['index.html','catalog.html','contact.html','products/wire-mesh.html']: assert package.read(page)
+        assert b'https://example.org/company/en/index.html' in package.read('sitemap.xml')
+        assert b'rel="canonical"' in package.read('en/index.html')
+        assert b'Integration Test' in get('/ru/index.html')
+        for invalid in [[],{'version':1},dict(draft,products=draft['products']+[draft['products'][0]])]:
+            try: post('/api/save',invalid,token);raise AssertionError('Invalid import accepted')
+            except urllib.error.HTTPError as e: assert e.code==400
+        try: post('/api/save',draft,'bad-token');raise AssertionError('Unauthorized write accepted')
+        except urllib.error.HTTPError as e: assert e.code==403
+        try: post('/api/upload',b'<svg/>',token,True);raise AssertionError('SVG accepted')
+        except urllib.error.HTTPError as e: assert e.code==400
+        print('PASS: disk persistence, draft separation, upload, publish, ZIP migration, invalid import and write protection')
+    finally: proc.terminate();proc.wait()

@@ -1,0 +1,154 @@
+"""Dependency-free localized static page generator, run on publication/export."""
+import hashlib
+import html
+import json
+import posixpath
+import re
+from datetime import date
+from urllib.parse import quote, urlparse
+from xml.etree import ElementTree as ET
+
+LANGS = ('zh', 'en', 'ru')
+TEXT = {
+    'zh': ['首页','产品中心','关于我们','联系我们','联系询价','查看产品','图片待添加','所有产品','产品规格','暂无产品','发送邮件询价','联系方式待补充','返回产品列表','打开联系页面'],
+    'en': ['Home','Products','About','Contact','Request a quote','Explore products','Image coming soon','All products','Specifications','No products yet','Enquire by email','Contact details coming soon','Back to products','Open contact page'],
+    'ru': ['Главная','Продукция','О нас','Контакты','Запросить цену','Смотреть продукцию','Изображение готовится','Вся продукция','Характеристики','Продукция пока не добавлена','Запрос по почте','Контакты будут добавлены','К списку продукции','Открыть страницу контакта'],
+}
+
+def esc(value):
+    return html.escape(str(value or ''), quote=True)
+
+def tr(value, lang):
+    return value if isinstance(value,str) else (value or {}).get(lang) or (value or {}).get('zh','')
+
+def filename(kind, identifier):
+    # Stable, filesystem-safe, collision resistant even for imported Unicode IDs.
+    slug=re.sub(r'[^a-z0-9-]+','-',identifier.lower()).strip('-')[:55] or 'item'
+    digest=hashlib.sha256(identifier.encode()).hexdigest()[:10]
+    return f'{kind}-{slug}-{digest}.html'
+
+def base_url(site):
+    value=site.get('publicUrl','').strip().rstrip('/')
+    if value:
+        parsed=urlparse(value)
+        if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or re.search(r'\s',value):
+            raise ValueError('正式网站地址必须是完整 HTTPS 地址，可包含部署子目录，不能带参数、空格或账号密码')
+    return value
+
+def build(data, translations):
+    base=base_url(data['site'])
+    categories={c['id']:c for c in data['categories']}
+    products={p['id']:p for p in data['products']}
+    routes={'home':'index.html','catalog':'catalog.html','contact':'contact.html',
+            'categories':{key:filename('category',key) for key in categories},
+            'products':{key:filename('product',key) for key in products}}
+    pages=[('home',None),('catalog',None),('contact',None)]+[('categories',key) for key in categories]+[('products',key) for key in products]
+    def pagefile(kind,key): return routes[kind][key] if key is not None else routes[kind]
+    def render(lang,kind,key,destination,legacy=False):
+        w=TEXT[lang];brand=tr(data['site']['brand'],lang)
+        relative=lambda target: posixpath.relpath(target,posixpath.dirname(destination) or '.')
+        href=lambda typ='home',ident=None,language=lang: relative(language+'/'+pagefile(typ,ident))
+        t=lambda value: tr(value,lang)
+        def image(src,alt):
+            caption={'zh':'AI 生成 · 产品系列示意，非实物照片','en':'AI-generated family illustration · not an actual product photo','ru':'Иллюстрация серии, созданная ИИ · не фото товара'}[lang]
+            label=f'<span class="image-caption">{caption}</span>' if src and src.startswith('images/generated/') else ''
+            return f'<img src="{esc(relative(src))}" alt="{esc(alt)}" loading="lazy">{label}' if src else f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
+        def card(item,url=None,extra=''):
+            name=esc(t(item.get('title',item.get('name',{}))))
+            title=f'<a href="{esc(url)}">{name}</a>' if url else name
+            return f'<article class="card"><div class="media">{image(item.get("image"),name)}</div><div class="card-body"><h3>{title}</h3><p>{esc(t(item.get("description",{})))}</p>{extra}</div></article>'
+        def catalog_cards(items):
+            return ''.join(card(p,href('products',p['id']),f'<span class="eyebrow">{esc(p["id"])}</span><p>'+esc(' · '.join(t(v.get('value',v)) for v in list(p['specs'].values())[:2]))+f'</p><a href="{href("products",p["id"])}">{w[8]}</a>') for p in items) or f'<p>{w[9]}</p>'
+        def contact_links():
+            links=[]
+            number=re.sub(r'[ ()+-]','',data['site'].get('whatsapp',''))
+            if re.fullmatch(r'[1-9]\d{6,14}',number): links.append(('WhatsApp','https://wa.me/'+number+'?text='+quote(w[4]),' data-inquiry="whatsapp"'))
+            for name in ('linkedin','telegram','facebook','instagram','youtube'):
+                value=data['site'].get(name,'');url=urlparse(value)
+                if url.scheme=='https' and url.hostname and not url.username and not url.password:
+                    links.append(({'linkedin':'LinkedIn','telegram':'Telegram','facebook':'Facebook','instagram':'Instagram','youtube':'YouTube'}[name],value,''))
+            return '<div class="social-contact"><div class="social-grid">'+''.join(f'<a class="social-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer"{attrs}><strong>{name}</strong><span>{w[13]}</span></a>' for name,url,attrs in links)+'</div></div>' if links else ''
+        title=t(data['site']['heroTitle']);description=t(data['site']['heroText'])
+        if kind=='home':
+            body=f'<main><section class="hero-new"><div class="wrap hero-grid"><div><span class="eyebrow">WIRE / MESH / CONNECTION</span><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="actions"><a class="button" href="{href("catalog")}">{w[5]}</a><a class="button secondary" href="{href("contact")}">{w[4]}</a></div></div><div class="hero-media media">{image(data["site"].get("heroImage"),title)}</div></div></section>'
+            for section in data['sections']:
+                if not section['visible']: continue
+                cards=''.join(card(c,href('categories',c['id'])) for c in categories.values()) if section['type']=='categories' else ''.join(card(item,extra=''.join(f'<a class="tag" href="{href("products",pid)}">{esc(t(products[pid]["name"]))}</a>' for pid in item.get('productIds',[]) if pid in products)) for item in section['items'])
+                body+=f'<section id="{esc(section["id"])}" class="content-section {"tinted" if section["type"]=="applications" else ""}" style="--columns:{section["columns"]};--ratio:{section["ratio"]}"><div class="wrap"><div class="section-heading"><h2>{esc(t(section["title"]))}</h2><p>{esc(t(section["description"]))}</p></div><div class="cards">{cards}</div></div></section>'
+            body+=f'<section id="about" class="about"><div class="wrap"><span class="eyebrow">{esc(brand)}</span><h2>{w[2]}</h2><p>{esc(t(data["site"]["about"]))}</p><a class="button" href="{href("contact")}">{w[4]}</a></div></section></main>'
+        elif kind in ('catalog','categories'):
+            title=t(categories[key]['title']) if kind=='categories' else w[1]
+            description=t(categories[key]['description']) if kind=='categories' else t(data['site']['heroText'])
+            filters=f'<a class="tag" href="{href("catalog")}">{w[7]}</a>'+''.join(f'<a class="tag {"selected" if cid==key else ""}" href="{href("categories",cid)}">{esc(t(c["title"]))}</a>' for cid,c in categories.items())
+            body=f'<main class="wrap page"><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="filters">{filters}</div><div class="cards">{catalog_cards([p for p in products.values() if key is None or p["category"]==key])}</div></main>'
+        elif kind=='products':
+            p=products[key];title=t(p['name']);specs=[]
+            for spec,value in p['specs'].items():
+                label=t(value['label']) if 'label' in value else translations.get(lang,{}).get(spec,spec)
+                specs.append((label,t(value.get('value',value))))
+            description=title+' — '+'; '.join(label+': '+value for label,value in specs)
+            rows=''.join(f'<tr><th>{esc(label)}</th><td>{esc(value)}</td></tr>' for label,value in specs)
+            inquiry=href('contact')+'?product='+quote(p['id']+' '+title)
+            body=f'<main class="wrap page"><a href="{href("categories",p["category"])}">{w[12]}</a><div class="detail"><div class="media">{image(p["image"],title)}</div><div><span class="eyebrow">{esc(p["id"])}</span><h1>{esc(title)}</h1><p>{esc(t(p.get("description",{})))}</p><h2>{w[8]}</h2><table>{rows}</table><a class="button" href="{esc(inquiry)}">{w[4]}</a></div></div></main>'
+        else:
+            title=w[3];description=w[3]+' — '+brand
+            phone=data['site']['phone'];email=data['site']['email'];social=contact_links()
+            contacts=(f'<p>{esc(phone)}</p>' if phone else '')+(f'<p>{esc(email)}</p><a class="button" data-inquiry="email" href="mailto:{quote(email)}?subject={quote(w[4])}">{w[10]}</a>' if email else '')+social
+            body=f'<main class="wrap page contact"><h1>{w[3]}</h1><p>{esc(t(data["site"]["about"]))}</p><div class="contact-panel"><h2>{esc(brand)}</h2>{contacts or "<p>"+w[11]+"</p>"}</div></main>'
+        current=' aria-current="page"'
+        language_links=''.join(f'<a href="{href(kind,key,l)}" hreflang="{l}" lang="{l}" class="{"selected" if l==lang else ""}"{current if l==lang else ""}>{label}</a>' for l,label in zip(LANGS,('中文','EN','RU')))
+        header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><span class="brand-mark">W</span>{esc(brand)}</a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a><a href="{href()}#about">{w[2]}</a><a href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
+        footer=f'<footer><div class="wrap footer-grid"><div class="brand">{esc(brand)}</div><div><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a></div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
+        head=f'<meta name="description" content="{esc(description[:300])}">'
+        if base and not (legacy and kind=='catalog'):
+            canonical=base+'/'+lang+'/'+pagefile(kind,key)
+            head+=f'<link rel="canonical" href="{esc(canonical)}">'
+            head+=''.join(f'<link rel="alternate" hreflang="{l}" href="{esc(base+"/"+l+"/"+pagefile(kind,key))}">' for l in LANGS)
+            head+=f'<link rel="alternate" hreflang="x-default" href="{esc(base+"/en/"+pagefile(kind,key))}">'
+            head+=f'<meta property="og:url" content="{esc(canonical)}">'
+        if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
+        head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title+" | "+brand)}"><meta property="og:description" content="{esc(description[:300])}">'
+        scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in (['i18n.js','content.js','seo-routes.js','site.js'] if legacy else ['localized.js']))
+        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title+" | "+brand)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
+    output={}
+    for lang in LANGS:
+        for kind,key in pages:
+            destination=lang+'/'+pagefile(kind,key)
+            output[destination]=render(lang,kind,key,destination)
+    for kind in ('home','catalog','contact'):
+        destination=pagefile(kind,None);output[destination]=render('zh',kind,None,destination,True)
+    for old,key in [('galvanized-wire','galvanized_wire'),('wire-mesh','wire_mesh'),('barbed-wire','barbed_wire')]:
+        destination='products/'+old+'.html'
+        output[destination]=render('zh','categories' if key in categories else 'catalog',key if key in categories else None,destination,True)
+    output['js/seo-routes.js']='window.SEO_ROUTES = '+json.dumps(routes,ensure_ascii=True)+';'
+    if base:
+        ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
+        ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        tree=ET.Element(ns+'urlset')
+        for lang in LANGS:
+            for kind,key in pages:
+                ET.SubElement(ET.SubElement(tree,ns+'url'),ns+'loc').text=base+'/'+lang+'/'+pagefile(kind,key)
+        output['sitemap.xml']=ET.tostring(tree,encoding='unicode',xml_declaration=True)
+    output['robots.txt']='User-agent: *\nAllow: /\n'+('Sitemap: '+base+'/sitemap.xml\n' if base else '# Configure publicUrl and publish to generate sitemap.xml.\n')
+    return output
+
+def publish(root,data):
+    translations=json.loads((root/'data/translations.json').read_text(encoding='utf-8'))
+    output=build(data,translations)
+    manifest=root/'data/seo-manifest.json'
+    previous=json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else []
+    for name,content in output.items():
+        target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+        temp=target.with_suffix(target.suffix+'.tmp');temp.write_text(content,encoding='utf-8');temp.replace(target)
+    # Only remove known generated pages within this project, never user media.
+    for name in set(previous)-set(output):
+        target=(root/name).resolve()
+        if target.is_relative_to(root.resolve()) and (name=='sitemap.xml' or re.fullmatch(r'(zh|en|ru)/[^/]+\.html',name)):
+            target.unlink(missing_ok=True)
+    manifest.write_text(json.dumps(list(output)),encoding='utf-8')
+    return list(output)
+
+if __name__=='__main__':
+    from pathlib import Path
+    root=Path(__file__).resolve().parent
+    print('Generated',len(publish(root,json.loads((root/'data/published.json').read_text(encoding='utf-8')))),'files')
