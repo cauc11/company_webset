@@ -5458,7 +5458,7 @@
           "productIds": [
             "FT-007"
           ],
-          "image": ""
+          "image": "images/generated/individual/FT-007.png"
         },
         {
           "id": "industrial",
@@ -5477,7 +5477,7 @@
             "FT-002",
             "FT-006"
           ],
-          "image": ""
+          "image": "images/generated/individual/FT-006.png"
         }
       ]
     },
@@ -5515,7 +5515,7 @@
             "GW-009",
             "GW-011"
           ],
-          "image": ""
+          "image": "images/generated/applications/wire-binding.png"
         },
         {
           "id": "fencing",
@@ -5534,7 +5534,7 @@
             "GW-003",
             "GW-005"
           ],
-          "image": ""
+          "image": "images/generated/applications/wire-fencing.png"
         },
         {
           "id": "processing",
@@ -5553,7 +5553,7 @@
             "GW-008",
             "GW-012"
           ],
-          "image": ""
+          "image": "images/generated/applications/wire-processing.png"
         }
       ]
     },
