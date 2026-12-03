@@ -50,7 +50,7 @@ def build(data, translations):
         href=lambda typ='home',ident=None,language=lang: relative(language+'/'+pagefile(typ,ident))
         t=lambda value: tr(value,lang)
         def image(src,alt):
-            caption={'zh':'AI 生成 · 产品系列示意，非实物照片','en':'AI-generated family illustration · not an actual product photo','ru':'Иллюстрация серии, созданная ИИ · не фото товара'}[lang]
+            caption={'zh':'产品系列示意，非实物照片','en':'Product family illustration · not an actual product photo','ru':'Иллюстрация серии · не фото товара'}[lang]
             label=f'<span class="image-caption">{caption}</span>' if src and src.startswith('images/generated/') else ''
             return f'<img src="{esc(relative(src))}" alt="{esc(alt)}" loading="lazy">{label}' if src else f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
         def card(item,url=None,extra=''):
