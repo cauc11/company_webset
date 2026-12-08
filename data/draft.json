@@ -5659,7 +5659,9 @@
             "en": "Take a look around our wire-processing equipment and workshop.",
             "ru": "Познакомьтесь с оборудованием для обработки проволоки и нашим цехом."
           },
-          "productIds": [],
+          "productIds": [
+            "GW-001"
+          ],
           "image": "images/factory-illustrations/factory-floor.png"
         },
         {
@@ -5674,7 +5676,9 @@
             "en": "From wire to reels, with attention to winding and handling. Discuss diameter, reel type and packaging for your order.",
             "ru": "От проволоки к катушке — внимание к укладке и намотке. Диаметр, тип катушки и упаковку согласуем при заказе."
           },
-          "productIds": [],
+          "productIds": [
+            "GW-008"
+          ],
           "image": "images/factory-illustrations/factory-winding.png"
         },
         {
@@ -5689,7 +5693,9 @@
             "en": "Reels, strapping and pallet packing agreed for each order, with clear preparation and handover requirements.",
             "ru": "Катушки, обвязка и паллетная упаковка согласуются по заказу для понятной подготовки и передачи груза."
           },
-          "productIds": [],
+          "productIds": [
+            "GW-008"
+          ],
           "image": "images/factory-illustrations/factory-delivery.png"
         }
       ]

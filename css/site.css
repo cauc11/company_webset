@@ -52,3 +52,7 @@
 .quote-brief h2{margin:0 0 8px;font-size:1.18rem}
 .quote-brief p{margin:0 0 14px}
 @media(max-width:760px){#find-by-need .cards{grid-template-columns:1fr}}
+
+.card-image-link{display:block;height:100%}
+.card-image-link:focus-visible{outline:3px solid #e5ad44;outline-offset:-4px}
+.content-section .card h3 a:hover,.content-section .card h3 a:focus-visible{text-decoration:underline;text-underline-offset:4px}

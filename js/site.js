@@ -27,8 +27,35 @@ const words={zh:['首页','产品中心','关于我们','联系我们','联系�
 const tr=o=>typeof o==='string'?o:o?.[lang]||o?.zh||'',w=i=>words[lang][i];
 const picture=(src,alt,hero=false)=>src?`<img src="${esc(root+src)}" alt="${esc(alt)}"${hero?' loading="eager" fetchpriority="high"':' loading="lazy"'}>${src.startsWith('images/generated/')?`<span class="image-caption">${{zh:'产品系列示意，非实物照片',en:'Product family illustration · not an actual product photo',ru:'Иллюстрация серии · не фото товара'}[lang]}</span>`:''}`:`<div class="placeholder" role="img" aria-label="${w(6)}"><span>＋</span>${w(6)}</div>`;
 const link=p=>root+'catalog.html?product='+encodeURIComponent(p.id);
-function card(item,url,extra=''){return `<article class="card"><div class="media${item.image?'':' is-empty'}">${picture(item.image,tr(item.title||item.name))}</div><div class="card-body"><h3>${url?`<a href="${esc(url)}">${esc(tr(item.title||item.name))}</a>`:esc(tr(item.title||item.name))}</h3><p>${esc(tr(item.description))}</p>${extra}</div></article>`}
-function sections(){return data.sections.filter(s=>s.visible).map(s=>`<section id="${esc(s.id)}" class="content-section ${s.type==='applications'?'tinted':''}" style="--columns:${s.columns};--ratio:${s.ratio}"><div class="wrap"><div class="section-heading"><h2>${esc(tr(s.title))}</h2><p>${esc(tr(s.description))}</p></div><div class="cards">${s.type==='categories'?data.categories.map(c=>card(c,root+'catalog.html?category='+encodeURIComponent(c.id))).join(''):s.items.map(i=>card(i,null,(i.productIds||[]).map(id=>data.products.find(p=>p.id===id)).filter(Boolean).map(p=>`<a class="tag" href="${esc(link(p))}">${esc(tr(p.name))}</a>`).join(''))).join('')}</div></div></section>`).join('')}
+function card(item,url,extra='',linkImage=false){
+ const name=esc(tr(item.title||item.name));
+ const media=picture(item.image,tr(item.title||item.name));
+ const imageLink=linkImage&&url&&item.image?`<a class="card-image-link" href="${esc(url)}">${media}</a>`:media;
+ const title=url?`<a href="${esc(url)}">${name}</a>`:name;
+ return `<article class="card"><div class="media${item.image?'':' is-empty'}">${imageLink}</div><div class="card-body"><h3>${title}</h3><p>${esc(tr(item.description))}</p>${extra}</div></article>`;
+}
+
+function sections(){
+ const preferred={galvanized_wire:'GW-001',industrial_filtration:'FT-005',custom_fabrication:'CF-001',metal_mesh:'MX-001'};
+ const label={zh:'查看系列全部产品',en:'View all products in this series',ru:'Все изделия этой серии'}[lang];
+ const products=new Map(data.products.map(p=>[p.id,p]));
+ function categoryCard(category){
+  const series=root+'catalog.html?category='+encodeURIComponent(category.id);
+  const items=data.products.filter(p=>p.category===category.id);
+  const representative=items.find(p=>p.id===preferred[category.id])||items[0];
+  return representative?card(category,link(representative),`<a class="tag" href="${esc(series)}">${label}</a>`,true):card(category,series,'',true);
+ }
+ function itemCard(item){
+  const items=(item.productIds||[]).map(id=>products.get(id)).filter(Boolean);
+  const tags=items.map(p=>`<a class="tag" href="${esc(link(p))}">${esc(tr(p.name))}</a>`).join('');
+  return card(item,items.length?link(items[0]):null,tags,true);
+ }
+ return data.sections.filter(s=>s.visible).map(s=>{
+  const cards=s.type==='categories'?data.categories.map(categoryCard):s.items.map(itemCard);
+  return `<section id="${esc(s.id)}" class="content-section ${s.type==='applications'?'tinted':''}" style="--columns:${s.columns};--ratio:${s.ratio}"><div class="wrap"><div class="section-heading"><h2>${esc(tr(s.title))}</h2><p>${esc(tr(s.description))}</p></div><div class="cards">${cards.join('')}</div></div></section>`;
+ }).join('');
+}
+
 function catalog(){let params=new URLSearchParams(location.search),legacy={'galvanized-wire.html':'galvanized_wire','wire-mesh.html':'wire_mesh','barbed-wire.html':'barbed_wire'},category=params.get('category')||legacy[location.pathname.split('/').pop()],product=data.products.find(p=>p.id===params.get('product'));
 if(product){
  const inquiry=root+'contact.html?product='+encodeURIComponent(product.id+' '+tr(product.name));

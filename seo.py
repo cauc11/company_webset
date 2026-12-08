@@ -56,11 +56,14 @@ def build(data, translations):
             label=f'<span class="image-caption">{caption}</span>' if src and src.startswith('images/generated/') else ''
             loading=' loading="eager" fetchpriority="high"' if hero else ' loading="lazy"'
             return f'<img src="{esc(relative(src))}" alt="{esc(alt)}"{loading}>{label}' if src else f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
-        def card(item,url=None,extra=''):
+        def card(item,url=None,extra='',link_image=False):
             name=esc(t(item.get('title',item.get('name',{}))))
             title=f'<a href="{esc(url)}">{name}</a>' if url else name
             media_class='media' if item.get('image') else 'media is-empty'
-            return f'<article class="card"><div class="{media_class}">{image(item.get("image"),name)}</div><div class="card-body"><h3>{title}</h3><p>{esc(t(item.get("description",{})))}</p>{extra}</div></article>'
+            media=image(item.get('image'),t(item.get('title',item.get('name',{}))))
+            if link_image and url and item.get('image'):
+                media=f'<a class="card-image-link" href="{esc(url)}">{media}</a>'
+            return f'<article class="card"><div class="{media_class}">{media}</div><div class="card-body"><h3>{title}</h3><p>{esc(t(item.get("description",{})))}</p>{extra}</div></article>'
         def catalog_cards(items):
             return ''.join(card(p,href('products',p['id']),f'<span class="eyebrow">{esc(p["id"])}</span><p>'+esc(' · '.join(t(v.get('value',v)) for v in list(p['specs'].values())[:2]))+f'</p><a href="{href("products",p["id"])}">{w[8]}</a>') for p in items) or f'<p>{w[9]}</p>'
         def contact_links():
@@ -86,7 +89,29 @@ def build(data, translations):
             body=f'<main><section class="hero-new"><div class="wrap hero-grid"><div><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="actions"><a class="button" href="{first_link}">{first_label}</a><a class="button secondary" href="{href("contact")}">{w[4]}</a></div></div><div class="hero-media media">{image(hero_src,hero_alt,hero=True)}{hero_caption}</div></div></section>'
             for section in data['sections']:
                 if not section['visible']: continue
-                cards=''.join(card(c,href('categories',c['id'])) for c in categories.values()) if section['type']=='categories' else ''.join(card(item,extra=''.join(f'<a class="tag" href="{href("products",pid)}">{esc(t(products[pid]["name"]))}</a>' for pid in item.get('productIds',[]) if pid in products)) for item in section['items'])
+                if section['type']=='categories':
+                    preferred={'galvanized_wire':'GW-001','industrial_filtration':'FT-005',
+                               'custom_fabrication':'CF-001','metal_mesh':'MX-001'}
+                    series_label={'zh':'查看系列全部产品','en':'View all products in this series',
+                                  'ru':'Все изделия этой серии'}[lang]
+                    cards=[]
+                    for category in categories.values():
+                        cid=category['id']
+                        series_url=href('categories',cid)
+                        series_products=[p['id'] for p in products.values() if p['category']==cid]
+                        representative=preferred.get(cid)
+                        if representative not in series_products:
+                            representative=next(iter(series_products),None)
+                        target=href('products',representative) if representative else series_url
+                        extra=f'<a class="tag" href="{series_url}">{series_label}</a>' if representative else ''
+                        cards.append(card(category,target,extra,link_image=True))
+                else:
+                    cards=[]
+                    for item in section['items']:
+                        ids=[pid for pid in item.get('productIds',[]) if pid in products]
+                        tags=''.join(f'<a class="tag" href="{href("products",pid)}">{esc(t(products[pid]["name"]))}</a>' for pid in ids)
+                        cards.append(card(item,href('products',ids[0]) if ids else None,tags,link_image=True))
+                cards=''.join(cards)
                 body+=f'<section id="{esc(section["id"])}" class="content-section {"tinted" if section["type"]=="applications" else ""}" style="--columns:{section["columns"]};--ratio:{section["ratio"]}"><div class="wrap"><div class="section-heading"><h2>{esc(t(section["title"]))}</h2><p>{esc(t(section["description"]))}</p></div><div class="cards">{cards}</div></div></section>'
             body+=f'<section id="about" class="about"><div class="wrap"><span class="eyebrow">{esc(brand)}</span><h2>{w[2]}</h2><p>{esc(t(data["site"]["about"]))}</p><a class="button" href="{href("contact")}">{w[4]}</a></div></section></main>'
         elif kind in ('catalog','categories'):
