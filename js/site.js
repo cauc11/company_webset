@@ -25,11 +25,24 @@ if(window.SEO_ROUTES&&new URLSearchParams(location.search).get('preview')!=='1')
 }
 const words={zh:['首页','产品中心','关于我们','联系我们','联系询价','查看产品','图片待添加','所有产品','产品规格','暂无产品','发送邮件询价','联系方式待补充','返回产品列表','应用场景','制造与品质'],en:['Home','Products','About','Contact','Request a quote','Explore products','Image coming soon','All products','Specifications','No products yet','Enquire by email','Contact details coming soon','Back to products','Applications','Manufacturing & quality'],ru:['Главная','Продукция','О нас','Контакты','Запросить цену','Смотреть продукцию','Изображение готовится','Вся продукция','Характеристики','Продукция пока не добавлена','Запрос по почте','Контакты будут добавлены','К списку продукции','Применение','Производство и качество']};
 const tr=o=>typeof o==='string'?o:o?.[lang]||o?.zh||'',w=i=>words[lang][i];
-const picture=(src,alt,hero=false)=>src?`<img src="${esc(root+src)}" alt="${esc(alt)}"${hero?' loading="eager" fetchpriority="high"':' loading="lazy"'}>${src.startsWith('images/generated/')?`<span class="image-caption">${{zh:'产品系列示意，非实物照片',en:'Product family illustration · not an actual product photo',ru:'Иллюстрация серии · не фото товара'}[lang]}</span>`:''}`:`<div class="placeholder" role="img" aria-label="${w(6)}"><span>＋</span>${w(6)}</div>`;
+function cardSizes(columns){
+ return `(max-width: 560px) 90vw, (max-width: 900px) 45vw, min(${90/columns}vw, ${1280/columns}px)`;
+}
+function picture(src,alt,hero=false,thumbnailSizes){
+ if(!src) return `<div class="placeholder" role="img" aria-label="${w(6)}"><span>＋</span>${w(6)}</div>`;
+ const loading=hero?' loading="eager" fetchpriority="high"':' loading="lazy"';
+ const variants=Object.entries(data.imageVariants?.[src]||{}).sort(([a],[b])=>Number(a)-Number(b));
+ const sizes=thumbnailSizes||'(max-width: 900px) 90vw, min(45vw, 640px)';
+ const srcset=variants.map(([width,path])=>`${root+path} ${width}w`).join(', ');
+ const responsive=srcset&&!hero?` srcset="${esc(srcset)}" sizes="auto, ${sizes}"`:'';
+ const fallback=thumbnailSizes?(data.imageVariants?.[src]?.['800']||src):src;
+ const caption={zh:'产品系列示意，非实物照片',en:'Product family illustration · not an actual product photo',ru:'Иллюстрация серии · не фото товара'}[lang];
+ return `<img src="${esc(root+fallback)}" alt="${esc(alt)}"${loading}${responsive}>${src.startsWith('images/generated/')?`<span class="image-caption">${caption}</span>`:''}`;
+}
 const link=p=>root+'catalog.html?product='+encodeURIComponent(p.id);
-function card(item,url,extra='',linkImage=false){
+function card(item,url,extra='',linkImage=false,sizes=cardSizes(3)){
  const name=esc(tr(item.title||item.name));
- const media=picture(item.image,tr(item.title||item.name));
+ const media=picture(item.image,tr(item.title||item.name),false,sizes);
  const imageLink=linkImage&&url&&item.image?`<a class="card-image-link" href="${esc(url)}">${media}</a>`:media;
  const title=url?`<a href="${esc(url)}">${name}</a>`:name;
  return `<article class="card"><div class="media${item.image?'':' is-empty'}">${imageLink}</div><div class="card-body"><h3>${title}</h3><p>${esc(tr(item.description))}</p>${extra}</div></article>`;
@@ -39,19 +52,20 @@ function sections(){
  const preferred={galvanized_wire:'GW-001',industrial_filtration:'FT-005',custom_fabrication:'CF-001',metal_mesh:'MX-001'};
  const label={zh:'查看系列全部产品',en:'View all products in this series',ru:'Все изделия этой серии'}[lang];
  const products=new Map(data.products.map(p=>[p.id,p]));
- function categoryCard(category){
+ function categoryCard(category,sizes){
   const series=root+'catalog.html?category='+encodeURIComponent(category.id);
   const items=data.products.filter(p=>p.category===category.id);
   const representative=items.find(p=>p.id===preferred[category.id])||items[0];
-  return representative?card(category,link(representative),`<a class="tag" href="${esc(series)}">${label}</a>`,true):card(category,series,'',true);
+  return representative?card(category,link(representative),`<a class="tag" href="${esc(series)}">${label}</a>`,true,sizes):card(category,series,'',true,sizes);
  }
- function itemCard(item){
+ function itemCard(item,sizes){
   const items=(item.productIds||[]).map(id=>products.get(id)).filter(Boolean);
   const tags=items.map(p=>`<a class="tag" href="${esc(link(p))}">${esc(tr(p.name))}</a>`).join('');
-  return card(item,items.length?link(items[0]):null,tags,true);
+  return card(item,items.length?link(items[0]):null,tags,true,sizes);
  }
  return data.sections.filter(s=>s.visible).map(s=>{
-  const cards=s.type==='categories'?data.categories.map(categoryCard):s.items.map(itemCard);
+  const renderCard=s.type==='categories'?categoryCard:itemCard;
+  const cards=(s.type==='categories'?data.categories:s.items).map(item=>renderCard(item,cardSizes(s.columns)));
   return `<section id="${esc(s.id)}" class="content-section ${s.type==='applications'?'tinted':''}" style="--columns:${s.columns};--ratio:${s.ratio}"><div class="wrap"><div class="section-heading"><h2>${esc(tr(s.title))}</h2><p>${esc(tr(s.description))}</p></div><div class="cards">${cards.join('')}</div></div></section>`;
  }).join('');
 }

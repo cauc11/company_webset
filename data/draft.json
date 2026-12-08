@@ -45,7 +45,7 @@
         "en": "Our own factory focus: hot-dip, electro-galvanized and heavy-coated wire; coils, spools, cut lengths, U-shapes and loop ties.",
         "ru": "Основное направление собственного производства: горячее и электролитическое цинкование, усиленное покрытие; бухты, катушки, отрезки, U-образные изделия и петли."
       },
-      "image": "images/generated/individual/GW-001.png"
+      "image": "images/generated/web/GW-001-1448.webp"
     },
     {
       "id": "industrial_filtration",
@@ -59,7 +59,7 @@
         "en": "For petrochemical and industrial filtration: metal filter mesh, sintered media, elements, wedge-wire and oilfield shaker screens.",
         "ru": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые экраны и сита для буровых вибросит."
       },
-      "image": "images/generated/filtration-family.png"
+      "image": "images/generated/web/filtration-family-1448.webp"
     },
     {
       "id": "custom_fabrication",
@@ -73,7 +73,7 @@
         "en": "Enquiries by drawing or sample: shaped screens, filter caps and cups, conical baskets, custom elements, screen assemblies and demisters.",
         "ru": "По чертежу или образцу: фигурные сетки, колпачки и чашки, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители."
       },
-      "image": "images/generated/filtration-family.png"
+      "image": "images/generated/web/filtration-family-1448.webp"
     },
     {
       "id": "metal_mesh",
@@ -87,7 +87,7 @@
         "en": "General metal mesh and related products: woven, welded, expanded and perforated metal, fencing and fabricated mesh.",
         "ru": "Сетки общего назначения: тканые, сварные, просечно-вытяжные, перфорированные, ограждения и изделия из сетки."
       },
-      "image": "images/generated/metal-mesh-family.png"
+      "image": "images/generated/web/metal-mesh-family-1448.webp"
     }
   ],
   "products": [
@@ -104,7 +104,7 @@
         "en": "Hot-dip galvanized low-carbon steel wire for tying, mesh making and fencing. The application helps determine diameter, coating and temper.",
         "ru": "Низкоуглеродистая проволока горячего цинкования для вязки, сеток и ограждений. Назначение помогает подобрать диаметр, покрытие и состояние проволоки."
       },
-      "image": "images/generated/individual/GW-001.png",
+      "image": "images/generated/web/GW-001-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -205,7 +205,7 @@
         "en": "Electro-galvanized low-carbon wire for tying, weaving and hardware fabrication. Specify the environment and finish required.",
         "ru": "Электрооцинкованная низкоуглеродистая проволока для вязки, плетения и изготовления метизов. Укажите условия эксплуатации и требования к поверхности."
       },
-      "image": "images/generated/individual/GW-002.png",
+      "image": "images/generated/web/GW-002-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -306,7 +306,7 @@
         "en": "For farm fencing and outdoor enclosures with specified zinc coating requirements. Confirm minimum coating mass, diameter and forming needs together.",
         "ru": "Для сельскохозяйственных и наружных ограждений с заданными требованиями к покрытию. Согласуйте минимальную массу цинка, диаметр и условия формовки."
       },
-      "image": "images/generated/individual/GW-003.png",
+      "image": "images/generated/web/GW-003-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -407,7 +407,7 @@
         "en": "Soft galvanized wire for rebar tying and bundling. Confirm flexibility, diameter and coil weight for hand or tool-assisted tying.",
         "ru": "Мягкая оцинкованная проволока для вязки арматуры и обвязки упаковки. Гибкость, диаметр и массу бухты подбирают под ручную вязку или инструмент."
       },
-      "image": "images/generated/individual/GW-004.png",
+      "image": "images/generated/web/GW-004-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -508,7 +508,7 @@
         "en": "For mesh, fencing and formed parts where strength and stiffness matter. Include forming requirements if the wire will be bent.",
         "ru": "Для сеток, ограждений и формованных деталей с требованиями к прочности и жёсткости. При гибке укажите требования к формовке."
       },
-      "image": "images/generated/individual/GW-005.png",
+      "image": "images/generated/web/GW-005-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -609,7 +609,7 @@
         "en": "Small coils make handling and repacking easier for site tying, gardening and hardware retail.",
         "ru": "Небольшие бухты удобны для фасовки и работы на месте, например для вязки, садовых работ и розничной торговли."
       },
-      "image": "images/generated/individual/GW-006.png",
+      "image": "images/generated/web/GW-006-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -710,7 +710,7 @@
         "en": "Large coils for continuous processing such as weaving and welded mesh production. Match coil weight, ID and OD to the payoff stand and handling equipment.",
         "ru": "Большие бухты для непрерывного плетения или сварки сетки. Массу и диаметры бухты подбирают под размоточное и подъёмное оборудование."
       },
-      "image": "images/generated/individual/GW-007.png",
+      "image": "images/generated/web/GW-007-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -811,7 +811,7 @@
         "en": "Galvanized wire supplied on reels for automatic payoff and continuous processing. Match reel dimensions to the machine.",
         "ru": "Оцинкованная проволока на катушках для автоматической размотки и непрерывной обработки. Размеры катушки подбирают под оборудование."
       },
-      "image": "images/generated/individual/GW-008.png",
+      "image": "images/generated/web/GW-008-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -912,7 +912,7 @@
         "en": "Straightened galvanized wire cut to length for tying and further forming. Specify straightness and end finish for the application.",
         "ru": "Оцинкованная проволока, выправленная и нарезанная по длине, для вязки и формовки. Укажите требования к прямолинейности и торцам."
       },
-      "image": "images/generated/individual/GW-009.png",
+      "image": "images/generated/web/GW-009-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1013,7 +1013,7 @@
         "en": "Preformed U-shaped galvanized wire for construction and packaging ties. Use a drawing or sample to specify leg lengths and opening width.",
         "ru": "Оцинкованная проволока предварительно согнута в форме U для строительной вязки и упаковки. Длину ножек и ширину проёма укажите по чертежу или образцу."
       },
-      "image": "images/generated/individual/GW-010.png",
+      "image": "images/generated/web/GW-010-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1114,7 +1114,7 @@
         "en": "Galvanized loop tie wire for closing bags and bundling. Confirm single or double loops for the intended tool and tying method.",
         "ru": "Оцинкованная вязальная проволока с петлями для закрытия мешков и обвязки. Число петель подбирают под инструмент и способ вязки."
       },
-      "image": "images/generated/individual/GW-011.png",
+      "image": "images/generated/web/GW-011-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1215,7 +1215,7 @@
         "en": "Galvanized wire selected for woven, fencing or welded mesh. Match temper, coating and payoff to the mesh process.",
         "ru": "Оцинкованная проволока для плетёной, оградительной или сварной сетки. Состояние, покрытие и размотка подбираются под технологию."
       },
-      "image": "images/generated/individual/GW-012.png",
+      "image": "images/generated/web/GW-012-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1316,7 +1316,7 @@
         "en": "Woven stainless steel mesh for equipment prefiltration or for fabricating filter components. Select square mesh by clear aperture and wire diameter.",
         "ru": "Тканая сетка из нержавеющей стали для предварительной фильтрации и изготовления фильтроэлементов. Квадратную сетку подбирают по ячейке в свету и диаметру проволоки."
       },
-      "image": "images/generated/individual/FT-001.png",
+      "image": "images/generated/web/FT-001-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1417,7 +1417,7 @@
         "en": "Dutch weave uses different warp and weft arrangements to form narrow through-pores. Choose a weave for the fluid, flow and retention required.",
         "ru": "Голландское плетение образует узкие каналы за счёт различной укладки основы и утка. Тип плетения подбирают по среде, расходу и требованиям к удержанию."
       },
-      "image": "images/generated/individual/FT-002.png",
+      "image": "images/generated/web/FT-002-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1506,7 +1506,7 @@
         "en": "Filter and support mesh layers are sintered into one sheet for flat pieces, discs or rolled and welded components.",
         "ru": "Фильтрующие и опорные слои спекаются в единый материал для плоских деталей, дисков или свёрнутых сварных элементов."
       },
-      "image": "images/generated/individual/FT-003.png",
+      "image": "images/generated/web/FT-003-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -1607,7 +1607,7 @@
         "en": "Porous sintered metal fiber media for flat pieces or pleated elements. The need for protective mesh depends on forming and operating conditions.",
         "ru": "Пористый материал из спечённых металлических волокон для плоских деталей или гофрированных элементов. Защитную сетку подбирают по условиям формовки и эксплуатации."
       },
-      "image": "images/generated/individual/FT-004.png",
+      "image": "images/generated/web/FT-004-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -1696,7 +1696,7 @@
         "en": "Pleated metal media is assembled with end caps and a support core. For replacement, check equipment model, element dimensions and seal connections.",
         "ru": "Гофрированный металлический материал соединяется с торцевыми крышками и опорным каркасом. Для замены проверьте модель оборудования, размеры элемента и уплотнения."
       },
-      "image": "images/generated/individual/FT-005.png",
+      "image": "images/generated/web/FT-005-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -1797,7 +1797,7 @@
         "en": "Profile wires and support rods form slots in screen tubes or panels for process-water screening and solid–liquid separation.",
         "ru": "Профильная проволока и опоры образуют щели в трубчатых или плоских ситах для технологической воды и разделения твёрдой и жидкой фаз."
       },
-      "image": "images/generated/individual/FT-006.png",
+      "image": "images/generated/web/FT-006-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -1886,7 +1886,7 @@
         "en": "Replacement shaker screen for drilling fluid. Selection requires matching the shaker dimensions and screening requirements.",
         "ru": "Сменное сито для вибросита бурового раствора. Подбор требует проверки посадочных размеров и требований к разделению."
       },
-      "image": "images/generated/individual/FT-007.png",
+      "image": "images/generated/web/FT-007-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -1963,7 +1963,7 @@
         "en": "Discs, mesh cylinders and handled baskets sized for equipment inlets or coarse particle capture.",
         "ru": "Диски, сетчатые цилиндры и корзины с ручкой для входной фильтрации оборудования или задержания крупных частиц."
       },
-      "image": "images/generated/individual/FT-008.png",
+      "image": "images/generated/web/FT-008-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2064,7 +2064,7 @@
         "en": "Cut-to-shape screens made to a drawing or sample, with optional rims or multiple layers for specific installations.",
         "ru": "Фигурные сетчатые элементы по чертежу или образцу, с окантовкой или несколькими слоями для заданного места установки."
       },
-      "image": "images/generated/individual/CF-001.png",
+      "image": "images/generated/web/CF-001-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2153,7 +2153,7 @@
         "en": "Formed filter caps and cups for valve, nozzle or compact equipment inlets. Depth and edge form match the available space.",
         "ru": "Формованные колпачки и чашки для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту."
       },
-      "image": "images/generated/individual/CF-002.png",
+      "image": "images/generated/web/CF-002-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2230,7 +2230,7 @@
         "en": "Conical strainers and baskets sized for pipes and equipment inlets, including pump prefiltration.",
         "ru": "Конические сетчатые фильтры и корзины под размеры трубопровода или входа оборудования, в том числе перед насосом."
       },
-      "image": "images/generated/individual/CF-003.png",
+      "image": "images/generated/web/CF-003-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2319,7 +2319,7 @@
         "en": "Custom cylinders and elements built around the equipment dimensions, connections and end caps, with media selected for the filtration duty.",
         "ru": "Фильтрующие цилиндры и элементы под размеры оборудования, соединения и крышки. Материал фильтра подбирается по задаче."
       },
-      "image": "images/generated/individual/CF-004.png",
+      "image": "images/generated/web/CF-004-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2420,7 +2420,7 @@
         "en": "Custom wedge-wire sieve bends, baskets, cylinders or nozzles for nonstandard installations. Flow and supports follow the screening duty.",
         "ru": "Дуговые сита, корзины, цилиндры или колпачки из профильной проволоки под нестандартный монтаж. Поток и опоры определяются задачей."
       },
-      "image": "images/generated/individual/CF-005.png",
+      "image": "images/generated/web/CF-005-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2509,7 +2509,7 @@
         "en": "A mesh pad captures entrained droplets and lets coalesced liquid drain. It is used in vessels and other gas–liquid separators.",
         "ru": "Сетчатый пакет улавливает капли из газового потока и отводит укрупнившуюся жидкость. Применяется в колоннах и других газожидкостных сепараторах."
       },
-      "image": "images/generated/individual/CF-006.png",
+      "image": "images/generated/web/CF-006-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2586,7 +2586,7 @@
         "en": "General-purpose woven wire mesh for screening, guarding and support.",
         "ru": "Тканая металлическая сетка для просеивания, защиты оборудования и опоры."
       },
-      "image": "images/generated/individual/MX-001.png",
+      "image": "images/generated/web/MX-001-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2663,7 +2663,7 @@
         "en": "Crossed wires welded at intersections, supplied in rolls or panels according to the project.",
         "ru": "Продольные и поперечные проволоки сварены в местах пересечения. Поставка в рулонах или панелях."
       },
-      "image": "images/generated/individual/MX-002.png",
+      "image": "images/generated/web/MX-002-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2752,7 +2752,7 @@
         "en": "Sheet is slit and stretched into mesh, commonly with diamond openings, for enclosures, guards and equipment.",
         "ru": "Лист надрезают и растягивают, обычно получая ромбические ячейки для ограждений, кожухов и оборудования."
       },
-      "image": "images/generated/individual/MX-003.png",
+      "image": "images/generated/web/MX-003-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2829,7 +2829,7 @@
         "en": "Perforated sheet with a specified hole pattern for ventilation panels, screens and guards.",
         "ru": "Перфорированный лист с заданным рисунком отверстий для вентиляционных панелей, сит и кожухов."
       },
-      "image": "images/generated/individual/MX-004.png",
+      "image": "images/generated/web/MX-004-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2906,7 +2906,7 @@
         "en": "Welded panels or chain-link mesh with posts and hardware for site perimeters or equipment separation.",
         "ru": "Сварные панели или сетка-рабица со столбами и крепежом для ограждения территории или оборудования."
       },
-      "image": "images/generated/individual/MX-005.png",
+      "image": "images/generated/web/MX-005-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -2983,7 +2983,7 @@
         "en": "Mesh baskets, covers, trays and supports made to drawing using cutting, bending, rolling, welding or edging as required.",
         "ru": "Корзины, кожухи, поддоны и опоры из сетки по чертежу: резка, гибка, вальцовка, сварка или окантовка по задаче."
       },
-      "image": "images/generated/individual/MX-006.png",
+      "image": "images/generated/web/MX-006-1500.webp",
       "specs": {
         "material": {
           "label": {
@@ -3174,7 +3174,7 @@
             "FT-005",
             "FT-008"
           ],
-          "image": "images/generated/filtration-family.png"
+          "image": "images/generated/web/filtration-family-1448.webp"
         },
         {
           "id": "drilling",
@@ -3191,7 +3191,7 @@
           "productIds": [
             "FT-007"
           ],
-          "image": "images/generated/individual/FT-007.png"
+          "image": "images/generated/web/FT-007-1500.webp"
         },
         {
           "id": "industrial",
@@ -3210,7 +3210,7 @@
             "FT-002",
             "FT-006"
           ],
-          "image": "images/generated/individual/FT-006.png"
+          "image": "images/generated/web/FT-006-1500.webp"
         }
       ]
     },
@@ -3248,7 +3248,7 @@
             "GW-009",
             "GW-011"
           ],
-          "image": "images/generated/applications/wire-binding.png"
+          "image": "images/generated/web/wire-binding-1448.webp"
         },
         {
           "id": "fencing",
@@ -3267,7 +3267,7 @@
             "GW-003",
             "GW-005"
           ],
-          "image": "images/generated/applications/wire-fencing.png"
+          "image": "images/generated/web/wire-fencing-1448.webp"
         },
         {
           "id": "processing",
@@ -3286,7 +3286,7 @@
             "GW-008",
             "GW-012"
           ],
-          "image": "images/generated/applications/wire-processing.png"
+          "image": "images/generated/web/wire-processing-1448.webp"
         }
       ]
     },
@@ -3322,7 +3322,7 @@
           "productIds": [
             "GW-001"
           ],
-          "image": "images/factory-illustrations/factory-floor.png"
+          "image": "images/factory-illustrations/web/factory-floor-1448.webp"
         },
         {
           "id": "inspection",
@@ -3339,7 +3339,7 @@
           "productIds": [
             "GW-008"
           ],
-          "image": "images/factory-illustrations/factory-winding.png"
+          "image": "images/factory-illustrations/web/factory-winding-1448.webp"
         },
         {
           "id": "delivery",
@@ -3356,9 +3356,211 @@
           "productIds": [
             "GW-008"
           ],
-          "image": "images/factory-illustrations/factory-delivery.png"
+          "image": "images/factory-illustrations/web/factory-delivery-1448.webp"
         }
       ]
     }
-  ]
+  ],
+  "imageVariants": {
+    "images/factory-illustrations/web/factory-delivery-1448.webp": {
+      "480": "images/factory-illustrations/web/factory-delivery-480.webp",
+      "800": "images/factory-illustrations/web/factory-delivery-800.webp",
+      "1448": "images/factory-illustrations/web/factory-delivery-1448.webp"
+    },
+    "images/factory-illustrations/web/factory-floor-1448.webp": {
+      "480": "images/factory-illustrations/web/factory-floor-480.webp",
+      "800": "images/factory-illustrations/web/factory-floor-800.webp",
+      "1448": "images/factory-illustrations/web/factory-floor-1448.webp"
+    },
+    "images/factory-illustrations/web/factory-winding-1448.webp": {
+      "480": "images/factory-illustrations/web/factory-winding-480.webp",
+      "800": "images/factory-illustrations/web/factory-winding-800.webp",
+      "1448": "images/factory-illustrations/web/factory-winding-1448.webp"
+    },
+    "images/generated/web/CF-001-1500.webp": {
+      "480": "images/generated/web/CF-001-480.webp",
+      "800": "images/generated/web/CF-001-800.webp",
+      "1500": "images/generated/web/CF-001-1500.webp"
+    },
+    "images/generated/web/CF-002-1500.webp": {
+      "480": "images/generated/web/CF-002-480.webp",
+      "800": "images/generated/web/CF-002-800.webp",
+      "1500": "images/generated/web/CF-002-1500.webp"
+    },
+    "images/generated/web/CF-003-1500.webp": {
+      "480": "images/generated/web/CF-003-480.webp",
+      "800": "images/generated/web/CF-003-800.webp",
+      "1500": "images/generated/web/CF-003-1500.webp"
+    },
+    "images/generated/web/CF-004-1500.webp": {
+      "480": "images/generated/web/CF-004-480.webp",
+      "800": "images/generated/web/CF-004-800.webp",
+      "1500": "images/generated/web/CF-004-1500.webp"
+    },
+    "images/generated/web/CF-005-1500.webp": {
+      "480": "images/generated/web/CF-005-480.webp",
+      "800": "images/generated/web/CF-005-800.webp",
+      "1500": "images/generated/web/CF-005-1500.webp"
+    },
+    "images/generated/web/CF-006-1500.webp": {
+      "480": "images/generated/web/CF-006-480.webp",
+      "800": "images/generated/web/CF-006-800.webp",
+      "1500": "images/generated/web/CF-006-1500.webp"
+    },
+    "images/generated/web/FT-001-1448.webp": {
+      "480": "images/generated/web/FT-001-480.webp",
+      "800": "images/generated/web/FT-001-800.webp",
+      "1448": "images/generated/web/FT-001-1448.webp"
+    },
+    "images/generated/web/FT-002-1448.webp": {
+      "480": "images/generated/web/FT-002-480.webp",
+      "800": "images/generated/web/FT-002-800.webp",
+      "1448": "images/generated/web/FT-002-1448.webp"
+    },
+    "images/generated/web/FT-003-1500.webp": {
+      "480": "images/generated/web/FT-003-480.webp",
+      "800": "images/generated/web/FT-003-800.webp",
+      "1500": "images/generated/web/FT-003-1500.webp"
+    },
+    "images/generated/web/FT-004-1500.webp": {
+      "480": "images/generated/web/FT-004-480.webp",
+      "800": "images/generated/web/FT-004-800.webp",
+      "1500": "images/generated/web/FT-004-1500.webp"
+    },
+    "images/generated/web/FT-005-1500.webp": {
+      "480": "images/generated/web/FT-005-480.webp",
+      "800": "images/generated/web/FT-005-800.webp",
+      "1500": "images/generated/web/FT-005-1500.webp"
+    },
+    "images/generated/web/FT-006-1500.webp": {
+      "480": "images/generated/web/FT-006-480.webp",
+      "800": "images/generated/web/FT-006-800.webp",
+      "1500": "images/generated/web/FT-006-1500.webp"
+    },
+    "images/generated/web/FT-007-1500.webp": {
+      "480": "images/generated/web/FT-007-480.webp",
+      "800": "images/generated/web/FT-007-800.webp",
+      "1500": "images/generated/web/FT-007-1500.webp"
+    },
+    "images/generated/web/FT-008-1500.webp": {
+      "480": "images/generated/web/FT-008-480.webp",
+      "800": "images/generated/web/FT-008-800.webp",
+      "1500": "images/generated/web/FT-008-1500.webp"
+    },
+    "images/generated/web/GW-001-1448.webp": {
+      "480": "images/generated/web/GW-001-480.webp",
+      "800": "images/generated/web/GW-001-800.webp",
+      "1448": "images/generated/web/GW-001-1448.webp"
+    },
+    "images/generated/web/GW-002-1448.webp": {
+      "480": "images/generated/web/GW-002-480.webp",
+      "800": "images/generated/web/GW-002-800.webp",
+      "1448": "images/generated/web/GW-002-1448.webp"
+    },
+    "images/generated/web/GW-003-1448.webp": {
+      "480": "images/generated/web/GW-003-480.webp",
+      "800": "images/generated/web/GW-003-800.webp",
+      "1448": "images/generated/web/GW-003-1448.webp"
+    },
+    "images/generated/web/GW-004-1448.webp": {
+      "480": "images/generated/web/GW-004-480.webp",
+      "800": "images/generated/web/GW-004-800.webp",
+      "1448": "images/generated/web/GW-004-1448.webp"
+    },
+    "images/generated/web/GW-005-1448.webp": {
+      "480": "images/generated/web/GW-005-480.webp",
+      "800": "images/generated/web/GW-005-800.webp",
+      "1448": "images/generated/web/GW-005-1448.webp"
+    },
+    "images/generated/web/GW-006-1448.webp": {
+      "480": "images/generated/web/GW-006-480.webp",
+      "800": "images/generated/web/GW-006-800.webp",
+      "1448": "images/generated/web/GW-006-1448.webp"
+    },
+    "images/generated/web/GW-007-1448.webp": {
+      "480": "images/generated/web/GW-007-480.webp",
+      "800": "images/generated/web/GW-007-800.webp",
+      "1448": "images/generated/web/GW-007-1448.webp"
+    },
+    "images/generated/web/GW-008-1448.webp": {
+      "480": "images/generated/web/GW-008-480.webp",
+      "800": "images/generated/web/GW-008-800.webp",
+      "1448": "images/generated/web/GW-008-1448.webp"
+    },
+    "images/generated/web/GW-009-1448.webp": {
+      "480": "images/generated/web/GW-009-480.webp",
+      "800": "images/generated/web/GW-009-800.webp",
+      "1448": "images/generated/web/GW-009-1448.webp"
+    },
+    "images/generated/web/GW-010-1448.webp": {
+      "480": "images/generated/web/GW-010-480.webp",
+      "800": "images/generated/web/GW-010-800.webp",
+      "1448": "images/generated/web/GW-010-1448.webp"
+    },
+    "images/generated/web/GW-011-1448.webp": {
+      "480": "images/generated/web/GW-011-480.webp",
+      "800": "images/generated/web/GW-011-800.webp",
+      "1448": "images/generated/web/GW-011-1448.webp"
+    },
+    "images/generated/web/GW-012-1448.webp": {
+      "480": "images/generated/web/GW-012-480.webp",
+      "800": "images/generated/web/GW-012-800.webp",
+      "1448": "images/generated/web/GW-012-1448.webp"
+    },
+    "images/generated/web/MX-001-1500.webp": {
+      "480": "images/generated/web/MX-001-480.webp",
+      "800": "images/generated/web/MX-001-800.webp",
+      "1500": "images/generated/web/MX-001-1500.webp"
+    },
+    "images/generated/web/MX-002-1500.webp": {
+      "480": "images/generated/web/MX-002-480.webp",
+      "800": "images/generated/web/MX-002-800.webp",
+      "1500": "images/generated/web/MX-002-1500.webp"
+    },
+    "images/generated/web/MX-003-1500.webp": {
+      "480": "images/generated/web/MX-003-480.webp",
+      "800": "images/generated/web/MX-003-800.webp",
+      "1500": "images/generated/web/MX-003-1500.webp"
+    },
+    "images/generated/web/MX-004-1500.webp": {
+      "480": "images/generated/web/MX-004-480.webp",
+      "800": "images/generated/web/MX-004-800.webp",
+      "1500": "images/generated/web/MX-004-1500.webp"
+    },
+    "images/generated/web/MX-005-1500.webp": {
+      "480": "images/generated/web/MX-005-480.webp",
+      "800": "images/generated/web/MX-005-800.webp",
+      "1500": "images/generated/web/MX-005-1500.webp"
+    },
+    "images/generated/web/MX-006-1500.webp": {
+      "480": "images/generated/web/MX-006-480.webp",
+      "800": "images/generated/web/MX-006-800.webp",
+      "1500": "images/generated/web/MX-006-1500.webp"
+    },
+    "images/generated/web/filtration-family-1448.webp": {
+      "480": "images/generated/web/filtration-family-480.webp",
+      "800": "images/generated/web/filtration-family-800.webp",
+      "1448": "images/generated/web/filtration-family-1448.webp"
+    },
+    "images/generated/web/metal-mesh-family-1448.webp": {
+      "480": "images/generated/web/metal-mesh-family-480.webp",
+      "800": "images/generated/web/metal-mesh-family-800.webp",
+      "1448": "images/generated/web/metal-mesh-family-1448.webp"
+    },
+    "images/generated/web/wire-binding-1448.webp": {
+      "480": "images/generated/web/wire-binding-480.webp",
+      "800": "images/generated/web/wire-binding-800.webp",
+      "1448": "images/generated/web/wire-binding-1448.webp"
+    },
+    "images/generated/web/wire-fencing-1448.webp": {
+      "480": "images/generated/web/wire-fencing-480.webp",
+      "800": "images/generated/web/wire-fencing-800.webp",
+      "1448": "images/generated/web/wire-fencing-1448.webp"
+    },
+    "images/generated/web/wire-processing-1448.webp": {
+      "480": "images/generated/web/wire-processing-480.webp",
+      "800": "images/generated/web/wire-processing-800.webp",
+      "1448": "images/generated/web/wire-processing-1448.webp"
+    }
+  }
 }

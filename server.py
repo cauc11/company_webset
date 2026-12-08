@@ -76,6 +76,16 @@ def validate(data):
         elif isinstance(value,list):
             for v in value: walk(v)
     walk(data)
+    variants_by_image=data.get('imageVariants',{})
+    if not isinstance(variants_by_image,dict): raise ValueError('响应式图片配置无效')
+    def responsive_path(value):
+        return isinstance(value,str) and re.fullmatch(r'images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.webp',value)
+    for source,variants in variants_by_image.items():
+        if not responsive_path(source) or not isinstance(variants,dict) or source not in variants.values():
+            raise ValueError('响应式图片配置无效')
+        if any(not re.fullmatch(r'[1-9][0-9]{0,3}',width) or not responsive_path(path)
+               for width,path in variants.items()):
+            raise ValueError('响应式图片路径或宽度无效')
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
@@ -99,6 +109,9 @@ class Handler(SimpleHTTPRequestHandler):
                 image_paths.update(p.get('image','') for p in published['products'])
                 image_paths.update(c.get('image','') for c in published['categories'])
                 image_paths.update(item.get('image','') for section in published['sections'] if section['visible'] for item in section['items'])
+                variants=published.get('imageVariants',{})
+                for source in tuple(image_paths):
+                    image_paths.update(variants.get(source,{}).values())
                 for name in sorted(image_paths-{''}):
                     asset=(ROOT/name).resolve()
                     if asset.is_relative_to((ROOT/'images').resolve()) and asset.is_file(): z.write(asset,name)

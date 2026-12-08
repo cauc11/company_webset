@@ -35,6 +35,10 @@ def base_url(site):
             raise ValueError('正式网站地址必须是完整 HTTPS 地址，可包含部署子目录，不能带参数、空格或账号密码')
     return value
 
+def card_sizes(columns):
+    return f'(max-width: 560px) 90vw, (max-width: 900px) 45vw, min({90 / columns:g}vw, {1280 / columns:g}px)'
+
+
 def build(data, translations):
     base=base_url(data['site'])
     show_needs=any(section['id']=='find-by-need' and section['visible'] and section['items']
@@ -51,16 +55,27 @@ def build(data, translations):
         relative=lambda target: posixpath.relpath(target,posixpath.dirname(destination) or '.')
         href=lambda typ='home',ident=None,language=lang: relative(language+'/'+pagefile(typ,ident))
         t=lambda value: tr(value,lang)
-        def image(src,alt,hero=False):
+        def image(src,alt,hero=False,thumbnail_sizes=None):
             caption={'zh':'产品系列示意，非实物照片','en':'Product family illustration · not an actual product photo','ru':'Иллюстрация серии · не фото товара'}[lang]
             label=f'<span class="image-caption">{caption}</span>' if src and src.startswith('images/generated/') else ''
             loading=' loading="eager" fetchpriority="high"' if hero else ' loading="lazy"'
-            return f'<img src="{esc(relative(src))}" alt="{esc(alt)}"{loading}>{label}' if src else f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
-        def card(item,url=None,extra='',link_image=False):
+            if not src:
+                return f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
+            variants=data.get('imageVariants',{}).get(src,{})
+            responsive=''
+            fallback=src
+            if variants and not hero:
+                candidates=', '.join(f'{relative(path)} {width}w' for width,path in sorted(variants.items(),key=lambda item:int(item[0])))
+                sizes=thumbnail_sizes or '(max-width: 900px) 90vw, min(45vw, 640px)'
+                responsive=f' srcset="{esc(candidates)}" sizes="auto, {sizes}"'
+                if thumbnail_sizes:
+                    fallback=variants.get('800',src)
+            return f'<img src="{esc(relative(fallback))}" alt="{esc(alt)}"{loading}{responsive}>{label}'
+        def card(item,url=None,extra='',link_image=False,sizes=card_sizes(3)):
             name=esc(t(item.get('title',item.get('name',{}))))
             title=f'<a href="{esc(url)}">{name}</a>' if url else name
             media_class='media' if item.get('image') else 'media is-empty'
-            media=image(item.get('image'),t(item.get('title',item.get('name',{}))))
+            media=image(item.get('image'),t(item.get('title',item.get('name',{}))),thumbnail_sizes=sizes)
             if link_image and url and item.get('image'):
                 media=f'<a class="card-image-link" href="{esc(url)}">{media}</a>'
             return f'<article class="card"><div class="{media_class}">{media}</div><div class="card-body"><h3>{title}</h3><p>{esc(t(item.get("description",{})))}</p>{extra}</div></article>'
@@ -104,13 +119,13 @@ def build(data, translations):
                             representative=next(iter(series_products),None)
                         target=href('products',representative) if representative else series_url
                         extra=f'<a class="tag" href="{series_url}">{series_label}</a>' if representative else ''
-                        cards.append(card(category,target,extra,link_image=True))
+                        cards.append(card(category,target,extra,link_image=True,sizes=card_sizes(section['columns'])))
                 else:
                     cards=[]
                     for item in section['items']:
                         ids=[pid for pid in item.get('productIds',[]) if pid in products]
                         tags=''.join(f'<a class="tag" href="{href("products",pid)}">{esc(t(products[pid]["name"]))}</a>' for pid in ids)
-                        cards.append(card(item,href('products',ids[0]) if ids else None,tags,link_image=True))
+                        cards.append(card(item,href('products',ids[0]) if ids else None,tags,link_image=True,sizes=card_sizes(section['columns'])))
                 cards=''.join(cards)
                 body+=f'<section id="{esc(section["id"])}" class="content-section {"tinted" if section["type"]=="applications" else ""}" style="--columns:{section["columns"]};--ratio:{section["ratio"]}"><div class="wrap"><div class="section-heading"><h2>{esc(t(section["title"]))}</h2><p>{esc(t(section["description"]))}</p></div><div class="cards">{cards}</div></div></section>'
             body+=f'<section id="about" class="about"><div class="wrap"><span class="eyebrow">{esc(brand)}</span><h2>{w[2]}</h2><p>{esc(t(data["site"]["about"]))}</p><a class="button" href="{href("contact")}">{w[4]}</a></div></section></main>'
