@@ -9,16 +9,16 @@
     "email": "123123132@163.com",
     "phone": "+86158918918918",
     "heroTitle": {
-      "zh": "镀锌丝生产\n工业过滤与金属丝网",
-      "en": "Galvanized wire manufacturing\nIndustrial filtration & metal mesh",
-      "ru": "Производство оцинкованной проволоки\nПромышленная фильтрация и металлические сетки"
+      "zh": "自有工厂生产镀锌丝",
+      "en": "Galvanized wire from our own factory",
+      "ru": "Оцинкованная проволока с нашего завода"
     },
     "heroText": {
-      "zh": "以镀锌丝为核心，连接石油化工过滤、工业筛分与金属丝网需求。从使用场景出发，与我们确认合适的材料和规格。",
-      "en": "Galvanized wire at our core. Metal filtration, industrial screening and mesh products for your application. Tell us your requirements to start the selection process.",
-      "ru": "Основа нашего предложения — оцинкованная проволока. Металлическая фильтрация, промышленные сита и сетки под задачи вашего проекта."
+      "zh": "供应热镀锌丝、电镀锌丝，可按线径、锌层和包装要求询价。需要更换工业滤芯或按图定制丝网件，也可发设备型号、旧件照片或图纸，我们协助确认规格。",
+      "en": "We supply hot-dip and electro-galvanized wire. Tell us the diameter, zinc coating and packaging you need. For replacement filter elements or custom mesh parts, send the equipment model, a photo or a drawing so we can help confirm the specifications.",
+      "ru": "Поставляем проволоку с горячим и электролитическим цинкованием. Укажите нужный диаметр, покрытие и упаковку. Для замены фильтроэлемента или заказа изделия из сетки пришлите модель оборудования, фото детали или чертёж. Поможем уточнить параметры."
     },
-    "heroImage": "images/generated/filtration-family.png",
+    "heroImage": "images/factory-illustrations/galvanized-wire-hero.jpg",
     "about": {
       "zh": "天津市欧刻金属制品有限公司拥有自己的镀锌丝工厂，围绕热镀锌、电镀锌及不同交付形式整理产品方案。同时提供石油化工与工业过滤筛分产品、其他金属丝网的选型与供货沟通。自有生产范围以镀锌丝为主，其他产品的来源、规格和交付条件按订单确认。工厂实景、设备与检验资料将陆续补充。",
       "en": "We operate our own galvanized wire factory, with a catalog organized around hot-dip and electro-galvanizing and different delivery formats. We also handle selection and supply enquiries for petrochemical filtration, industrial screening and other metal mesh. Our own manufacturing focuses on galvanized wire; sourcing, specifications and delivery for other products are confirmed per order. Factory photographs and inspection information will be added.",
@@ -5389,6 +5389,79 @@
     }
   ],
   "sections": [
+    {
+      "id": "find-by-need",
+      "type": "applications",
+      "visible": true,
+      "columns": 3,
+      "ratio": "4/3",
+      "title": {
+        "zh": "按需求找产品",
+        "en": "Find products for your job",
+        "ru": "Подберите продукцию под свою задачу"
+      },
+      "description": {
+        "zh": "找到相近需求，点开对应产品看规格。询价时，把手头已有的信息发给我们即可。",
+        "en": "Choose the closest match and open a product to see its specifications. Start your enquiry with the details you have.",
+        "ru": "Выберите подходящую задачу и откройте карточку товара. Для запроса достаточно тех данных, которые у вас уже есть."
+      },
+      "items": [
+        {
+          "id": "buy-wire",
+          "title": {
+            "zh": "采购镀锌丝",
+            "en": "Buy galvanized wire",
+            "ru": "Купить оцинкованную проволоку"
+          },
+          "description": {
+            "zh": "绑扎、围栏或编网用丝。询价请提供用途、线径、锌层要求、包装形式和数量。",
+            "en": "Wire for tying, fencing or mesh production. Share the application, diameter, zinc coating requirements, packaging and quantity.",
+            "ru": "Проволока для вязки, ограждений или изготовления сетки. Укажите назначение, диаметр, требования к цинковому покрытию, упаковку и количество."
+          },
+          "image": "",
+          "productIds": [
+            "GW-001",
+            "GW-008"
+          ]
+        },
+        {
+          "id": "replace-filter",
+          "title": {
+            "zh": "更换工业滤芯",
+            "en": "Replace an industrial filter element",
+            "ru": "Заменить промышленный фильтроэлемент"
+          },
+          "description": {
+            "zh": "设备型号或旧滤芯照片可以作为起点。询价请提供尺寸、接口、过滤介质和目标精度，已知工况也可一并发来。",
+            "en": "Start with the equipment model or a photo of the old element. Share dimensions, connection, fluid and target filtration rating, plus any operating conditions you know.",
+            "ru": "Начните с модели оборудования или фото старого элемента. Укажите размеры, соединение, рабочую среду, требуемую тонкость фильтрации и известные условия эксплуатации."
+          },
+          "image": "",
+          "productIds": [
+            "FT-005",
+            "FT-008"
+          ]
+        },
+        {
+          "id": "custom-mesh",
+          "title": {
+            "zh": "按图或样品定制网件",
+            "en": "Order custom mesh parts",
+            "ru": "Заказать изделия из сетки"
+          },
+          "description": {
+            "zh": "异形网片、包边件或滤帽。询价请提供图纸、样品或带尺寸的照片，以及材质、网孔和数量要求。",
+            "en": "Shaped screens, rimmed parts or filter caps. Send a drawing, sample or photo with dimensions, plus material, mesh opening and quantity requirements.",
+            "ru": "Фигурные сетки, детали с окантовкой и фильтрующие колпачки. Пришлите чертёж, образец или фото с размерами и укажите материал, размер ячейки и количество."
+          },
+          "image": "",
+          "productIds": [
+            "CF-001",
+            "CF-002"
+          ]
+        }
+      ]
+    },
     {
       "id": "categories",
       "type": "categories",

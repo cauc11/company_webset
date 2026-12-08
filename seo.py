@@ -37,6 +37,8 @@ def base_url(site):
 
 def build(data, translations):
     base=base_url(data['site'])
+    show_needs=any(section['id']=='find-by-need' and section['visible'] and section['items']
+                   for section in data['sections'])
     categories={c['id']:c for c in data['categories']}
     products={p['id']:p for p in data['products']}
     routes={'home':'index.html','catalog':'catalog.html','contact':'contact.html',
@@ -49,14 +51,16 @@ def build(data, translations):
         relative=lambda target: posixpath.relpath(target,posixpath.dirname(destination) or '.')
         href=lambda typ='home',ident=None,language=lang: relative(language+'/'+pagefile(typ,ident))
         t=lambda value: tr(value,lang)
-        def image(src,alt):
+        def image(src,alt,hero=False):
             caption={'zh':'产品系列示意，非实物照片','en':'Product family illustration · not an actual product photo','ru':'Иллюстрация серии · не фото товара'}[lang]
             label=f'<span class="image-caption">{caption}</span>' if src and src.startswith('images/generated/') else ''
-            return f'<img src="{esc(relative(src))}" alt="{esc(alt)}" loading="lazy">{label}' if src else f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
+            loading=' loading="eager" fetchpriority="high"' if hero else ' loading="lazy"'
+            return f'<img src="{esc(relative(src))}" alt="{esc(alt)}"{loading}>{label}' if src else f'<div class="placeholder" role="img" aria-label="{w[6]}"><span>＋</span>{w[6]}</div>'
         def card(item,url=None,extra=''):
             name=esc(t(item.get('title',item.get('name',{}))))
             title=f'<a href="{esc(url)}">{name}</a>' if url else name
-            return f'<article class="card"><div class="media">{image(item.get("image"),name)}</div><div class="card-body"><h3>{title}</h3><p>{esc(t(item.get("description",{})))}</p>{extra}</div></article>'
+            media_class='media' if item.get('image') else 'media is-empty'
+            return f'<article class="card"><div class="{media_class}">{image(item.get("image"),name)}</div><div class="card-body"><h3>{title}</h3><p>{esc(t(item.get("description",{})))}</p>{extra}</div></article>'
         def catalog_cards(items):
             return ''.join(card(p,href('products',p['id']),f'<span class="eyebrow">{esc(p["id"])}</span><p>'+esc(' · '.join(t(v.get('value',v)) for v in list(p['specs'].values())[:2]))+f'</p><a href="{href("products",p["id"])}">{w[8]}</a>') for p in items) or f'<p>{w[9]}</p>'
         def contact_links():
@@ -70,7 +74,16 @@ def build(data, translations):
             return '<div class="social-contact"><div class="social-grid">'+''.join(f'<a class="social-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer"{attrs}><strong>{name}</strong><span>{w[13]}</span></a>' for name,url,attrs in links)+'</div></div>' if links else ''
         title=t(data['site']['heroTitle']);description=t(data['site']['heroText'])
         if kind=='home':
-            body=f'<main><section class="hero-new"><div class="wrap hero-grid"><div><span class="eyebrow">WIRE / MESH / CONNECTION</span><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="actions"><a class="button" href="{href("catalog")}">{w[5]}</a><a class="button secondary" href="{href("contact")}">{w[4]}</a></div></div><div class="hero-media media">{image(data["site"].get("heroImage"),title)}</div></div></section>'
+            first_link='#find-by-need' if show_needs else href('catalog')
+            first_label={'zh':'按需求找产品','en':'Find products for your job','ru':'Подобрать продукцию'}[lang] if show_needs else w[5]
+            hero_src=data['site'].get('heroImage')
+            hero_alt=title
+            hero_caption=''
+            if hero_src=='images/factory-illustrations/galvanized-wire-hero.jpg':
+                hero_alt={'zh':'镀锌丝收线设备与线轴插画','en':'Illustration of a galvanized wire winding machine and reel','ru':'Иллюстрация намоточного станка и катушки оцинкованной проволоки'}[lang]
+                note={'zh':'根据本厂收线实景创作的插画','en':'Illustration based on our factory’s winding station','ru':'Иллюстрация по фото намоточного участка нашего завода'}[lang]
+                hero_caption=f'<span class="image-caption">{note}</span>'
+            body=f'<main><section class="hero-new"><div class="wrap hero-grid"><div><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="actions"><a class="button" href="{first_link}">{first_label}</a><a class="button secondary" href="{href("contact")}">{w[4]}</a></div></div><div class="hero-media media">{image(hero_src,hero_alt,hero=True)}{hero_caption}</div></div></section>'
             for section in data['sections']:
                 if not section['visible']: continue
                 cards=''.join(card(c,href('categories',c['id'])) for c in categories.values()) if section['type']=='categories' else ''.join(card(item,extra=''.join(f'<a class="tag" href="{href("products",pid)}">{esc(t(products[pid]["name"]))}</a>' for pid in item.get('productIds',[]) if pid in products)) for item in section['items'])
@@ -87,9 +100,16 @@ def build(data, translations):
                 label=t(value['label']) if 'label' in value else translations.get(lang,{}).get(spec,spec)
                 specs.append((label,t(value.get('value',value))))
             description=title+' — '+'; '.join(label+': '+value for label,value in specs)
-            rows=''.join(f'<tr><th>{esc(label)}</th><td>{esc(value)}</td></tr>' for label,value in specs)
+            enquiry=p['specs'].get('enquiry')
+            enquiry_text=t(enquiry.get('value',enquiry)) if enquiry else ''
+            table_specs=[pair for spec,pair in zip(p['specs'],specs) if spec!='enquiry' or not enquiry_text]
+            rows=''.join(f'<tr><th>{esc(label)}</th><td>{esc(value)}</td></tr>' for label,value in table_specs)
             inquiry=href('contact')+'?product='+quote(p['id']+' '+title)
-            body=f'<main class="wrap page"><a href="{href("categories",p["category"])}">{w[12]}</a><div class="detail"><div class="media">{image(p["image"],title)}</div><div><span class="eyebrow">{esc(p["id"])}</span><h1>{esc(title)}</h1><p>{esc(t(p.get("description",{})))}</p><h2>{w[8]}</h2><table>{rows}</table><a class="button" href="{esc(inquiry)}">{w[4]}</a></div></div></main>'
+            brief=''
+            if enquiry_text:
+                label={'zh':'询价时请提供','en':'Include in your enquiry','ru':'Что указать в запросе'}[lang]
+                brief=f'<section class="quote-brief"><h2>{label}</h2><p>{esc(enquiry_text)}</p><a class="button" href="{esc(inquiry)}">{w[4]}</a></section>'
+            body=f'<main class="wrap page"><a href="{href("categories",p["category"])}">{w[12]}</a><div class="detail"><div class="media">{image(p["image"],title)}</div><div><span class="eyebrow">{esc(p["id"])}</span><h1>{esc(title)}</h1><p>{esc(t(p.get("description",{})))}</p>{brief}<h2>{w[8]}</h2><table>{rows}</table><a class="button" href="{esc(inquiry)}">{w[4]}</a></div></div></main>'
         else:
             title=w[3];description=w[3]+' — '+brand
             phone=data['site']['phone'];email=data['site']['email'];social=contact_links()

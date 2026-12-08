@@ -43,3 +43,12 @@
 .scroll-controls button:hover{background:#206070}.scroll-controls button:focus-visible{outline:3px solid #e5ad44;outline-offset:3px}
 @media(max-width:560px){.scroll-controls{right:max(10px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}.scroll-controls button{width:44px;height:44px;font-size:22px}}
 @media print{.scroll-controls{display:none}}
+
+#find-by-need{padding-block:42px;scroll-margin-top:24px}
+#find-by-need .cards{grid-template-columns:repeat(var(--columns,3),minmax(0,1fr))}
+#find-by-need .card .media.is-empty{display:none}
+#find-by-need .card-body .tag{margin:3px 6px 3px 0}
+.quote-brief{margin:22px 0;padding:18px 22px;background:#eef5f3;border-left:3px solid #327c69}
+.quote-brief h2{margin:0 0 8px;font-size:1.18rem}
+.quote-brief p{margin:0 0 14px}
+@media(max-width:760px){#find-by-need .cards{grid-template-columns:1fr}}
