@@ -20,9 +20,9 @@
     },
     "heroImage": "images/factory-illustrations/galvanized-wire-hero.jpg",
     "about": {
-      "zh": "天津市欧刻金属制品有限公司以自有镀锌丝生产为主，提供热镀锌丝、电镀锌丝及不同包装和成形方式的产品。同时承接工业过滤、筛分和其他金属丝网产品的选型与供货询价。其他产品的来源、规格和交付条件按订单确认。检验项目及所需资料请在询价时提出。",
-      "en": "Tianjin Ouke Metal Products Co., Ltd. manufactures galvanized wire at its own factory, offering hot-dip and electro-galvanized wire in various packaging and formed configurations. We also handle product selection and supply enquiries for industrial filtration, screening and other metal mesh products. The source, specifications and delivery terms for these other products are agreed for each order. Please specify any inspection or documentation requirements when enquiring.",
-      "ru": "Tianjin Ouke Metal Products Co., Ltd. производит оцинкованную проволоку на собственном предприятии. Предлагаем проволоку с горячим и электролитическим цинковым покрытием в различных вариантах упаковки и формовки. Также принимаем запросы на подбор и поставку изделий для промышленной фильтрации, просеивания и других изделий из металлической сетки. Происхождение, характеристики и условия поставки этих изделий согласуются по каждому заказу. Требования к контролю и документации укажите при запросе."
+      "zh": "天津市欧刻金属制品有限公司拥有自己的镀锌丝工厂，围绕热镀锌、电镀锌及不同交付形式整理产品方案。同时提供石油化工与工业过滤筛分产品、其他金属丝网的选型与供货沟通。自有生产范围以镀锌丝为主，其他产品的来源、规格和交付条件按订单确认。工厂实景、设备与检验资料将陆续补充。",
+      "en": "Tianjin Ouke Metal Products Co., Ltd. operates its own galvanized wire factory, with a catalog organized around hot-dip and electro-galvanizing and different delivery formats. We also handle selection and supply enquiries for petrochemical filtration, industrial screening and other metal mesh. Our own manufacturing focuses on galvanized wire; sourcing, specifications and delivery for other products are confirmed per order. Factory photographs and inspection information will be added.",
+      "ru": "У нас собственное производство оцинкованной проволоки. Каталог охватывает горячее и электролитическое цинкование и различные формы поставки. Также принимаем запросы на фильтрацию для нефтехимии, промышленные сита и металлические сетки. Собственное производство сосредоточено на проволоке; происхождение и условия поставки других изделий согласуются по заказу. Фото цехов и сведения о контроле будут добавлены."
     },
     "publicUrl": "https://oukemetalworks.com",
     "linkedin": "",
@@ -56,8 +56,8 @@
       },
       "description": {
         "zh": "面向石油化工与工业过滤。金属滤网、烧结滤材、滤芯、楔形丝筛网与石油振动筛网。",
-        "en": "For petrochemical and industrial filtration: woven filter mesh, sintered filter media, filter elements, wedge-wire screens and shale shaker screens.",
-        "ru": "Для нефтехимии и промышленной фильтрации: фильтрующие сетки, спечённые фильтрующие материалы, фильтроэлементы, щелевые сита и ситовые панели для буровых вибросит."
+        "en": "For petrochemical and industrial filtration: metal filter mesh, sintered media, elements, wedge-wire and oilfield shaker screens.",
+        "ru": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые экраны и сита для буровых вибросит."
       },
       "image": "images/generated/web/filtration-family-1448.webp"
     },
@@ -71,7 +71,7 @@
       "description": {
         "zh": "按图纸或样品沟通。异形网片、过滤帽杯、锥形滤篮、定制滤芯、筛分组件与丝网除沫器。",
         "en": "Enquiries by drawing or sample: shaped screens, filter caps and cups, conical baskets, custom elements, screen assemblies and demisters.",
-        "ru": "По чертежу или образцу: фигурные сетки, колпачки и стаканы, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители."
+        "ru": "По чертежу или образцу: фигурные сетки, колпачки и чашки, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители."
       },
       "image": "images/generated/web/filtration-family-1448.webp"
     },
@@ -114,7 +114,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -127,7 +127,7 @@
           "value": {
             "zh": "0.38–4.00 mm",
             "en": "0.38–4.00 mm",
-            "ru": "0,38–4,00 мм"
+            "ru": "0.38–4.00 mm"
           }
         },
         "coating": {
@@ -151,7 +151,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -186,7 +186,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -215,7 +215,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -228,7 +228,7 @@
           "value": {
             "zh": "0.38–4.00 mm",
             "en": "0.38–4.00 mm",
-            "ru": "0,38–4,00 мм"
+            "ru": "0.38–4.00 mm"
           }
         },
         "coating": {
@@ -252,7 +252,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -287,7 +287,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -316,7 +316,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -329,7 +329,7 @@
           "value": {
             "zh": "1.60–4.00 mm",
             "en": "1.60–4.00 mm",
-            "ru": "1,60–4,00 мм"
+            "ru": "1.60–4.00 mm"
           }
         },
         "coating": {
@@ -353,7 +353,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -388,7 +388,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -417,7 +417,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -430,7 +430,7 @@
           "value": {
             "zh": "0.70–1.60 mm",
             "en": "0.70–1.60 mm",
-            "ru": "0,70–1,60 мм"
+            "ru": "0.70–1.60 mm"
           }
         },
         "coating": {
@@ -489,7 +489,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -500,7 +500,7 @@
       "category": "galvanized_wire",
       "name": {
         "zh": "硬态镀锌丝",
-        "en": "Hard-temper galvanized wire",
+        "en": "Hard galvanized wire",
         "ru": "Твёрдая оцинкованная проволока"
       },
       "description": {
@@ -518,7 +518,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -531,7 +531,7 @@
           "value": {
             "zh": "1.60–4.00 mm",
             "en": "1.60–4.00 mm",
-            "ru": "1,60–4,00 мм"
+            "ru": "1.60–4.00 mm"
           }
         },
         "coating": {
@@ -590,7 +590,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -619,7 +619,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -632,7 +632,7 @@
           "value": {
             "zh": "0.38–4.00 mm",
             "en": "0.38–4.00 mm",
-            "ru": "0,38–4,00 мм"
+            "ru": "0.38–4.00 mm"
           }
         },
         "coating": {
@@ -656,7 +656,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -691,7 +691,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -720,7 +720,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -733,7 +733,7 @@
           "value": {
             "zh": "0.38–4.00 mm",
             "en": "0.38–4.00 mm",
-            "ru": "0,38–4,00 мм"
+            "ru": "0.38–4.00 mm"
           }
         },
         "coating": {
@@ -757,7 +757,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -792,7 +792,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -821,7 +821,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -834,7 +834,7 @@
           "value": {
             "zh": "0.38–4.00 mm",
             "en": "0.38–4.00 mm",
-            "ru": "0,38–4,00 мм"
+            "ru": "0.38–4.00 mm"
           }
         },
         "coating": {
@@ -858,7 +858,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -893,7 +893,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -922,7 +922,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -935,7 +935,7 @@
           "value": {
             "zh": "0.70–2.00 mm",
             "en": "0.70–2.00 mm",
-            "ru": "0,70–2,00 мм"
+            "ru": "0.70–2.00 mm"
           }
         },
         "coating": {
@@ -959,7 +959,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "dimensions": {
@@ -994,7 +994,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1023,7 +1023,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -1036,7 +1036,7 @@
           "value": {
             "zh": "0.70–1.60 mm",
             "en": "0.70–1.60 mm",
-            "ru": "0,70–1,60 мм"
+            "ru": "0.70–1.60 mm"
           }
         },
         "coating": {
@@ -1060,7 +1060,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "dimensions": {
@@ -1095,7 +1095,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1124,7 +1124,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -1137,7 +1137,7 @@
           "value": {
             "zh": "0.80–1.60 mm",
             "en": "0.80–1.60 mm",
-            "ru": "0,80–1,60 мм"
+            "ru": "0.80–1.60 mm"
           }
         },
         "coating": {
@@ -1161,7 +1161,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "dimensions": {
@@ -1196,7 +1196,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1225,7 +1225,7 @@
           },
           "value": {
             "zh": "低碳钢丝；钢号按订单确认。",
-            "en": "Low-carbon steel wire. Steel grade to be agreed when ordering.",
+            "en": "Low-carbon steel wire. Steel grade by order.",
             "ru": "Проволока из низкоуглеродистой стали. Марка стали согласуется при заказе."
           }
         },
@@ -1238,7 +1238,7 @@
           "value": {
             "zh": "0.38–4.00 mm",
             "en": "0.38–4.00 mm",
-            "ru": "0,38–4,00 мм"
+            "ru": "0.38–4.00 mm"
           }
         },
         "coating": {
@@ -1262,7 +1262,7 @@
           "value": {
             "zh": "按用途约定抗拉强度（MPa）和伸长率（%）；需要时明确弯曲或卷绕验收要求。",
             "en": "Agree tensile strength (MPa) and elongation (%) for the application. Specify bend or wrap test requirements where needed.",
-            "ru": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+            "ru": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
           }
         },
         "delivery": {
@@ -1297,7 +1297,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1308,7 +1308,7 @@
       "category": "industrial_filtration",
       "name": {
         "zh": "不锈钢编织过滤网",
-        "en": "Stainless steel woven filter mesh",
+        "en": "Stainless woven filter mesh",
         "ru": "Нержавеющая тканая фильтрующая сетка"
       },
       "description": {
@@ -1326,7 +1326,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316 / 316L; марка согласуется при заказе."
           }
         },
@@ -1363,7 +1363,7 @@
           "value": {
             "zh": "平纹或斜纹；方孔规格同时确认目数、净孔和丝径。",
             "en": "Plain or twill weave. Confirm mesh count, clear aperture and wire diameter together for square mesh.",
-            "ru": "Полотняное или саржевое плетение. Для квадратной ячейки согласуйте число ячеек на дюйм (mesh), просвет и диаметр проволоки."
+            "ru": "Полотняное или саржевое плетение. Для квадратной ячейки согласуйте число ячеек, просвет и диаметр проволоки."
           }
         },
         "rating": {
@@ -1398,7 +1398,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1410,12 +1410,12 @@
       "name": {
         "zh": "席型过滤网",
         "en": "Dutch weave filter mesh",
-        "ru": "Фильтровая сетка галунного (голландского) плетения"
+        "ru": "Фильтрующая сетка голландского плетения"
       },
       "description": {
         "zh": "席型网采用不同的经纬丝排列形成致密孔道。可按介质、流量和目标截留要求选择组织。",
-        "en": "Dutch-weave filter mesh uses closely packed warp and weft wires to form fine, tortuous flow passages. Select the weave according to the process fluid, flow rate and particle retention requirements.",
-        "ru": "Фильтровая сетка галунного плетения образует тонкие извилистые каналы за счёт плотного расположения проволок основы и утка. Плетение подбирают с учётом рабочей среды, расхода и требований к удержанию частиц."
+        "en": "Dutch weave uses different warp and weft arrangements to form narrow through-pores. Choose a weave for the fluid, flow and retention required.",
+        "ru": "Голландское плетение образует узкие каналы за счёт различной укладки основы и утка. Тип плетения подбирают по среде, расходу и требованиям к удержанию."
       },
       "image": "images/generated/web/FT-002-1448.webp",
       "specs": {
@@ -1427,7 +1427,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -1452,7 +1452,7 @@
           "value": {
             "zh": "不能仅用目数换算过滤精度。询价时注明目标粒径、截留效率和测试方法。",
             "en": "Mesh count alone cannot determine filtration rating. State the target particle size, retention efficiency and test method.",
-            "ru": "По одному числу ячеек на дюйм (mesh) тонкость фильтрации не определяют. Укажите размер частиц, эффективность удержания и метод испытаний."
+            "ru": "По одному числу ячеек тонкость фильтрации не определяют. Укажите размер частиц, эффективность удержания и метод испытаний."
           }
         },
         "dimensions": {
@@ -1487,7 +1487,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1516,7 +1516,7 @@
           },
           "value": {
             "zh": "不锈钢 316L，牌号按订单确认。",
-            "en": "Stainless steel 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 316L, grade by order.",
             "ru": "Нержавеющая сталь 316L; марка согласуется при заказе."
           }
         },
@@ -1588,7 +1588,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1617,7 +1617,7 @@
           },
           "value": {
             "zh": "不锈钢 316L，牌号按订单确认。",
-            "en": "Stainless steel 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 316L, grade by order.",
             "ru": "Нержавеющая сталь 316L; марка согласуется при заказе."
           }
         },
@@ -1654,7 +1654,7 @@
           "value": {
             "zh": "分别约定截留性能、孔隙率、透气性或泡点的检验方法及验收值。",
             "en": "Specify test methods and acceptance values separately for retention, porosity, air permeability or bubble point.",
-            "ru": "Отдельно согласуйте методы и критерии для удержания частиц, пористости, воздухопроницаемости или давления появления первого пузырька."
+            "ru": "Отдельно согласуйте методы и критерии для удержания частиц, пористости, воздухопроницаемости или давления точки пузырька."
           }
         },
         "enquiry": {
@@ -1677,7 +1677,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1778,7 +1778,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1790,7 +1790,7 @@
       "name": {
         "zh": "楔形丝筛管与筛板",
         "en": "Wedge-wire screens",
-        "ru": "Щелевые сита из клиновидной проволоки"
+        "ru": "Щелевые экраны из клиновидной проволоки"
       },
       "description": {
         "zh": "楔形筛丝与支撑条组成狭缝结构，可做筛管或筛板，用于工艺用水筛分和固液分离。",
@@ -1807,7 +1807,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -1867,7 +1867,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1878,8 +1878,8 @@
       "category": "industrial_filtration",
       "name": {
         "zh": "石油振动筛网",
-        "en": "Shale shaker screens",
-        "ru": "Ситовые панели для буровых вибросит"
+        "en": "Oilfield shaker screens",
+        "ru": "Сита для буровых вибросит"
       },
       "description": {
         "zh": "用于钻井液振动筛的替换筛网。选型需同时核对设备适配尺寸和筛分要求。",
@@ -1919,9 +1919,9 @@
             "ru": "Характеристики фильтрации"
           },
           "value": {
-            "zh": "如需按 API RP 13C 标示筛号，请在询价时提出，并核对具体型号的检测报告和标识，包括筛号、D100 分离粒径、导流能力和净有效筛分面积。本页不表示产品已获 API 认证，也不承诺现场处理量。",
-            "en": "If an API RP 13C screen designation is required, specify it when enquiring and verify the model-specific test report and label, including the screen designation, D100 separation, conductance and non-blanked open area. This page does not claim API certification or guarantee field throughput.",
-            "ru": "Если требуется обозначение сита по API RP 13C, укажите это в запросе и проверьте протокол испытаний и маркировку конкретной модели: номер сита, размер разделения D100, гидравлическую проводимость и открытую рабочую площадь. Эта страница не подтверждает сертификацию API и не гарантирует производительность в рабочих условиях."
+            "zh": "如需 API RP 13C 筛号，请核对该型号的筛号、D100 分离粒径、导流能力及净有效筛分面积，以检测和标识为准。",
+            "en": "For an API RP 13C designation, verify the model’s designation, D100 cut point, conductance and non-blanked area from its test and label.",
+            "ru": "Для обозначения по API RP 13C проверьте номер, точку разделения D100, проводимость и незакрытую площадь по протоколу и маркировке."
           }
         },
         "enquiry": {
@@ -1944,7 +1944,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -1973,7 +1973,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -2045,7 +2045,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2056,7 +2056,7 @@
       "category": "custom_fabrication",
       "name": {
         "zh": "异形切片与包边过滤网",
-        "en": "Shaped filter screens & rimmed mesh",
+        "en": "Shaped filter discs & rimmed screens",
         "ru": "Фигурные фильтрующие диски и сетки с ободком"
       },
       "description": {
@@ -2074,7 +2074,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -2134,7 +2134,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2146,12 +2146,12 @@
       "name": {
         "zh": "过滤帽与过滤杯",
         "en": "Filter caps & cups",
-        "ru": "Фильтрующие колпачки и стаканы"
+        "ru": "Фильтрующие колпачки и чашки"
       },
       "description": {
         "zh": "成形后装在阀门、喷嘴或小型设备入口的过滤帽和滤杯，可按安装空间确定深度与边缘形式。",
         "en": "Formed filter caps and cups for valve, nozzle or compact equipment inlets. Depth and edge form match the available space.",
-        "ru": "Формованные фильтрующие колпачки и стаканы для установки на входе клапанов, форсунок и малогабаритного оборудования. Глубину и форму кромки согласуют с учётом монтажного пространства."
+        "ru": "Формованные колпачки и чашки для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту."
       },
       "image": "images/generated/web/CF-002-1500.webp",
       "specs": {
@@ -2163,7 +2163,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -2188,7 +2188,7 @@
           "value": {
             "zh": "帽形、杯形、半球形或带翻边；按图确认成形方式以及成形后的网孔要求。",
             "en": "Cap, cup, dome or flanged shape. Agree the forming process and the aperture requirements after forming.",
-            "ru": "Колпачок, стакан, полусфера или отбортовка. Согласуйте формовку и требования к ячейке после неё."
+            "ru": "Колпачок, чашка, полусфера или отбортовка. Согласуйте формовку и требования к ячейке после неё."
           }
         },
         "enquiry": {
@@ -2211,7 +2211,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2240,7 +2240,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -2300,7 +2300,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2401,7 +2401,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2430,7 +2430,7 @@
           },
           "value": {
             "zh": "不锈钢 304 / 316L，牌号按订单确认。",
-            "en": "Stainless steel 304 / 316L, grade to be agreed when ordering.",
+            "en": "Stainless steel 304 / 316L, grade by order.",
             "ru": "Нержавеющая сталь 304 / 316L; марка согласуется при заказе."
           }
         },
@@ -2466,8 +2466,8 @@
           },
           "value": {
             "zh": "确认筛丝方向、流向、支撑间距及接口形式。",
-            "en": "Confirm profile-wire orientation, flow direction, support spacing and connection type.",
-            "ru": "Согласуйте ориентацию профильной проволоки, направление потока, расстояние между опорами и тип соединения."
+            "en": "Confirm slot orientation, flow direction, support pitch and fitting type.",
+            "ru": "Согласуйте направление щелей и потока, шаг опор и тип соединения."
           }
         },
         "enquiry": {
@@ -2490,7 +2490,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2507,7 +2507,7 @@
       "description": {
         "zh": "丝网除沫器通过网垫捕集气流中的夹带液滴，并让聚并后的液体排出。适用于塔器及其他气液分离设备。",
         "en": "A mesh pad captures entrained droplets and lets coalesced liquid drain. It is used in vessels and other gas–liquid separators.",
-        "ru": "Сетчатый пакет улавливает капли из газового потока и отводит жидкость после слияния капель. Применяется в колоннах и других газожидкостных сепараторах."
+        "ru": "Сетчатый пакет улавливает капли из газового потока и отводит укрупнившуюся жидкость. Применяется в колоннах и других газожидкостных сепараторах."
       },
       "image": "images/generated/web/CF-006-1500.webp",
       "specs": {
@@ -2567,7 +2567,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2609,7 +2609,7 @@
           "value": {
             "zh": "丝径参考 0.5–3.0 mm，净孔参考 2–50 mm；两者及目数须配套确认。",
             "en": "Reference wire diameter: 0.5–3.0 mm. Reference clear aperture: 2–50 mm. Confirm both with mesh count.",
-            "ru": "Справочный диаметр проволоки: 0,5–3,0 мм, ячейка в свету: 2–50 мм. Согласуйте оба размера и число ячеек на дюйм (mesh)."
+            "ru": "Справочный диаметр проволоки: 0,5–3,0 мм, ячейка в свету: 2–50 мм. Согласуйте оба размера и число ячеек."
           }
         },
         "construction": {
@@ -2633,7 +2633,7 @@
           "value": {
             "zh": "材质、编织方式、丝径、净孔或目数、幅宽或片材尺寸、表面和数量。",
             "en": "Grade, weave, wire diameter, aperture or mesh count, roll width or sheet size, finish and quantity.",
-            "ru": "Материал, плетение, диаметр, ячейка или число ячеек на дюйм (mesh), ширина или размер листа, поверхность и количество."
+            "ru": "Материал, плетение, диаметр, ячейка или число ячеек, ширина или размер листа, поверхность и количество."
           }
         },
         "confirmation": {
@@ -2644,7 +2644,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2685,7 +2685,7 @@
           },
           "value": {
             "zh": "分别填写纵横丝径与网格尺寸。请注明网格尺寸指净孔还是中心距。",
-            "en": "Specify wire diameters and grid dimensions in both directions. Indicate whether grid size means clear opening or centre-to-centre spacing.",
+            "en": "Specify wire diameters and grid dimensions in both directions. Indicate whether grid size means clear opening or center spacing.",
             "ru": "Укажите диаметры проволок и размеры сетки в обоих направлениях. Уточните: просвет между проволоками или шаг по центрам."
           }
         },
@@ -2733,7 +2733,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2810,7 +2810,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2863,7 +2863,7 @@
           },
           "value": {
             "zh": "圆孔、方孔或长圆孔；确认直排或错排、孔中心距、开孔率、无孔边和去毛刺要求。",
-            "en": "Round, square or slotted holes. Confirm straight or staggered pattern, centre-to-centre spacing, open area, margins and deburring.",
+            "en": "Round, square or slotted holes. Confirm straight or staggered pattern, center spacing, open area, margins and deburring.",
             "ru": "Круглые, квадратные или продолговатые отверстия. Согласуйте схему, шаг по центрам, долю открытой площади, поля и удаление заусенцев."
           }
         },
@@ -2887,7 +2887,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -2898,7 +2898,7 @@
       "category": "metal_mesh",
       "name": {
         "zh": "金属围栏与防护网",
-        "en": "Metal fencing & protective mesh",
+        "en": "Metal fencing & protection",
         "ru": "Металлические ограждения и защитные сетки"
       },
       "description": {
@@ -2941,7 +2941,7 @@
           "value": {
             "zh": "镀锌、喷粉或 PVC 涂层按基材及使用环境确认；明确丝径指基丝还是涂层后的成品。",
             "en": "Agree galvanizing, powder coating or PVC for substrate and exposure. Specify bare-wire or finished coated diameter.",
-            "ru": "Цинковое, порошковое или ПВХ-покрытие согласуют с учётом материала основы и условий эксплуатации. Уточните, указан ли диаметр проволоки без покрытия или готовой проволоки с покрытием."
+            "ru": "Цинк, порошок или ПВХ согласуются по основе и условиям. Уточните диаметр основы или готового изделия с покрытием."
           }
         },
         "enquiry": {
@@ -2964,7 +2964,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -3041,7 +3041,7 @@
           },
           "value": {
             "zh": "参考尺寸用于询价。实际规格、可供组合及验收要求以订单确认文件为准。",
-            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation.",
+            "en": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
             "ru": "Справочные размеры приведены для запроса. Итоговые характеристики, доступные сочетания и требования к приёмке согласуются в заказе."
           }
         }
@@ -3151,7 +3151,7 @@
       "description": {
         "zh": "请提供介质、温度、压力、流量和目标过滤要求，避免仅凭目数选型。",
         "en": "Share the fluid, temperature, pressure, flow and filtration requirements. Mesh count alone is not a selection specification.",
-        "ru": "Укажите рабочую среду, температуру, давление, расход и требования к фильтрации. Одного числа ячеек на дюйм (mesh) недостаточно для подбора."
+        "ru": "Укажите среду, температуру, давление, расход и требования к фильтрации."
       },
       "visible": true,
       "columns": 3,
@@ -3327,7 +3327,7 @@
         {
           "id": "inspection",
           "title": {
-            "zh": "线材收卷与整理",
+            "zh": "一轴好丝，细心收整",
             "en": "Carefully wound, reel by reel",
             "ru": "Аккуратная намотка каждой катушки"
           },
