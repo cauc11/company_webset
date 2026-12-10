@@ -74,3 +74,12 @@ footer .brand-logo{width:145px}
 .contact-method a{color:inherit;text-underline-offset:.22em;overflow-wrap:anywhere}
 .contact-method a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .contact-note{color:#46616a;font-size:.8rem}
+
+.contact-copy-status{margin:8px 0 0;color:#46616a;font-size:.86rem;overflow-wrap:anywhere}
+.contact-channel{margin-top:20px}
+.contact-channel h3{margin:0 0 8px;font-size:1rem}
+.contact-channel>div{display:flex;flex-wrap:wrap;gap:8px}
+.contact-channel .social-link{display:inline-flex;justify-content:center;min-height:44px;padding:8px 16px;font-weight:600}
+.contact-channel--chat .social-link{color:#164d42;background:#eef6f1}
+.contact-channel--profiles{padding-top:15px;border-top:1px solid var(--line)}
+.contact-channel--profiles .social-link{background:transparent}

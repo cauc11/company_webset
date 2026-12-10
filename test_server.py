@@ -41,6 +41,10 @@ with tempfile.TemporaryDirectory() as tmp:
             assert b'mailto:sales%40example.com' in contact and b'mailto:orders%40example.com' in contact
             assert contact.count(b'class="contact-note"')==1
             assert contact.count(b'data-inquiry="email"')==2
+            assert contact.count(b'data-contact-copy')==4
+            assert b'contact-channel--chat' in contact and b'contact-channel--profiles' not in contact
+            assert b'target="_blank"' not in contact
+        assert 'js/contact-actions.js' in package.namelist()
         duplicate=copy.deepcopy(draft)
         duplicate['site']['emails']=['sales@example.com','Sales@example.com']
         for invalid in [[],{'version':1},dict(draft,products=draft['products']+[draft['products'][0]]),duplicate]:

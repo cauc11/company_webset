@@ -96,21 +96,34 @@ function contactMethods(){
  const subject=encodeURIComponent(w(4)+(product?' · '+product:''));
  const phones=values('phone').map(phone=>{
   const number=dial(phone);
-  const link=/^\+?[0-9]{3,15}$/.test(number)?`<a href="tel:${number}">${esc(phone)}</a>`:esc(phone);
+  const link=/^\+?[0-9]{3,15}$/.test(number)?`<a data-contact-copy href="tel:${number}">${esc(phone)}</a>`:esc(phone);
   const note=whatsapp&&digits(phone)===whatsapp?`<span class="contact-note">${whatsappNote}</span>`:'';
   return `<li>${link}${note}</li>`;
  });
- const emails=values('email').map(email=>`<li><a href="mailto:${encodeURIComponent(email)}?subject=${subject}">${esc(email)}</a></li>`);
+ const emails=values('email').map(email=>`<li><a data-contact-copy href="mailto:${encodeURIComponent(email)}?subject=${subject}">${esc(email)}</a></li>`);
  const groups=[[phoneTitle,phones],[emailTitle,emails]].filter(([,rows])=>rows.length)
   .map(([title,rows])=>`<section class="contact-method"><h3>${title}</h3><ul>${rows.join('')}</ul></section>`).join('');
  return groups?`<div class="contact-methods">${groups}</div>`:'';
 }
 function contactLinks(){
-const action={zh:'打开联系页面',en:'Open contact page',ru:'Открыть страницу контакта'}[lang];
-const links=[];const phone=String(data.site.whatsapp||'').replace(/[ ()+-]/g,'');
-if(/^[1-9]\d{6,14}$/.test(phone)){const product=new URLSearchParams(location.search).get('product')||'';links.push(['WhatsApp','https://wa.me/'+phone+'?text='+encodeURIComponent(w(4)+(product?' · '+product:''))])}
-for(const [key,label] of [['linkedin','LinkedIn'],['telegram','Telegram'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']]){try{const url=new URL(data.site[key]);if(url.protocol==='https:'&&!url.username&&!url.password)links.push([label,url.href])}catch{}}
-return links.length?`<div class="social-contact"><div class="social-grid">${links.map(([label,url])=>`<a class="social-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><strong>${label}</strong><span>${action}</span></a>`).join('')}</div></div>`:'';
+ const [chatTitle,profilesTitle]={
+  zh:['在线聊天','企业动态'],en:['Chat with us','Company updates'],
+  ru:['Написать нам','Новости компании']
+ }[lang];
+ const chat=[], profiles=[];
+ const phone=String(data.site.whatsapp||'').replace(/[ ()+-]/g,'');
+ if(/^[1-9]\d{6,14}$/.test(phone)){
+  const product=new URLSearchParams(location.search).get('product');
+  chat.push(['WhatsApp','https://wa.me/'+phone+'?text='+encodeURIComponent(w(4)+(product?' · '+product:''))]);
+ }
+ for(const [key,label] of [['linkedin','LinkedIn'],['telegram','Telegram'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']]){
+  try{
+   const url=new URL(data.site[key]);
+   if(url.protocol==='https:'&&!url.username&&!url.password)(key==='telegram'?chat:profiles).push([label,url.href]);
+  }catch{}
+ }
+ return [['chat',chatTitle,chat],['profiles',profilesTitle,profiles]].filter(([, ,links])=>links.length)
+  .map(([kind,title,links])=>`<section class="contact-channel contact-channel--${kind}"><h3>${title}</h3><div>${links.map(([label,url])=>`<a class="social-link" href="${esc(url)}">${label}</a>`).join('')}</div></section>`).join('');
 }
 function hero(){
  const showNeeds=data.sections.some(s=>s.id==='find-by-need'&&s.visible&&s.items.length);

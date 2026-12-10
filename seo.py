@@ -43,6 +43,11 @@ CONTACT_LABELS = {
     'en': ('Phone', 'Email', 'Also on WhatsApp'),
     'ru': ('Телефон', 'Электронная почта', 'Этот же номер в WhatsApp'),
 }
+CHANNEL_LABELS = {
+    'zh': ('在线聊天', '企业动态'),
+    'en': ('Chat with us', 'Company updates'),
+    'ru': ('Написать нам', 'Новости компании'),
+}
 
 
 def contact_values(site, key):
@@ -59,11 +64,11 @@ def contact_groups(site, lang, subject):
     phones = []
     for phone in contact_values(site, 'phone'):
         number = dial_number(phone)
-        link = f'<a href="tel:{number}">{esc(phone)}</a>' if re.fullmatch(r'\+?[0-9]{3,15}', number) else esc(phone)
+        link = f'<a data-contact-copy href="tel:{number}">{esc(phone)}</a>' if re.fullmatch(r'\+?[0-9]{3,15}', number) else esc(phone)
         badge = f'<span class="contact-note">{same_whatsapp}</span>' if whatsapp and number.lstrip('+') == whatsapp else ''
         phones.append(f'<li>{link}{badge}</li>')
     emails = [
-        f'<li><a data-inquiry="email" href="mailto:{quote(email)}?subject={quote(subject)}">{esc(email)}</a></li>'
+        f'<li><a data-contact-copy data-inquiry="email" href="mailto:{quote(email)}?subject={quote(subject)}">{esc(email)}</a></li>'
         for email in contact_values(site, 'email')
     ]
     groups = ''.join(
@@ -116,14 +121,22 @@ def build(data, translations):
         def catalog_cards(items):
             return ''.join(card(p,href('products',p['id']),f'<span class="eyebrow">{esc(p["id"])}</span><p>'+esc(' · '.join(t(v.get('value',v)) for v in list(p['specs'].values())[:2]))+f'</p><a href="{href("products",p["id"])}">{w[8]}</a>') for p in items) or f'<p>{w[9]}</p>'
         def contact_links():
-            links=[]
+            chat=[]
+            profiles=[]
             number=re.sub(r'[ ()+-]','',data['site'].get('whatsapp',''))
-            if re.fullmatch(r'[1-9]\d{6,14}',number): links.append(('WhatsApp','https://wa.me/'+number+'?text='+quote(w[4]),' data-inquiry="whatsapp"'))
+            if re.fullmatch(r'[1-9]\d{6,14}',number):
+                chat.append(('WhatsApp','https://wa.me/'+number+'?text='+quote(w[4]),' data-inquiry="whatsapp"'))
             for name in ('linkedin','telegram','facebook','instagram','youtube'):
                 value=data['site'].get(name,'');url=urlparse(value)
                 if url.scheme=='https' and url.hostname and not url.username and not url.password:
-                    links.append(({'linkedin':'LinkedIn','telegram':'Telegram','facebook':'Facebook','instagram':'Instagram','youtube':'YouTube'}[name],value,''))
-            return '<div class="social-contact"><div class="social-grid">'+''.join(f'<a class="social-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer"{attrs}><strong>{name}</strong><span>{w[13]}</span></a>' for name,url,attrs in links)+'</div></div>' if links else ''
+                    group=chat if name=='telegram' else profiles
+                    group.append(({'linkedin':'LinkedIn','telegram':'Telegram','facebook':'Facebook','instagram':'Instagram','youtube':'YouTube'}[name],value,''))
+            blocks=[]
+            for kind,label,links in zip(('chat','profiles'),CHANNEL_LABELS[lang],(chat,profiles)):
+                if not links: continue
+                anchors=''.join(f'<a class="social-link" href="{esc(url)}"{attrs}>{name}</a>' for name,url,attrs in links)
+                blocks.append(f'<section class="contact-channel contact-channel--{kind}"><h3>{label}</h3><div>{anchors}</div></section>')
+            return ''.join(blocks)
         title=t(data['site']['heroTitle']);description=t(data['site']['heroText'])
         if kind=='home':
             first_link='#find-by-need' if show_needs else href('catalog')
@@ -201,7 +214,9 @@ def build(data, translations):
             head+=f'<meta property="og:url" content="{esc(canonical)}">'
         if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
         head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title+" | "+brand)}"><meta property="og:description" content="{esc(description[:300])}">'
-        scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in (['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']))
+        script_names=['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']
+        if kind=='contact': script_names.append('contact-actions.js')
+        scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in script_names)
         return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title+" | "+brand)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
     output={}
     for lang in LANGS:
