@@ -56,3 +56,11 @@
 .card-image-link{display:block;height:100%}
 .card-image-link:focus-visible{outline:3px solid #e5ad44;outline-offset:-4px}
 .content-section .card h3 a:hover,.content-section .card h3 a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+
+/* OUKE V1 identity: keep the company name readable at every screen size. */
+.site-header .brand,footer .brand{flex-direction:column;align-items:flex-start;gap:4px;max-width:310px;min-width:0}
+.brand-logo{display:block;width:174px;max-width:100%;height:auto;object-fit:contain}
+.brand-name{font-size:13px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.site-header .nav{padding-block:12px}
+footer .brand-logo{width:145px}
+@media(max-width:560px){.site-header .brand{max-width:calc(100% - 105px)}.brand-logo{width:145px}.brand-name{font-size:11px}.site-header .nav{column-gap:10px}}
