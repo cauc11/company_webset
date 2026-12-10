@@ -9,6 +9,7 @@ from urllib.parse import quote, urlparse
 from xml.etree import ElementTree as ET
 
 LANGS = ('zh', 'en', 'ru')
+BRAND_LOGO = 'images/branding/ouke-logo-v1.png'
 TEXT = {
     'zh': ['首页','产品中心','关于我们','联系我们','联系询价','查看产品','图片待添加','所有产品','产品规格','暂无产品','发送邮件询价','联系方式待补充','返回产品列表','打开联系页面'],
     'en': ['Home','Products','About','Contact','Request a quote','Explore products','Image coming soon','All products','Specifications','No products yet','Enquire by email','Contact details coming soon','Back to products','Open contact page'],
@@ -203,8 +204,9 @@ def build(data, translations):
             body=f'<main class="wrap page contact"><h1>{w[3]}</h1><p>{esc(t(data["site"]["about"]))}</p><div class="contact-panel"><h2>{esc(brand)}</h2>{contacts or "<p>"+w[11]+"</p>"}</div></main>'
         current=' aria-current="page"'
         language_links=''.join(f'<a href="{href(kind,key,l)}" hreflang="{l}" lang="{l}" class="{"selected" if l==lang else ""}"{current if l==lang else ""}>{label}</a>' for l,label in zip(LANGS,('中文','EN','RU')))
-        header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{relative("images/branding/ouke-logo-v1.png")}" alt="OUKE" width="2172" height="724"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a><a href="{href()}#about">{w[2]}</a><a href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
-        footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{relative("images/branding/ouke-logo-v1.png")}" alt="OUKE" width="2172" height="724"><span class="brand-name">{esc(brand)}</span></div><div><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a></div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
+        logo_path=relative(BRAND_LOGO)
+        header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="2172" height="724"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a><a href="{href()}#about">{w[2]}</a><a href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
+        footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="2172" height="724"><span class="brand-name">{esc(brand)}</span></div><div><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a></div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
         head=f'<meta name="description" content="{esc(description[:300])}">'
         if base and not (legacy and kind=='catalog'):
             canonical=base+'/'+lang+'/'+pagefile(kind,key)

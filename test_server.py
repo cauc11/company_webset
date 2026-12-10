@@ -30,6 +30,11 @@ with tempfile.TemporaryDirectory() as tmp:
         package=zipfile.ZipFile(io.BytesIO(get('/api/export')))
         assert 'admin.html' not in package.namelist() and 'server.py' not in package.namelist()
         assert upload['path'] in package.namelist()
+        logo='images/branding/ouke-logo-v1.png'
+        assert package.read(logo)==(site/logo).read_bytes()
+        for page in ('index.html','zh/index.html','en/index.html','ru/index.html'):
+            expected=logo if '/' not in page else '../'+logo
+            assert package.read(page).count(f'src="{expected}"'.encode())==2
         assert json.loads(package.read('content-backup.json'))==draft
         for page in ['index.html','catalog.html','contact.html','products/wire-mesh.html']: assert package.read(page)
         assert b'https://example.org/company/en/index.html' in package.read('sitemap.xml')

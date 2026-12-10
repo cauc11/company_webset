@@ -118,7 +118,7 @@ class Handler(SimpleHTTPRequestHandler):
             with LOCK, zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
                 published=json.loads((ROOT/'data/published.json').read_text(encoding='utf-8'))
                 generated=seo.publish(ROOT,published)
-                image_paths={published['site'].get('heroImage','')}
+                image_paths={seo.BRAND_LOGO,published['site'].get('heroImage','')}
                 image_paths.update(p.get('image','') for p in published['products'])
                 image_paths.update(c.get('image','') for c in published['categories'])
                 image_paths.update(item.get('image','') for section in published['sections'] if section['visible'] for item in section['items'])
