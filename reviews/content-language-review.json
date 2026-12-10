@@ -1,0 +1,1292 @@
+{
+  "scope": "发布与草稿32款产品、首页分类和介绍、旧版三语字典、生成静态页面。非法律意见、认证审查或出口合规结论。",
+  "changes": [
+    {
+      "path": "published.json.categories[1].description.ru",
+      "before": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые экраны и сита для буровых вибросит.",
+      "after": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые сита и сита для буровых вибросит."
+    },
+    {
+      "path": "published.json.categories[2].description.ru",
+      "before": "По чертежу или образцу: фигурные сетки, колпачки и чашки, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители.",
+      "after": "По чертежу или образцу: фигурные сетки, колпачки и стаканы, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители."
+    },
+    {
+      "path": "published.json.products[0].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[0].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "published.json.products[0].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[0].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[1].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[1].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "published.json.products[1].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[1].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[2].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[2].specs.diameter.value.ru",
+      "before": "1.60–4.00 mm",
+      "after": "1,60–4,00 мм"
+    },
+    {
+      "path": "published.json.products[2].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[2].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[3].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[3].specs.diameter.value.ru",
+      "before": "0.70–1.60 mm",
+      "after": "0,70–1,60 мм"
+    },
+    {
+      "path": "published.json.products[3].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[4].name.en",
+      "before": "Hard galvanized wire",
+      "after": "Hard-temper galvanized wire"
+    },
+    {
+      "path": "published.json.products[4].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[4].specs.diameter.value.ru",
+      "before": "1.60–4.00 mm",
+      "after": "1,60–4,00 мм"
+    },
+    {
+      "path": "published.json.products[4].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[5].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[5].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "published.json.products[5].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[5].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[6].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[6].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "published.json.products[6].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[6].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[7].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[7].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "published.json.products[7].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[7].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[8].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[8].specs.diameter.value.ru",
+      "before": "0.70–2.00 mm",
+      "after": "0,70–2,00 мм"
+    },
+    {
+      "path": "published.json.products[8].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[8].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[9].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[9].specs.diameter.value.ru",
+      "before": "0.70–1.60 mm",
+      "after": "0,70–1,60 мм"
+    },
+    {
+      "path": "published.json.products[9].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[9].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[10].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[10].specs.diameter.value.ru",
+      "before": "0.80–1.60 mm",
+      "after": "0,80–1,60 мм"
+    },
+    {
+      "path": "published.json.products[10].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[10].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[11].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[11].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "published.json.products[11].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "published.json.products[11].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[12].name.en",
+      "before": "Stainless woven filter mesh",
+      "after": "Stainless steel woven filter mesh"
+    },
+    {
+      "path": "published.json.products[12].specs.material.value.en",
+      "before": "Stainless steel 304 / 316 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[12].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[13].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[13].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[14].specs.material.value.en",
+      "before": "Stainless steel 316L, grade by order.",
+      "after": "Stainless steel 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[14].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[15].specs.material.value.en",
+      "before": "Stainless steel 316L, grade by order.",
+      "after": "Stainless steel 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[15].specs.rating.value.ru",
+      "before": "Отдельно согласуйте методы и критерии для удержания частиц, пористости, воздухопроницаемости или давления точки пузырька.",
+      "after": "Отдельно согласуйте методы и критерии для удержания частиц, пористости, воздухопроницаемости или давления появления первого пузырька."
+    },
+    {
+      "path": "published.json.products[15].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[16].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[17].name.ru",
+      "before": "Щелевые экраны из клиновидной проволоки",
+      "after": "Щелевые сита из клиновидной проволоки"
+    },
+    {
+      "path": "published.json.products[17].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[17].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[18].name.en",
+      "before": "Oilfield shaker screens",
+      "after": "Shale shaker screens"
+    },
+    {
+      "path": "published.json.products[18].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[19].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[19].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[20].name.en",
+      "before": "Shaped filter discs & rimmed screens",
+      "after": "Shaped filter screens & rimmed mesh"
+    },
+    {
+      "path": "published.json.products[20].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[20].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[21].name.ru",
+      "before": "Фильтрующие колпачки и чашки",
+      "after": "Фильтрующие колпачки и стаканы"
+    },
+    {
+      "path": "published.json.products[21].description.ru",
+      "before": "Формованные колпачки и чашки для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту.",
+      "after": "Формованные колпачки и стаканы для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту."
+    },
+    {
+      "path": "published.json.products[21].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[21].specs.construction.value.ru",
+      "before": "Колпачок, чашка, полусфера или отбортовка. Согласуйте формовку и требования к ячейке после неё.",
+      "after": "Колпачок, стакан, полусфера или отбортовка. Согласуйте формовку и требования к ячейке после неё."
+    },
+    {
+      "path": "published.json.products[21].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[22].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[22].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[23].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[24].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "published.json.products[24].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[25].description.ru",
+      "before": "Сетчатый пакет улавливает капли из газового потока и отводит укрупнившуюся жидкость. Применяется в колоннах и других газожидкостных сепараторах.",
+      "after": "Сетчатый пакет улавливает капли из газового потока и отводит жидкость после слияния капель. Применяется в колоннах и других газожидкостных сепараторах."
+    },
+    {
+      "path": "published.json.products[25].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[26].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[27].specs.dimensions.value.en",
+      "before": "Specify wire diameters and grid dimensions in both directions. Indicate whether grid size means clear opening or center spacing.",
+      "after": "Specify wire diameters and grid dimensions in both directions. Indicate whether grid size means clear opening or centre-to-centre spacing."
+    },
+    {
+      "path": "published.json.products[27].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[28].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[29].specs.construction.value.en",
+      "before": "Round, square or slotted holes. Confirm straight or staggered pattern, center spacing, open area, margins and deburring.",
+      "after": "Round, square or slotted holes. Confirm straight or staggered pattern, centre-to-centre spacing, open area, margins and deburring."
+    },
+    {
+      "path": "published.json.products[29].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[30].name.en",
+      "before": "Metal fencing & protection",
+      "after": "Metal fencing & protective mesh"
+    },
+    {
+      "path": "published.json.products[30].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.products[31].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "published.json.site.about",
+      "before": {
+        "zh": "天津市欧刻金属制品有限公司拥有自己的镀锌丝工厂，围绕热镀锌、电镀锌及不同交付形式整理产品方案。同时提供石油化工与工业过滤筛分产品、其他金属丝网的选型与供货沟通。自有生产范围以镀锌丝为主，其他产品的来源、规格和交付条件按订单确认。工厂实景、设备与检验资料将陆续补充。",
+        "en": "Tianjin Ouke Metal Products Co., Ltd. operates its own galvanized wire factory, with a catalog organized around hot-dip and electro-galvanizing and different delivery formats. We also handle selection and supply enquiries for petrochemical filtration, industrial screening and other metal mesh. Our own manufacturing focuses on galvanized wire; sourcing, specifications and delivery for other products are confirmed per order. Factory photographs and inspection information will be added.",
+        "ru": "У нас собственное производство оцинкованной проволоки. Каталог охватывает горячее и электролитическое цинкование и различные формы поставки. Также принимаем запросы на фильтрацию для нефтехимии, промышленные сита и металлические сетки. Собственное производство сосредоточено на проволоке; происхождение и условия поставки других изделий согласуются по заказу. Фото цехов и сведения о контроле будут добавлены."
+      },
+      "after": {
+        "zh": "天津市欧刻金属制品有限公司以自有镀锌丝生产为主，提供热镀锌丝、电镀锌丝及不同包装和成形方式的产品。同时承接工业过滤、筛分和其他金属丝网产品的选型与供货询价。其他产品的来源、规格和交付条件按订单确认。检验项目及所需资料请在询价时提出。",
+        "en": "Tianjin Ouke Metal Products Co., Ltd. manufactures galvanized wire at its own factory, offering hot-dip and electro-galvanized wire in various packaging and formed configurations. We also handle product selection and supply enquiries for industrial filtration, screening and other metal mesh products. The source, specifications and delivery terms for these other products are agreed for each order. Please specify any inspection or documentation requirements when enquiring.",
+        "ru": "Tianjin Ouke Metal Products Co., Ltd. производит оцинкованную проволоку на собственном предприятии. Предлагаем проволоку с горячим и электролитическим цинковым покрытием в различных вариантах упаковки и формовки. Также принимаем запросы на подбор и поставку изделий для промышленной фильтрации, просеивания и других изделий из металлической сетки. Происхождение, характеристики и условия поставки этих изделий согласуются по каждому заказу. Требования к контролю и документации укажите при запросе."
+      }
+    },
+    {
+      "path": "published.json.categories.filtration.en",
+      "before": "For petrochemical and industrial filtration: metal filter mesh, sintered media, elements, wedge-wire and oilfield shaker screens.",
+      "after": "For petrochemical and industrial filtration: woven filter mesh, sintered filter media, filter elements, wedge-wire screens and shale shaker screens."
+    },
+    {
+      "path": "published.json.categories.filtration.ru",
+      "before": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые сита и сита для буровых вибросит.",
+      "after": "Для нефтехимии и промышленной фильтрации: фильтрующие сетки, спечённые фильтрующие материалы, фильтроэлементы, щелевые сита и ситовые панели для буровых вибросит."
+    },
+    {
+      "path": "published.json.sections.filtration.ru",
+      "before": "Укажите среду, температуру, давление, расход и требования к фильтрации.",
+      "after": "Укажите рабочую среду, температуру, давление, расход и требования к фильтрации. Одного числа ячеек на дюйм (mesh) недостаточно для подбора."
+    },
+    {
+      "path": "published.json.sections.inspection.zh",
+      "before": "一轴好丝，细心收整",
+      "after": "线材收卷与整理"
+    },
+    {
+      "path": "published.json.FT-002.name.ru",
+      "before": "Фильтрующая сетка голландского плетения",
+      "after": "Фильтровая сетка галунного (голландского) плетения"
+    },
+    {
+      "path": "published.json.FT-002.description.en",
+      "before": "Dutch weave uses different warp and weft arrangements to form narrow through-pores. Choose a weave for the fluid, flow and retention required.",
+      "after": "Dutch-weave filter mesh uses closely packed warp and weft wires to form fine, tortuous flow passages. Select the weave according to the process fluid, flow rate and particle retention requirements."
+    },
+    {
+      "path": "published.json.FT-002.description.ru",
+      "before": "Голландское плетение образует узкие каналы за счёт различной укладки основы и утка. Тип плетения подбирают по среде, расходу и требованиям к удержанию.",
+      "after": "Фильтровая сетка галунного плетения образует тонкие извилистые каналы за счёт плотного расположения проволок основы и утка. Плетение подбирают с учётом рабочей среды, расхода и требований к удержанию частиц."
+    },
+    {
+      "path": "published.json.FT-007.name.ru",
+      "before": "Сита для буровых вибросит",
+      "after": "Ситовые панели для буровых вибросит"
+    },
+    {
+      "path": "published.json.CF-002.description.ru",
+      "before": "Формованные колпачки и стаканы для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту.",
+      "after": "Формованные фильтрующие колпачки и стаканы для установки на входе клапанов, форсунок и малогабаритного оборудования. Глубину и форму кромки согласуют с учётом монтажного пространства."
+    },
+    {
+      "path": "published.json.FT-001.specs.construction.ru",
+      "before": "Полотняное или саржевое плетение. Для квадратной ячейки согласуйте число ячеек, просвет и диаметр проволоки.",
+      "after": "Полотняное или саржевое плетение. Для квадратной ячейки согласуйте число ячеек на дюйм (mesh), просвет и диаметр проволоки."
+    },
+    {
+      "path": "published.json.FT-002.specs.rating.ru",
+      "before": "По одному числу ячеек тонкость фильтрации не определяют. Укажите размер частиц, эффективность удержания и метод испытаний.",
+      "after": "По одному числу ячеек на дюйм (mesh) тонкость фильтрации не определяют. Укажите размер частиц, эффективность удержания и метод испытаний."
+    },
+    {
+      "path": "published.json.MX-001.specs.dimensions.ru",
+      "before": "Справочный диаметр проволоки: 0,5–3,0 мм, ячейка в свету: 2–50 мм. Согласуйте оба размера и число ячеек.",
+      "after": "Справочный диаметр проволоки: 0,5–3,0 мм, ячейка в свету: 2–50 мм. Согласуйте оба размера и число ячеек на дюйм (mesh)."
+    },
+    {
+      "path": "published.json.MX-001.specs.enquiry.ru",
+      "before": "Материал, плетение, диаметр, ячейка или число ячеек, ширина или размер листа, поверхность и количество.",
+      "after": "Материал, плетение, диаметр, ячейка или число ячеек на дюйм (mesh), ширина или размер листа, поверхность и количество."
+    },
+    {
+      "path": "published.json.FT-007.specs.rating.zh",
+      "before": "如需 API RP 13C 筛号，请核对该型号的筛号、D100 分离粒径、导流能力及净有效筛分面积，以检测和标识为准。",
+      "after": "如需按 API RP 13C 标示筛号，请在询价时提出，并核对具体型号的检测报告和标识，包括筛号、D100 分离粒径、导流能力和净有效筛分面积。本页不表示产品已获 API 认证，也不承诺现场处理量。"
+    },
+    {
+      "path": "published.json.FT-007.specs.rating.en",
+      "before": "For an API RP 13C designation, verify the model’s designation, D100 cut point, conductance and non-blanked area from its test and label.",
+      "after": "If an API RP 13C screen designation is required, specify it when enquiring and verify the model-specific test report and label, including the screen designation, D100 separation, conductance and non-blanked open area. This page does not claim API certification or guarantee field throughput."
+    },
+    {
+      "path": "published.json.FT-007.specs.rating.ru",
+      "before": "Для обозначения по API RP 13C проверьте номер, точку разделения D100, проводимость и незакрытую площадь по протоколу и маркировке.",
+      "after": "Если требуется обозначение сита по API RP 13C, укажите это в запросе и проверьте протокол испытаний и маркировку конкретной модели: номер сита, размер разделения D100, гидравлическую проводимость и открытую рабочую площадь. Эта страница не подтверждает сертификацию API и не гарантирует производительность в рабочих условиях."
+    },
+    {
+      "path": "published.json.CF-005.specs.construction.en",
+      "before": "Confirm slot orientation, flow direction, support pitch and fitting type.",
+      "after": "Confirm profile-wire orientation, flow direction, support spacing and connection type."
+    },
+    {
+      "path": "published.json.CF-005.specs.construction.ru",
+      "before": "Согласуйте направление щелей и потока, шаг опор и тип соединения.",
+      "after": "Согласуйте ориентацию профильной проволоки, направление потока, расстояние между опорами и тип соединения."
+    },
+    {
+      "path": "published.json.MX-005.specs.surface.ru",
+      "before": "Цинк, порошок или ПВХ согласуются по основе и условиям. Уточните диаметр основы или готового изделия с покрытием.",
+      "after": "Цинковое, порошковое или ПВХ-покрытие согласуют с учётом материала основы и условий эксплуатации. Уточните, указан ли диаметр проволоки без покрытия или готовой проволоки с покрытием."
+    },
+    {
+      "path": "draft.json.categories[1].description.ru",
+      "before": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые экраны и сита для буровых вибросит.",
+      "after": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые сита и сита для буровых вибросит."
+    },
+    {
+      "path": "draft.json.categories[2].description.ru",
+      "before": "По чертежу или образцу: фигурные сетки, колпачки и чашки, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители.",
+      "after": "По чертежу или образцу: фигурные сетки, колпачки и стаканы, конические корзины, фильтроэлементы, ситовые узлы и каплеуловители."
+    },
+    {
+      "path": "draft.json.products[0].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[0].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[0].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[0].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[1].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[1].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[1].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[1].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[2].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[2].specs.diameter.value.ru",
+      "before": "1.60–4.00 mm",
+      "after": "1,60–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[2].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[2].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[3].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[3].specs.diameter.value.ru",
+      "before": "0.70–1.60 mm",
+      "after": "0,70–1,60 мм"
+    },
+    {
+      "path": "draft.json.products[3].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[4].name.en",
+      "before": "Hard galvanized wire",
+      "after": "Hard-temper galvanized wire"
+    },
+    {
+      "path": "draft.json.products[4].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[4].specs.diameter.value.ru",
+      "before": "1.60–4.00 mm",
+      "after": "1,60–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[4].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[5].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[5].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[5].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[5].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[6].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[6].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[6].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[6].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[7].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[7].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[7].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[7].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[8].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[8].specs.diameter.value.ru",
+      "before": "0.70–2.00 mm",
+      "after": "0,70–2,00 мм"
+    },
+    {
+      "path": "draft.json.products[8].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[8].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[9].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[9].specs.diameter.value.ru",
+      "before": "0.70–1.60 mm",
+      "after": "0,70–1,60 мм"
+    },
+    {
+      "path": "draft.json.products[9].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[9].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[10].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[10].specs.diameter.value.ru",
+      "before": "0.80–1.60 mm",
+      "after": "0,80–1,60 мм"
+    },
+    {
+      "path": "draft.json.products[10].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[10].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[11].specs.material.value.en",
+      "before": "Low-carbon steel wire. Steel grade by order.",
+      "after": "Low-carbon steel wire. Steel grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[11].specs.diameter.value.ru",
+      "before": "0.38–4.00 mm",
+      "after": "0,38–4,00 мм"
+    },
+    {
+      "path": "draft.json.products[11].specs.strength.value.ru",
+      "before": "Согласуйте прочность при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку.",
+      "after": "Согласуйте предел прочности при растяжении (МПа) и удлинение (%). При необходимости укажите требования к испытаниям на изгиб или навивку."
+    },
+    {
+      "path": "draft.json.products[11].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[12].name.en",
+      "before": "Stainless woven filter mesh",
+      "after": "Stainless steel woven filter mesh"
+    },
+    {
+      "path": "draft.json.products[12].specs.material.value.en",
+      "before": "Stainless steel 304 / 316 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[12].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[13].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[13].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[14].specs.material.value.en",
+      "before": "Stainless steel 316L, grade by order.",
+      "after": "Stainless steel 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[14].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[15].specs.material.value.en",
+      "before": "Stainless steel 316L, grade by order.",
+      "after": "Stainless steel 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[15].specs.rating.value.ru",
+      "before": "Отдельно согласуйте методы и критерии для удержания частиц, пористости, воздухопроницаемости или давления точки пузырька.",
+      "after": "Отдельно согласуйте методы и критерии для удержания частиц, пористости, воздухопроницаемости или давления появления первого пузырька."
+    },
+    {
+      "path": "draft.json.products[15].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[16].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[17].name.ru",
+      "before": "Щелевые экраны из клиновидной проволоки",
+      "after": "Щелевые сита из клиновидной проволоки"
+    },
+    {
+      "path": "draft.json.products[17].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[17].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[18].name.en",
+      "before": "Oilfield shaker screens",
+      "after": "Shale shaker screens"
+    },
+    {
+      "path": "draft.json.products[18].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[19].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[19].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[20].name.en",
+      "before": "Shaped filter discs & rimmed screens",
+      "after": "Shaped filter screens & rimmed mesh"
+    },
+    {
+      "path": "draft.json.products[20].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[20].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[21].name.ru",
+      "before": "Фильтрующие колпачки и чашки",
+      "after": "Фильтрующие колпачки и стаканы"
+    },
+    {
+      "path": "draft.json.products[21].description.ru",
+      "before": "Формованные колпачки и чашки для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту.",
+      "after": "Формованные колпачки и стаканы для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту."
+    },
+    {
+      "path": "draft.json.products[21].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[21].specs.construction.value.ru",
+      "before": "Колпачок, чашка, полусфера или отбортовка. Согласуйте формовку и требования к ячейке после неё.",
+      "after": "Колпачок, стакан, полусфера или отбортовка. Согласуйте формовку и требования к ячейке после неё."
+    },
+    {
+      "path": "draft.json.products[21].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[22].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[22].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[23].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[24].specs.material.value.en",
+      "before": "Stainless steel 304 / 316L, grade by order.",
+      "after": "Stainless steel 304 / 316L, grade to be agreed when ordering."
+    },
+    {
+      "path": "draft.json.products[24].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[25].description.ru",
+      "before": "Сетчатый пакет улавливает капли из газового потока и отводит укрупнившуюся жидкость. Применяется в колоннах и других газожидкостных сепараторах.",
+      "after": "Сетчатый пакет улавливает капли из газового потока и отводит жидкость после слияния капель. Применяется в колоннах и других газожидкостных сепараторах."
+    },
+    {
+      "path": "draft.json.products[25].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[26].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[27].specs.dimensions.value.en",
+      "before": "Specify wire diameters and grid dimensions in both directions. Indicate whether grid size means clear opening or center spacing.",
+      "after": "Specify wire diameters and grid dimensions in both directions. Indicate whether grid size means clear opening or centre-to-centre spacing."
+    },
+    {
+      "path": "draft.json.products[27].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[28].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[29].specs.construction.value.en",
+      "before": "Round, square or slotted holes. Confirm straight or staggered pattern, center spacing, open area, margins and deburring.",
+      "after": "Round, square or slotted holes. Confirm straight or staggered pattern, centre-to-centre spacing, open area, margins and deburring."
+    },
+    {
+      "path": "draft.json.products[29].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[30].name.en",
+      "before": "Metal fencing & protection",
+      "after": "Metal fencing & protective mesh"
+    },
+    {
+      "path": "draft.json.products[30].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.products[31].specs.confirmation.value.en",
+      "before": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance requirements follow the confirmed order documents.",
+      "after": "Reference dimensions are for enquiries. Final specifications, available combinations and acceptance criteria are as agreed in the order confirmation."
+    },
+    {
+      "path": "draft.json.site.about",
+      "before": {
+        "zh": "天津市欧刻金属制品有限公司拥有自己的镀锌丝工厂，围绕热镀锌、电镀锌及不同交付形式整理产品方案。同时提供石油化工与工业过滤筛分产品、其他金属丝网的选型与供货沟通。自有生产范围以镀锌丝为主，其他产品的来源、规格和交付条件按订单确认。工厂实景、设备与检验资料将陆续补充。",
+        "en": "Tianjin Ouke Metal Products Co., Ltd. operates its own galvanized wire factory, with a catalog organized around hot-dip and electro-galvanizing and different delivery formats. We also handle selection and supply enquiries for petrochemical filtration, industrial screening and other metal mesh. Our own manufacturing focuses on galvanized wire; sourcing, specifications and delivery for other products are confirmed per order. Factory photographs and inspection information will be added.",
+        "ru": "У нас собственное производство оцинкованной проволоки. Каталог охватывает горячее и электролитическое цинкование и различные формы поставки. Также принимаем запросы на фильтрацию для нефтехимии, промышленные сита и металлические сетки. Собственное производство сосредоточено на проволоке; происхождение и условия поставки других изделий согласуются по заказу. Фото цехов и сведения о контроле будут добавлены."
+      },
+      "after": {
+        "zh": "天津市欧刻金属制品有限公司以自有镀锌丝生产为主，提供热镀锌丝、电镀锌丝及不同包装和成形方式的产品。同时承接工业过滤、筛分和其他金属丝网产品的选型与供货询价。其他产品的来源、规格和交付条件按订单确认。检验项目及所需资料请在询价时提出。",
+        "en": "Tianjin Ouke Metal Products Co., Ltd. manufactures galvanized wire at its own factory, offering hot-dip and electro-galvanized wire in various packaging and formed configurations. We also handle product selection and supply enquiries for industrial filtration, screening and other metal mesh products. The source, specifications and delivery terms for these other products are agreed for each order. Please specify any inspection or documentation requirements when enquiring.",
+        "ru": "Tianjin Ouke Metal Products Co., Ltd. производит оцинкованную проволоку на собственном предприятии. Предлагаем проволоку с горячим и электролитическим цинковым покрытием в различных вариантах упаковки и формовки. Также принимаем запросы на подбор и поставку изделий для промышленной фильтрации, просеивания и других изделий из металлической сетки. Происхождение, характеристики и условия поставки этих изделий согласуются по каждому заказу. Требования к контролю и документации укажите при запросе."
+      }
+    },
+    {
+      "path": "draft.json.categories.filtration.en",
+      "before": "For petrochemical and industrial filtration: metal filter mesh, sintered media, elements, wedge-wire and oilfield shaker screens.",
+      "after": "For petrochemical and industrial filtration: woven filter mesh, sintered filter media, filter elements, wedge-wire screens and shale shaker screens."
+    },
+    {
+      "path": "draft.json.categories.filtration.ru",
+      "before": "Для нефтехимии и промышленности: фильтрующие сетки, спечённые материалы, элементы, щелевые сита и сита для буровых вибросит.",
+      "after": "Для нефтехимии и промышленной фильтрации: фильтрующие сетки, спечённые фильтрующие материалы, фильтроэлементы, щелевые сита и ситовые панели для буровых вибросит."
+    },
+    {
+      "path": "draft.json.sections.filtration.ru",
+      "before": "Укажите среду, температуру, давление, расход и требования к фильтрации.",
+      "after": "Укажите рабочую среду, температуру, давление, расход и требования к фильтрации. Одного числа ячеек на дюйм (mesh) недостаточно для подбора."
+    },
+    {
+      "path": "draft.json.sections.inspection.zh",
+      "before": "一轴好丝，细心收整",
+      "after": "线材收卷与整理"
+    },
+    {
+      "path": "draft.json.FT-002.name.ru",
+      "before": "Фильтрующая сетка голландского плетения",
+      "after": "Фильтровая сетка галунного (голландского) плетения"
+    },
+    {
+      "path": "draft.json.FT-002.description.en",
+      "before": "Dutch weave uses different warp and weft arrangements to form narrow through-pores. Choose a weave for the fluid, flow and retention required.",
+      "after": "Dutch-weave filter mesh uses closely packed warp and weft wires to form fine, tortuous flow passages. Select the weave according to the process fluid, flow rate and particle retention requirements."
+    },
+    {
+      "path": "draft.json.FT-002.description.ru",
+      "before": "Голландское плетение образует узкие каналы за счёт различной укладки основы и утка. Тип плетения подбирают по среде, расходу и требованиям к удержанию.",
+      "after": "Фильтровая сетка галунного плетения образует тонкие извилистые каналы за счёт плотного расположения проволок основы и утка. Плетение подбирают с учётом рабочей среды, расхода и требований к удержанию частиц."
+    },
+    {
+      "path": "draft.json.FT-007.name.ru",
+      "before": "Сита для буровых вибросит",
+      "after": "Ситовые панели для буровых вибросит"
+    },
+    {
+      "path": "draft.json.CF-002.description.ru",
+      "before": "Формованные колпачки и стаканы для входов клапанов, сопел и компактного оборудования. Глубина и край подбираются по месту.",
+      "after": "Формованные фильтрующие колпачки и стаканы для установки на входе клапанов, форсунок и малогабаритного оборудования. Глубину и форму кромки согласуют с учётом монтажного пространства."
+    },
+    {
+      "path": "draft.json.FT-001.specs.construction.ru",
+      "before": "Полотняное или саржевое плетение. Для квадратной ячейки согласуйте число ячеек, просвет и диаметр проволоки.",
+      "after": "Полотняное или саржевое плетение. Для квадратной ячейки согласуйте число ячеек на дюйм (mesh), просвет и диаметр проволоки."
+    },
+    {
+      "path": "draft.json.FT-002.specs.rating.ru",
+      "before": "По одному числу ячеек тонкость фильтрации не определяют. Укажите размер частиц, эффективность удержания и метод испытаний.",
+      "after": "По одному числу ячеек на дюйм (mesh) тонкость фильтрации не определяют. Укажите размер частиц, эффективность удержания и метод испытаний."
+    },
+    {
+      "path": "draft.json.MX-001.specs.dimensions.ru",
+      "before": "Справочный диаметр проволоки: 0,5–3,0 мм, ячейка в свету: 2–50 мм. Согласуйте оба размера и число ячеек.",
+      "after": "Справочный диаметр проволоки: 0,5–3,0 мм, ячейка в свету: 2–50 мм. Согласуйте оба размера и число ячеек на дюйм (mesh)."
+    },
+    {
+      "path": "draft.json.MX-001.specs.enquiry.ru",
+      "before": "Материал, плетение, диаметр, ячейка или число ячеек, ширина или размер листа, поверхность и количество.",
+      "after": "Материал, плетение, диаметр, ячейка или число ячеек на дюйм (mesh), ширина или размер листа, поверхность и количество."
+    },
+    {
+      "path": "draft.json.FT-007.specs.rating.zh",
+      "before": "如需 API RP 13C 筛号，请核对该型号的筛号、D100 分离粒径、导流能力及净有效筛分面积，以检测和标识为准。",
+      "after": "如需按 API RP 13C 标示筛号，请在询价时提出，并核对具体型号的检测报告和标识，包括筛号、D100 分离粒径、导流能力和净有效筛分面积。本页不表示产品已获 API 认证，也不承诺现场处理量。"
+    },
+    {
+      "path": "draft.json.FT-007.specs.rating.en",
+      "before": "For an API RP 13C designation, verify the model’s designation, D100 cut point, conductance and non-blanked area from its test and label.",
+      "after": "If an API RP 13C screen designation is required, specify it when enquiring and verify the model-specific test report and label, including the screen designation, D100 separation, conductance and non-blanked open area. This page does not claim API certification or guarantee field throughput."
+    },
+    {
+      "path": "draft.json.FT-007.specs.rating.ru",
+      "before": "Для обозначения по API RP 13C проверьте номер, точку разделения D100, проводимость и незакрытую площадь по протоколу и маркировке.",
+      "after": "Если требуется обозначение сита по API RP 13C, укажите это в запросе и проверьте протокол испытаний и маркировку конкретной модели: номер сита, размер разделения D100, гидравлическую проводимость и открытую рабочую площадь. Эта страница не подтверждает сертификацию API и не гарантирует производительность в рабочих условиях."
+    },
+    {
+      "path": "draft.json.CF-005.specs.construction.en",
+      "before": "Confirm slot orientation, flow direction, support pitch and fitting type.",
+      "after": "Confirm profile-wire orientation, flow direction, support spacing and connection type."
+    },
+    {
+      "path": "draft.json.CF-005.specs.construction.ru",
+      "before": "Согласуйте направление щелей и потока, шаг опор и тип соединения.",
+      "after": "Согласуйте ориентацию профильной проволоки, направление потока, расстояние между опорами и тип соединения."
+    },
+    {
+      "path": "draft.json.MX-005.specs.surface.ru",
+      "before": "Цинк, порошок или ПВХ согласуются по основе и условиям. Уточните диаметр основы или готового изделия с покрытием.",
+      "after": "Цинковое, порошковое или ПВХ-покрытие согласуют с учётом материала основы и условий эксплуатации. Уточните, указан ли диаметр проволоки без покрытия или готовой проволоки с покрытием."
+    },
+    {
+      "path": "translations.zh.hero_title",
+      "before": "专业金属丝网制品制造商",
+      "after": "自有工厂生产镀锌丝"
+    },
+    {
+      "path": "translations.zh.hero_sub",
+      "before": "镀锌丝 · 丝网 · 刺丝刺绳 — 出口品质，全球供货",
+      "after": "供应热镀锌丝、电镀锌丝，可按线径、锌层和包装要求询价。需要更换工业滤芯或按图定制丝网件，也可发设备型号、旧件照片或图纸，我们协助确认规格。"
+    },
+    {
+      "path": "translations.zh.home_about_p1",
+      "before": "我们是一家专业从事金属丝网制品生产与出口的企业，拥有多年行业经验，产品远销欧洲、中东、东南亚等地区。",
+      "after": "天津市欧刻金属制品有限公司以自有镀锌丝生产为主，提供热镀锌丝、电镀锌丝及不同包装和成形方式的产品。同时承接工业过滤、筛分和其他金属丝网产品的选型与供货询价。其他产品的来源、规格和交付条件按订单确认。检验项目及所需资料请在询价时提出。"
+    },
+    {
+      "path": "translations.zh.home_about_p2",
+      "before": "工厂配备先进拉丝、镀锌、编织设备，严格执行 ISO 质量标准，可按客户要求定制规格、包装及标签。",
+      "after": "规格、检验要求、包装和标签以订单确认文件为准。"
+    },
+    {
+      "path": "translations.zh.contact_sub",
+      "before": "发送询盘，我们将在1个工作日内回复",
+      "after": "请提供产品需求、数量和联系方式，便于我们核对规格并回复询价。"
+    },
+    {
+      "path": "translations.zh.footer_desc",
+      "before": "专业金属丝网制品制造商，出口品质，全球供货。",
+      "after": "镀锌丝生产与工业过滤、金属丝网产品供货。"
+    },
+    {
+      "path": "translations.zh.home_cat_sub",
+      "before": "覆盖丝网行业主要品类，支持定制规格",
+      "after": "自有镀锌丝生产为核心，配套工业过滤、金属丝网与异形深加工定制。"
+    },
+    {
+      "path": "translations.zh.cat_gw_desc",
+      "before": "热镀锌 / 电镀锌，BWG 8–22，适用于建筑绑扎、农业围栏、工业用途",
+      "after": "自有工厂主营。热镀锌、电镀锌与高锌层产品；盘卷、轴装、截断、U 型及环扣交付。"
+    },
+    {
+      "path": "translations.zh.footer_copy",
+      "before": "© 2024 Wire Portal. 保留所有权利。",
+      "after": "© 2026 天津市欧刻金属制品有限公司"
+    },
+    {
+      "path": "translations.en.hero_title",
+      "before": "Professional Wire & Mesh Manufacturer",
+      "after": "Galvanized wire from our own factory"
+    },
+    {
+      "path": "translations.en.hero_sub",
+      "before": "Galvanized Wire · Wire Mesh · Barbed Wire — Export Quality, Global Supply",
+      "after": "We supply hot-dip and electro-galvanized wire. Tell us the diameter, zinc coating and packaging you need. For replacement filter elements or custom mesh parts, send the equipment model, a photo or a drawing so we can help confirm the specifications."
+    },
+    {
+      "path": "translations.en.home_about_p1",
+      "before": "We are a professional manufacturer and exporter of wire mesh products with years of industry experience, supplying customers across Europe, the Middle East, and Southeast Asia.",
+      "after": "Tianjin Ouke Metal Products Co., Ltd. manufactures galvanized wire at its own factory, offering hot-dip and electro-galvanized wire in various packaging and formed configurations. We also handle product selection and supply enquiries for industrial filtration, screening and other metal mesh products. The source, specifications and delivery terms for these other products are agreed for each order. Please specify any inspection or documentation requirements when enquiring."
+    },
+    {
+      "path": "translations.en.home_about_p2",
+      "before": "Our factory is equipped with advanced wire drawing, galvanizing, and weaving machinery. We comply with ISO quality standards and offer custom specifications, packaging, and labeling.",
+      "after": "Specifications, inspection requirements, packaging and labelling are as agreed in the order confirmation."
+    },
+    {
+      "path": "translations.en.contact_sub",
+      "before": "Send an inquiry and we will reply within 1 business day",
+      "after": "Please include your product requirements, quantity and contact details so we can review the specifications and respond to your enquiry."
+    },
+    {
+      "path": "translations.en.footer_desc",
+      "before": "Professional wire & mesh manufacturer. Export quality, global supply.",
+      "after": "Galvanized wire manufacturing and supply of industrial filtration and metal mesh products."
+    },
+    {
+      "path": "translations.en.home_cat_sub",
+      "before": "Full range of wire mesh products, custom specifications available",
+      "after": "Our own galvanized wire production, complemented by filtration, metal mesh and custom fabrication."
+    },
+    {
+      "path": "translations.en.cat_gw_desc",
+      "before": "Hot-dip & electro-galvanized, BWG 8–22, for construction binding, agricultural fencing, and industrial use",
+      "after": "Our own factory focus: hot-dip, electro-galvanized and heavy-coated wire; coils, spools, cut lengths, U-shapes and loop ties."
+    },
+    {
+      "path": "translations.en.footer_copy",
+      "before": "© 2024 Wire Portal. All rights reserved.",
+      "after": "© 2026 Tianjin Ouke Metal Products Co., Ltd."
+    },
+    {
+      "path": "translations.ru.hero_title",
+      "before": "Профессиональный производитель проволоки и сетки",
+      "after": "Оцинкованная проволока с нашего завода"
+    },
+    {
+      "path": "translations.ru.hero_sub",
+      "before": "Оцинкованная проволока · Сетка · Колючая проволока — экспортное качество",
+      "after": "Поставляем проволоку с горячим и электролитическим цинкованием. Укажите нужный диаметр, покрытие и упаковку. Для замены фильтроэлемента или заказа изделия из сетки пришлите модель оборудования, фото детали или чертёж. Поможем уточнить параметры."
+    },
+    {
+      "path": "translations.ru.home_about_p1",
+      "before": "Мы — профессиональный производитель и экспортёр металлических сетчатых изделий с многолетним опытом работы, поставляем продукцию в Европу, на Ближний Восток и в Юго-Восточную Азию.",
+      "after": "Tianjin Ouke Metal Products Co., Ltd. производит оцинкованную проволоку на собственном предприятии. Предлагаем проволоку с горячим и электролитическим цинковым покрытием в различных вариантах упаковки и формовки. Также принимаем запросы на подбор и поставку изделий для промышленной фильтрации, просеивания и других изделий из металлической сетки. Происхождение, характеристики и условия поставки этих изделий согласуются по каждому заказу. Требования к контролю и документации укажите при запросе."
+    },
+    {
+      "path": "translations.ru.home_about_p2",
+      "before": "Завод оснащён современным оборудованием для волочения, цинкования и плетения. Соответствуем стандартам ISO, предлагаем нестандартные размеры, упаковку и маркировку.",
+      "after": "Характеристики, требования к контролю, упаковка и маркировка согласуются при подтверждении заказа."
+    },
+    {
+      "path": "translations.ru.contact_sub",
+      "before": "Отправьте запрос, и мы ответим в течение 1 рабочего дня",
+      "after": "Укажите требования к продукции, количество и контактные данные, чтобы мы могли уточнить характеристики и ответить на запрос."
+    },
+    {
+      "path": "translations.ru.footer_desc",
+      "before": "Профессиональный производитель проволоки и сетки. Экспортное качество.",
+      "after": "Производство оцинкованной проволоки и поставка изделий для промышленной фильтрации и металлических сеток."
+    },
+    {
+      "path": "translations.ru.home_cat_sub",
+      "before": "Полный ассортимент сетчатых изделий, возможны нестандартные размеры",
+      "after": "Собственное производство оцинкованной проволоки, фильтрация, металлические сетки и изделия на заказ."
+    },
+    {
+      "path": "translations.ru.cat_gw_desc",
+      "before": "Горячее и электролитическое цинкование, BWG 8–22, для строительства, сельского хозяйства и промышленности",
+      "after": "Основное направление собственного производства: горячее и электролитическое цинкование, усиленное покрытие; бухты, катушки, отрезки, U-образные изделия и петли."
+    },
+    {
+      "path": "translations.ru.footer_copy",
+      "before": "© 2024 Wire Portal. Все права защищены.",
+      "after": "© 2026 Tianjin Ouke Metal Products Co., Ltd."
+    }
+  ],
+  "generated_html": 123,
+  "pending_facts": [
+    "自有工厂、产品供货范围与参考参数应由公司业务负责人以实际资料核实。",
+    "发布电话与草稿电话/WhatsApp不同，保持各自原值，需公司确认后发布。",
+    "未核实营业执照、认证证书、检测报告、图片及商标权利或目标国家出口限制。"
+  ],
+  "sources": [
+    "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
+    "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/xwxcs/art/2023/art_c1ecaa66e3fa48beaed113e1627cd463.html",
+    "https://oh.haverboecker.com/woven-wire-filters/weave-types-specifications/",
+    "https://derrick.com/wp-content/uploads/2016/10/Derrick-Screen-Technology-Brochure_LR.pdf",
+    "https://haverfiltr.ru/"
+  ],
+  "validation": [
+    "5项SEO测试通过",
+    "24种页面渲染组合通过",
+    "语言路由测试通过",
+    "32款产品ID、图片、联系方式及尺寸数值保持不变；俄文仅本地化数字格式",
+    "目标风险用语扫描未命中公开HTML；不等于完整法律合规结论",
+    "12个桌面与手机浏览器页面检查通过，无脚本错误或横向溢出，Logo正常加载。"
+  ],
+  "notes": [
+    "旧版translations和i18n包含未经资料支持的ISO、出口经历与回复时限表述，主要属于遗留文案，不能据此认定当前页面一直展示这些声明。",
+    "保留API RP 13C技术引用；使用标准名称不等于产品认证。",
+    "本次是专业术语与语义校订，未经过俄语母语行业审校人员或律师签字确认。"
+  ]
+}
