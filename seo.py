@@ -38,6 +38,40 @@ def base_url(site):
 def card_sizes(columns):
     return f'(max-width: 560px) 90vw, (max-width: 900px) 45vw, min({90 / columns:g}vw, {1280 / columns:g}px)'
 
+CONTACT_LABELS = {
+    'zh': ('联系电话', '联系邮箱', 'WhatsApp 同号'),
+    'en': ('Phone', 'Email', 'Also on WhatsApp'),
+    'ru': ('Телефон', 'Электронная почта', 'Этот же номер в WhatsApp'),
+}
+
+
+def contact_values(site, key):
+    return [value.strip() for value in site.get(key+'s', [site.get(key, '')]) if value.strip()]
+
+
+def dial_number(value):
+    return re.sub(r'[ ().-]', '', value)
+
+
+def contact_groups(site, lang, subject):
+    phone_title, email_title, same_whatsapp = CONTACT_LABELS[lang]
+    whatsapp = dial_number(site.get('whatsapp', '')).lstrip('+')
+    phones = []
+    for phone in contact_values(site, 'phone'):
+        number = dial_number(phone)
+        link = f'<a href="tel:{number}">{esc(phone)}</a>' if re.fullmatch(r'\+?[0-9]{3,15}', number) else esc(phone)
+        badge = f'<span class="contact-note">{same_whatsapp}</span>' if whatsapp and number.lstrip('+') == whatsapp else ''
+        phones.append(f'<li>{link}{badge}</li>')
+    emails = [
+        f'<li><a data-inquiry="email" href="mailto:{quote(email)}?subject={quote(subject)}">{esc(email)}</a></li>'
+        for email in contact_values(site, 'email')
+    ]
+    groups = ''.join(
+        f'<section class="contact-method"><h3>{title}</h3><ul>{"".join(rows)}</ul></section>'
+        for title, rows in ((phone_title, phones), (email_title, emails)) if rows
+    )
+    return f'<div class="contact-methods">{groups}</div>' if groups else ''
+
 
 def build(data, translations):
     base=base_url(data['site'])
@@ -152,8 +186,7 @@ def build(data, translations):
             body=f'<main class="wrap page"><a href="{href("categories",p["category"])}">{w[12]}</a><div class="detail"><div class="media">{image(p["image"],title)}</div><div><span class="eyebrow">{esc(p["id"])}</span><h1>{esc(title)}</h1><p>{esc(t(p.get("description",{})))}</p>{brief}<h2>{w[8]}</h2><table>{rows}</table><a class="button" href="{esc(inquiry)}">{w[4]}</a></div></div></main>'
         else:
             title=w[3];description=w[3]+' — '+brand
-            phone=data['site']['phone'];email=data['site']['email'];social=contact_links()
-            contacts=(f'<p>{esc(phone)}</p>' if phone else '')+(f'<p>{esc(email)}</p><a class="button" data-inquiry="email" href="mailto:{quote(email)}?subject={quote(w[4])}">{w[10]}</a>' if email else '')+social
+            contacts=contact_groups(data['site'],lang,w[4])+contact_links()
             body=f'<main class="wrap page contact"><h1>{w[3]}</h1><p>{esc(t(data["site"]["about"]))}</p><div class="contact-panel"><h2>{esc(brand)}</h2>{contacts or "<p>"+w[11]+"</p>"}</div></main>'
         current=' aria-current="page"'
         language_links=''.join(f'<a href="{href(kind,key,l)}" hreflang="{l}" lang="{l}" class="{"selected" if l==lang else ""}"{current if l==lang else ""}>{label}</a>' for l,label in zip(LANGS,('中文','EN','RU')))

@@ -64,3 +64,13 @@
 .site-header .nav{padding-block:12px}
 footer .brand-logo{width:145px}
 @media(max-width:560px){.site-header .brand{max-width:calc(100% - 105px)}.brand-logo{width:145px}.brand-name{font-size:11px}.site-header .nav{column-gap:10px}}
+
+.contact-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:16px;margin-top:24px}
+.contact-method{min-width:0;padding:18px 20px;border:1px solid var(--line);background:#f7f9f8}
+.contact-method h3{margin:0 0 8px;font-size:1rem}
+.contact-method ul{list-style:none;margin:0;padding:0}
+.contact-method li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:7px 0}
+.contact-method li+li{border-top:1px solid var(--line)}
+.contact-method a{color:inherit;text-underline-offset:.22em;overflow-wrap:anywhere}
+.contact-method a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.contact-note{color:#46616a;font-size:.8rem}

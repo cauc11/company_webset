@@ -17,6 +17,9 @@ with tempfile.TemporaryDirectory() as tmp:
         draft=json.loads(get('/api/draft'));published=(site/'js/content.js').read_bytes()
         draft['sections'].reverse();draft['sections'][0]['columns']=2;draft['site']['brand']='Integration Test'
         draft['site']['publicUrl']='https://example.org/company'
+        draft['site']['phones']=['+86 138 0000 0000','+86 10 5555 0001']
+        draft['site']['emails']=['sales@example.com','orders@example.com']
+        draft['site']['whatsapp']='+8613800000000'
         post('/api/save',draft,token)
         assert json.loads(get('/api/draft'))==draft
         assert (site/'js/content.js').read_bytes()==published
@@ -32,7 +35,15 @@ with tempfile.TemporaryDirectory() as tmp:
         assert b'https://example.org/company/en/index.html' in package.read('sitemap.xml')
         assert b'rel="canonical"' in package.read('en/index.html')
         assert b'Integration Test' in get('/ru/index.html')
-        for invalid in [[],{'version':1},dict(draft,products=draft['products']+[draft['products'][0]])]:
+        for language in ('zh','en','ru'):
+            contact=package.read(f'{language}/contact.html')
+            assert b'tel:+8613800000000' in contact and b'tel:+861055550001' in contact
+            assert b'mailto:sales%40example.com' in contact and b'mailto:orders%40example.com' in contact
+            assert contact.count(b'class="contact-note"')==1
+            assert contact.count(b'data-inquiry="email"')==2
+        duplicate=copy.deepcopy(draft)
+        duplicate['site']['emails']=['sales@example.com','Sales@example.com']
+        for invalid in [[],{'version':1},dict(draft,products=draft['products']+[draft['products'][0]]),duplicate]:
             try: post('/api/save',invalid,token);raise AssertionError('Invalid import accepted')
             except urllib.error.HTTPError as e: assert e.code==400
         try: post('/api/save',draft,'bad-token');raise AssertionError('Unauthorized write accepted')

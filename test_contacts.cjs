@@ -20,3 +20,19 @@ for(const [lang,name] of Object.entries({zh:'测试企业',en:'Example Company',
 assert(render({brand:{zh:'中文企业',en:'',ru:''}},'ru').includes('中文企业'));
 assert(render({brand:'Legacy Brand'},'en').includes('Legacy Brand'));
 console.log('PASS: multilingual brand, Chinese fallback and legacy brand');
+
+const multiple={
+ phone:'+86 10 5555 0000', email:'old@example.com',
+ phones:['+86 138 0000 0000','+86 10 5555 0001'],
+ emails:['sales@example.com','orders@example.com'], whatsapp:'+8613800000000'
+};
+for(const lang of ['zh','en','ru']){
+ const html=render(multiple,lang);
+ assert(html.includes('tel:+8613800000000')&&html.includes('tel:+861055550001'));
+ assert(html.includes('mailto:sales%40example.com')&&html.includes('mailto:orders%40example.com'));
+ assert(html.includes('GW-001')&&(html.match(/class="contact-note"/g)||[]).length===1);
+ assert(!html.includes('old@example.com')&&!html.includes('tel:+861055550000'));
+}
+assert(!render({...multiple,phones:[],emails:[]}).includes('class="contact-methods"'));
+assert(render({phone:multiple.phone,email:multiple.email}).includes('mailto:old%40example.com'));
+console.log('PASS: multiple phones and emails, WhatsApp match, empty lists, legacy fallback');

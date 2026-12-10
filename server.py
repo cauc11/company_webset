@@ -26,6 +26,19 @@ def validate(data):
     if not isinstance(data['site'].get('brand'),str): translation(data['site'].get('brand'))
     for key in ('email','phone','heroImage'):
         if not isinstance(data['site'].get(key),str): raise ValueError('企业信息字段缺失: '+key)
+    for key, label, pattern in (
+        ('phones', '联系电话', r'\+?[0-9]{3,15}'),
+        ('emails', '联系邮箱', r'[^\s@]+@[^\s@]+\.[^\s@]+'),
+    ):
+        if key not in data['site']: continue
+        values=data['site'][key]
+        if not isinstance(values,list) or any(not isinstance(value,str) for value in values):
+            raise ValueError(label+'必须是文字列表')
+        checked=[seo.dial_number(value.strip()) if key=='phones' else value.strip().lower() for value in values]
+        if any(not re.fullmatch(pattern,value) for value in checked):
+            raise ValueError(label+'格式不正确')
+        if len(set(checked))!=len(checked):
+            raise ValueError(label+'不能重复')
     for key in ('heroTitle','heroText','about'): translation(data['site'].get(key))
     for key in ('linkedin','telegram','facebook','instagram','youtube'):
         value=data['site'].get(key,'')
