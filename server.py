@@ -132,6 +132,7 @@ class Handler(SimpleHTTPRequestHandler):
                     for p in (ROOT/folder).rglob('*'):
                         if p.is_file() and p.name!='admin.js' and p.relative_to(ROOT).as_posix() not in generated: z.write(p,p.relative_to(ROOT))
                 for name in generated: z.write(ROOT/name,name)
+                z.write(ROOT/'_headers','_headers')
                 z.write(ROOT/'data/published.json','content-backup.json')
             self.send_response(200);self.send_header('Content-Type','application/zip');self.send_header('Content-Disposition','attachment; filename="wire-portal.zip"');self.end_headers();self.wfile.write(buffer.getvalue());return
         if path.startswith('/data/') or path.endswith(('.py','.cjs','.cmd')): return self.send_error(403)

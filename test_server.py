@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert b'Integration Test' in get('/js/content.js')
         package=zipfile.ZipFile(io.BytesIO(get('/api/export')))
         assert 'admin.html' not in package.namelist() and 'server.py' not in package.namelist()
+        assert package.read('_headers').decode().splitlines()==['/*',"  Content-Security-Policy: script-src 'self'"]
         assert upload['path'] in package.namelist()
         logo='images/branding/ouke-logo-v1.png'
         assert package.read(logo)==(site/logo).read_bytes()

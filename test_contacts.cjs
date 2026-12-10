@@ -1,6 +1,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 function render(site,lang='zh'){
- const data=JSON.parse(fs.readFileSync('data/published.json','utf8'));data.site={...data.site,email:'',phone:'',whatsapp:'',linkedin:'',telegram:'',facebook:'',instagram:'',youtube:'',...site};
+ const data=JSON.parse(fs.readFileSync('data/published.json','utf8'));
+ const {phones,emails,...base}=data.site;
+ data.site={...base,email:'',phone:'',whatsapp:'',linkedin:'',telegram:'',facebook:'',instagram:'',youtube:'',...site};
  const app={innerHTML:''},ctx={window:{SITE_DATA:data},location:{pathname:'/contact.html',search:'?product=GW-001'},localStorage:{getItem:()=>lang},document:{documentElement:{},querySelector:()=>app,querySelectorAll:()=>[]},URL,URLSearchParams};
  vm.createContext(ctx);for(const file of ['js/i18n.js','js/site.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);return app.innerHTML;
 }
