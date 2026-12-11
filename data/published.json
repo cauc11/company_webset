@@ -7,7 +7,7 @@
       "ru": "Tianjin Ouke Metal Products Co., Ltd."
     },
     "email": "sales@oukemetalworks.com",
-    "phone": "+8615911175052",
+    "phone": "+8615210871396",
     "heroTitle": {
       "zh": "自有工厂生产镀锌丝",
       "en": "Galvanized wire from our own factory",
@@ -30,7 +30,14 @@
     "facebook": "",
     "instagram": "",
     "youtube": "",
-    "whatsapp": "+8615911175052"
+    "whatsapp": "+8615911175052",
+    "phones": [
+      "+8615210871396",
+      "+8615911175052"
+    ],
+    "emails": [
+      "sales@oukemetalworks.com"
+    ]
   },
   "categories": [
     {
