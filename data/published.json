@@ -739,11 +739,11 @@
         "ru": "Оцинкованная проволока на катушках"
       },
       "description": {
-        "zh": "细丝也可轴装供货，图中为整托包装。请提供丝径、线轴尺寸和每轴净重，方便核对自动放线设备是否适配。",
-        "en": "The photo shows fine wire on palletized spools. For automatic payoff, send the wire diameter, spool dimensions and net weight per spool.",
-        "ru": "На фото тонкая проволока на катушках, уложенных на поддон. Для автоматической размотки укажите диаметр проволоки, размеры катушки и массу нетто."
+        "zh": "细径镀锌丝可按设备要求绕轴供货。请提供丝径、线轴尺寸和每轴净重，方便我们核对自动放线设备是否适配。",
+        "en": "Fine galvanized wire can be wound on spools to suit your payoff equipment. Send the wire diameter, spool dimensions and net weight per spool so we can check the fit.",
+        "ru": "Тонкую оцинкованную проволоку поставляем на катушках под ваше размоточное оборудование. Для проверки совместимости укажите диаметр проволоки, размеры катушки и массу проволоки на одной катушке."
       },
-      "image": "images/galvanized-wire/GW-008-fine-spools-1080.webp",
+      "image": "images/generated/web/GW-008-v2-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -848,9 +848,9 @@
             "ru": "Пример запроса на тонкую проволоку"
           },
           "value": {
-            "zh": "例如 Ø0.38 mm，另附线轴图和所需净重。照片展示包装，丝径请以标识或实测为准。",
-            "en": "For example, Ø0.38 mm with a spool drawing and target net weight. The photo shows packing. Verify diameter from a label or measurement.",
-            "ru": "Например, Ø0,38 мм. Приложите чертёж катушки и укажите массу нетто. На фото показана упаковка. Диаметр уточняют по этикетке или замеру."
+            "zh": "例如，询价时可写“丝径 Ø0.38 mm”，并附上线轴图纸和每轴所需净重。",
+            "en": "For example, specify a wire diameter of 0.38 mm and include a spool drawing and the required net weight per spool.",
+            "ru": "Например, укажите диаметр проволоки 0,38 мм, приложите чертёж катушки и укажите требуемую массу нетто на катушку."
           }
         },
         "enquiry": {
@@ -4798,10 +4798,10 @@
       "800": "images/generated/web/MX-007-v2-800.webp",
       "1448": "images/generated/web/MX-007-v2-1448.webp"
     },
-    "images/galvanized-wire/GW-008-fine-spools-1080.webp": {
-      "480": "images/galvanized-wire/GW-008-fine-spools-480.webp",
-      "800": "images/galvanized-wire/GW-008-fine-spools-800.webp",
-      "1080": "images/galvanized-wire/GW-008-fine-spools-1080.webp"
+    "images/generated/web/GW-008-v2-1448.webp": {
+      "480": "images/generated/web/GW-008-v2-480.webp",
+      "800": "images/generated/web/GW-008-v2-800.webp",
+      "1448": "images/generated/web/GW-008-v2-1448.webp"
     }
   }
 }
