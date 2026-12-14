@@ -42,6 +42,14 @@ function search(){
     const id=card.dataset.item,p=products.get(id);
     return {card,id,text:normalize([card.textContent,...(p?.specs||[]).flatMap(([,l,v])=>[l,v])].join(' '))};
   });
+  // Leave individual labels in place for a mix of photos and illustrations.
+  const tabs=$('.collection .filters');
+  const captions=cards.map(({card})=>card.querySelector('.image-caption'));
+  const note=captions[0]?.textContent;
+  if(tabs&&note&&captions.every(caption=>caption?.textContent===note)){
+    tabs.append(node('small',note,'shared-note'));
+    captions.forEach(caption=>caption.hidden=true);
+  }
   let active;
   function refresh(){
     const term=normalize(field.value), ids=active?JSON.parse(active.dataset.uses):null;
