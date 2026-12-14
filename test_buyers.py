@@ -85,6 +85,12 @@ class BuyerTests(unittest.TestCase):
             main=html.split('<main')[1].split('</main>')[0]
             self.assertNotRegex(main,r'<(?:a|form|textarea|input|select)\b|mailto:|wa\.me/|tel:')
             self.assertEqual(main.count('data-contact-copy'),6)
+            groups=re.findall(r'<dl class="contact-group">(.*?)</dl>',main,re.S)
+            self.assertEqual([re.findall(r'<bdi[^>]*>(.*?)</bdi>',group) for group in groups],[
+                ['+8615500000022','+86 139 0000 0011'],
+                ['test@example.org','export@example.org'],
+                ['https://t.me/example','https://linkedin.com/company/example'],
+            ])
             self.assertEqual(main.count('>+8615500000022</bdi>'),1)
             self.assertIn('>https://t.me/example</bdi>',main)
             self.assertIn('>https://linkedin.com/company/example</bdi>',main)
@@ -94,6 +100,13 @@ class BuyerTests(unittest.TestCase):
         html=seo.build(self.data,self.translations)['en/contact.html']
         self.assertIn('>+8615500000022</bdi>',html)
         self.assertEqual(html.count('data-contact-copy'),1)
+        self.assertEqual(html.count('class="contact-group"'),1)
+        site.update(whatsapp='',emails=['orders@example.org'])
+        mail=seo.contact_groups(site,'en')
+        self.assertEqual(mail.count('class="contact-group"'),1)
+        self.assertIn('>orders@example.org</bdi>',mail)
+        site.update(emails=[])
+        self.assertEqual(seo.contact_groups(site,'en'),'')
 
     def test_contact_whatsapp_label(self):
         site=self.data['site']

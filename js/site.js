@@ -98,22 +98,24 @@ function contactMethods(){
  const values=key=>(data.site[key+'s']??[data.site[key]||'']).map(value=>value.trim()).filter(Boolean);
  const digits=value=>value.replace(/[ ().-]/g,'').replace(/^\+/,'');
  const wa=digits(data.site.whatsapp||'');
- const phones=values('phone'),rows=[];
+ const phones=values('phone'),numbers=[],profiles=[];
  const valid=/^[1-9]\d{6,14}$/.test(wa);
  if(valid){
   const label=data.site.whatsappLabel?.[lang]?.trim();
-  rows.push([label||(phones.some(p=>digits(p)===wa)?both:'WhatsApp'),'+'+wa]);
+  numbers.push([label||(phones.some(p=>digits(p)===wa)?both:'WhatsApp'),'+'+wa]);
  }
- values('email').forEach(email=>rows.push([emailTitle,email]));
- phones.filter(p=>!valid||digits(p)!==wa).forEach(p=>rows.push([phoneTitle,p]));
+ phones.filter(p=>!valid||digits(p)!==wa).forEach(p=>numbers.push([phoneTitle,p]));
+ const emails=values('email').map(email=>[emailTitle,email]);
  for(const [key,label] of [['telegram','Telegram'],['linkedin','LinkedIn'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']]){
   try{
    const url=new URL(data.site[key]);
-   if(url.protocol==='https:'&&!url.username&&!url.password)rows.push([label,data.site[key]]);
+   if(url.protocol==='https:'&&!url.username&&!url.password)profiles.push([label,data.site[key]]);
   }catch{}
  }
- const html=rows.map(([label,value])=>`<div class="contact-row"><dt>${esc(label)}</dt><dd><span class="copy-field"><bdi dir="ltr" class="contact-value">${esc(value)}</bdi><button type="button" class="copy-control" data-contact-copy hidden><span>${copy}</span></button></span></dd></div>`).join('');
- return rows.length?`<dl class="contact-directory">${html}</dl>`:`<p>${w(11)}</p>`;
+ const row=([label,value])=>`<div class="contact-row"><dt>${esc(label)}</dt><dd><span class="copy-field"><bdi dir="ltr" class="contact-value">${esc(value)}</bdi><button type="button" class="copy-control" data-contact-copy hidden><span>${copy}</span></button></span></dd></div>`;
+ const groups=[numbers,emails,profiles].filter(rows=>rows.length)
+  .map(rows=>`<dl class="contact-group">${rows.map(row).join('')}</dl>`).join('');
+ return groups?`<div class="contact-directory">${groups}</div>`:`<p>${w(11)}</p>`;
 }
 function hero(){
  const showNeeds=data.sections.some(s=>s.id==='find-by-need'&&s.visible&&s.items.length);

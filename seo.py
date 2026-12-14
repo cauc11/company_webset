@@ -71,20 +71,26 @@ def contact_groups(site, lang):
     number = whatsapp_number(site)
     phones = contact_values(site, 'phone')
     same = [p for p in phones if number and dial_number(p).lstrip('+') == number[1:]]
-    rows = []
+    numbers = []
     if number:
         label = site.get('whatsappLabel', {}).get(lang, '').strip()
-        rows.append(('chat', label or (shared if same else 'WhatsApp'), number))
-    rows.extend(('mail', email_label, email) for email in contact_values(site, 'email'))
-    rows.extend(('phone', phone_label, p) for p in phones if p not in same)
+        numbers.append(('chat', label or (shared if same else 'WhatsApp'), number))
+    numbers.extend(('phone', phone_label, p) for p in phones if p not in same)
+    emails = [('mail', email_label, email) for email in contact_values(site, 'email')]
+    profiles = []
     for field, title in [('telegram','Telegram'), ('linkedin','LinkedIn'), ('facebook','Facebook'),
                          ('instagram','Instagram'), ('youtube','YouTube')]:
         value = site.get(field, '').strip()
         url = urlparse(value)
         if url.scheme == 'https' and url.hostname and not url.username and not url.password:
-            rows.append(('globe', title, value))
-    return ''.join(f'<div class="contact-row"><dt>{icon(symbol)}{esc(label)}</dt>'
-                   f'<dd>{copy_value(value,label,lang)}</dd></div>' for symbol,label,value in rows)
+            profiles.append(('globe', title, value))
+
+    def group(rows):
+        items = ''.join(f'<div class="contact-row"><dt>{icon(symbol)}{esc(label)}</dt>'
+                        f'<dd>{copy_value(value, label, lang)}</dd></div>' for symbol, label, value in rows)
+        return f'<dl class="contact-group">{items}</dl>'
+
+    return ''.join(group(rows) for rows in (numbers, emails, profiles) if rows)
 
 
 def icon(name):
@@ -326,7 +332,7 @@ def build(data, translations):
             title=w[3];description=w[3]+' — '+brand
             contacts=contact_groups(site,lang)
             hint=u('复制号码或邮箱，再用 WhatsApp、电话或邮件联系我们。','Copy a number or email address and contact us using your preferred app.','Скопируйте номер или адрес и свяжитесь с нами по телефону, в WhatsApp или по почте.')
-            directory=f'<dl class="contact-directory">{contacts}</dl>' if contacts else f'<p>{w[11]}</p>'
+            directory=f'<div class="contact-directory">{contacts}</div>' if contacts else f'<p>{w[11]}</p>'
             body=f'''<main class="wrap page contact"><div class="contact-sheet">
               <h1>{w[3]}</h1><p class="contact-brand">{esc(brand)}</p>
               {directory}<p class="contact-hint">{hint if contacts else ""}</p>

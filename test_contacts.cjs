@@ -36,9 +36,13 @@ for(const lang of ['zh','en','ru']){
  assert(html.includes('>+8613800000000</bdi>')&&html.includes('>+86 10 5555 0001</bdi>'));
  assert(html.includes('>sales@example.com</bdi>')&&html.includes('>orders@example.com</bdi>'));
  assert.equal((html.match(/data-contact-copy/g)||[]).length,4);
+ const groups=Array.from(html.matchAll(/<dl class="contact-group">(.*?)<\/dl>/gs),
+  group=>Array.from(group[1].matchAll(/<bdi[^>]*>(.*?)<\/bdi>/g),m=>m[1]));
+ assert.deepStrictEqual(groups,[['+8613800000000','+86 10 5555 0001'],multiple.emails]);
  assert(!html.includes('old@example.com')&&!html.includes('>+86 10 5555 0000</bdi>'));
 }
-assert(!render({...multiple,phones:[],emails:[],whatsapp:''}).includes('data-contact-copy'));
+assert(!render({...multiple,phones:[],emails:[],whatsapp:''}).includes('contact-group'));
+assert.equal(render({...multiple,phones:[],whatsapp:''}).match(/class="contact-group"/g).length,1);
 assert(render({phone:multiple.phone,email:multiple.email}).includes('>old@example.com</bdi>'));
 const custom={...multiple,whatsappLabel:{zh:' 外贸 <销售> ',en:'Export sales',ru:' '}};
 assert(render(custom).includes('外贸 &lt;销售&gt;</dt>'));
