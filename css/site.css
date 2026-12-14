@@ -409,6 +409,8 @@ body:has(.selection-bar:not([hidden])){padding-bottom:80px}
  .detail{margin-top:15px;gap:16px}
  .product-media .media{max-width:320px}
  .product-media img{object-fit:contain}
+ /* 竖版整托实拍的线轴位于画面中部，手机端与桌面端保持相同取景。 */
+ .product-media img[src*="/GW-008-fine-spools-"]{object-fit:cover}
  .product-info h1{font-size:26px;margin:5px 0 9px}
  .product-info p,.product-info table{font-size:14px}
  .quote-brief{margin:15px 0 23px;padding:14px}
