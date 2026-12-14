@@ -4,7 +4,7 @@ import re
 import seo
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parent
 TOKEN = secrets.token_urlsafe(32)
@@ -111,6 +111,24 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(body)
     def do_GET(self):
         path=urlparse(self.path).path
+        # Drafts and publication share the renderer, including localized product selection.
+        if parse_qs(urlparse(self.path).query).get('preview')==['1'] and re.fullmatch(r'/(?:zh|en|ru)/[^/]+\.html|/js/catalog-(?:zh|en|ru)\.js',path):
+            with LOCK:
+                draft=json.loads((ROOT/'data/draft.json').read_text(encoding='utf-8'))
+                translations=json.loads((ROOT/'data/translations.json').read_text(encoding='utf-8'))
+                result=seo.build(draft,translations).get(path[1:])
+            if result is None: return self.send_error(404)
+            mime='application/javascript' if path.endswith('.js') else 'text/html'
+            if mime=='text/html':
+                result=re.sub(r'(js/catalog-(?:zh|en|ru)\.js)"',r'\1?preview=1"',result)
+                result=result.replace('<body>','<body><div class="preview-banner">草稿预览 · 尚未发布</div>')
+            body=result.encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type',mime+'; charset=utf-8')
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path=='/api/session': return self.reply({'token':TOKEN})
         if path=='/api/draft': return self.reply(json.loads((ROOT/'data/draft.json').read_text(encoding='utf-8')))
         if path=='/api/export':

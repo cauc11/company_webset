@@ -10,16 +10,14 @@
       }
     });
   });
-  const product=new URLSearchParams(location.search).get('product');
-  if(product){
-    document.querySelectorAll('[data-inquiry]').forEach(a=>{
+  const params=new URLSearchParams(location.search);
+  if(params.get('preview')==='1'){
+    document.querySelectorAll('a[href]').forEach(a=>{
       const url=new URL(a.href);
-      const key=a.dataset.inquiry==='email'?'subject':'text';
-      url.searchParams.set(key,(url.searchParams.get(key)||'')+' · '+product);
-      a.href=url.href;
-    });
-    document.querySelectorAll('.languages a').forEach(a=>{
-      const url=new URL(a.href);url.searchParams.set('product',product);a.href=url.href;
+      if(url.origin===location.origin && url.protocol===location.protocol){
+        url.searchParams.set('preview','1');
+        a.href=url.href;
+      }
     });
   }
   const label={zh:'图片待添加',en:'Image coming soon',ru:'Изображение готовится'}[lang];
