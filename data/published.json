@@ -59,7 +59,7 @@
         "en": "Choose hot-dip or electrogalvanized wire, then select coils, fine wire on spools, cut lengths or ties.",
         "ru": "Выберите способ цинкования и форму поставки — бухты, катушки с тонкой проволокой, отрезки или стяжки."
       },
-      "image": "images/generated/web/GW-001-1448.webp"
+      "image": "images/generated/web/GW-001-v3-1448.webp"
     },
     {
       "id": "industrial_filtration",
@@ -87,7 +87,7 @@
         "en": "Discs, cups, cones, cylinders and curved screens made to drawing, plus wire trays and guards.",
         "ru": "Диски, колпачки, конусы, цилиндры, дуговые сита, лотки и кожухи по чертежу."
       },
-      "image": "images/generated/web/CF-002-1500.webp"
+      "image": "images/generated/web/CF-002-v3-1448.webp"
     },
     {
       "id": "metal_mesh",
@@ -118,7 +118,7 @@
         "en": "For outdoor fencing, tying and mesh production. For exposed sites, tell us the conditions and minimum zinc coating mass.",
         "ru": "Для ограждений, вязки и плетения сеток. Для работы на открытом воздухе уточните условия и минимальную массу цинкового покрытия."
       },
-      "image": "images/generated/web/GW-001-1448.webp",
+      "image": "images/generated/web/GW-001-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -243,7 +243,7 @@
         "en": "For formed wire parts, weaving and tying. If surface finish matters, send a sample photo and describe the next processing step.",
         "ru": "Для гибки деталей, плетения и вязки. Если важна чистота поверхности, пришлите фото образца и опишите дальнейшую обработку."
       },
-      "image": "images/generated/web/GW-002-1448.webp",
+      "image": "images/generated/web/GW-002-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -368,7 +368,7 @@
         "en": "For fencing and orchard trellises with a specified minimum coating. Match each wire diameter to a coating mass or class.",
         "ru": "Для ограждений и шпалер с заданным цинковым покрытием. Укажите минимальную массу или класс покрытия для каждого диаметра."
       },
-      "image": "images/generated/web/GW-003-v2-1448.webp",
+      "image": "images/generated/web/GW-003-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -493,7 +493,7 @@
         "en": "For garden ties, site work and hardware shops. Choose a net weight per coil and the number of coils per carton.",
         "ru": "Для сада, ручной вязки и розницы. Укажите массу одной бухты и количество бухт в коробке."
       },
-      "image": "images/generated/web/GW-006-1448.webp",
+      "image": "images/generated/web/GW-006-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -618,7 +618,7 @@
         "en": "For long weaving or welding runs with fewer coil changes. Check the payoff stand’s load limit and coil dimensions.",
         "ru": "Для длительного плетения и сварки сетки с редкой сменой бухт. Уточните грузоподъёмность размотчика и размеры бухты."
       },
-      "image": "images/generated/web/GW-007-1448.webp",
+      "image": "images/generated/web/GW-007-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -892,7 +892,7 @@
         "en": "For tying rebar and bundling goods. For hand tying, specify flexibility. For a tying tool, check its wire feed requirements.",
         "ru": "Для вязки арматуры и увязки грузов. При ручной вязке важна гибкость, при работе инструментом — параметры подачи."
       },
-      "image": "images/generated/web/GW-004-v2-1448.webp",
+      "image": "images/generated/web/GW-004-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -1029,7 +1029,7 @@
         "en": "For mesh, fencing and formed parts that must hold their shape. Specify the bend radius and angle for parts that will be bent.",
         "ru": "Для сеток, ограждений и деталей, которые должны сохранять форму. Для гибки укажите радиус и угол."
       },
-      "image": "images/generated/web/GW-005-1448.webp",
+      "image": "images/generated/web/GW-005-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -1166,7 +1166,7 @@
         "en": "Buying wire for mesh production? Tell us whether you weave or weld, the mesh opening and the payoff method so we can match tolerance and temper.",
         "ru": "Для подбора исходной проволоки укажите способ изготовления сетки, размер ячейки и тип размотки. Уточним допуск на диаметр и жёсткость."
       },
-      "image": "images/generated/web/GW-012-1448.webp",
+      "image": "images/generated/web/GW-012-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -1291,7 +1291,7 @@
         "en": "Straight lengths for tying or further bending. Specify the cut length, tolerance and end finish.",
         "ru": "Для вязки или последующей гибки. Укажите длину после правки и резки, допуск и требования к торцам."
       },
-      "image": "images/generated/web/GW-009-1448.webp",
+      "image": "images/generated/web/GW-009-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -1416,7 +1416,7 @@
         "en": "Pre-bent ties for repetitive tying. A sample helps us match the leg lengths, gap and bend.",
         "ru": "Заготовки для серийной вязки. По образцу сверим длину ножек, расстояние между ними и радиус изгиба."
       },
-      "image": "images/generated/web/GW-010-1448.webp",
+      "image": "images/generated/web/GW-010-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -1541,7 +1541,7 @@
         "en": "For closing sacks and tying bundles. Choose one or two loops, then match the loop opening and tie length to the tool.",
         "ru": "Для завязки мешков и увязки тюков. Выберите одну или две петли и уточните внутренний диаметр петли и длину стяжки под инструмент."
       },
-      "image": "images/generated/web/GW-011-1448.webp",
+      "image": "images/generated/web/GW-011-v3-1448.webp",
       "specs": {
         "diameter": {
           "label": {
@@ -1666,7 +1666,7 @@
         "en": "For prefiltration or filter support. Choose by clear opening and wire diameter. If you only know the mesh count, a sample helps.",
         "ru": "Для предварительной фильтрации или опоры фильтрующего слоя. Уточните размер ячейки и диаметр проволоки либо пришлите образец."
       },
-      "image": "images/generated/web/FT-001-1448.webp",
+      "image": "images/generated/web/FT-001-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1779,7 +1779,7 @@
         "en": "For a dense filter weave, tell us the liquid, target particle size and hourly flow. We can then compare warp and weft options.",
         "ru": "Для плотной фильтровальной сетки укажите жидкость, размер задерживаемых частиц и часовой расход. Подберём сочетание нитей основы и утка."
       },
-      "image": "images/generated/web/FT-002-1448.webp",
+      "image": "images/generated/web/FT-002-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -1892,7 +1892,7 @@
         "en": "Bonded filtration and support layers for sheets, discs or welded tubes. For backwashing, specify the reverse differential pressure.",
         "ru": "Фильтрующие и опорные слои спечены в единое полотно. Укажите форму изделия и перепад давления при обратной промывке."
       },
-      "image": "images/generated/web/FT-003-1500.webp",
+      "image": "images/generated/web/FT-003-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2041,7 +2041,7 @@
         "en": "A porous layer of sintered metal fibres. For pleated elements, specify felt thickness, pleat height and any protective mesh.",
         "ru": "Пористый материал из спечённых металлических волокон. Для гофрирования укажите толщину, высоту складки и необходимость защитной сетки."
       },
-      "image": "images/generated/web/FT-004-1500.webp",
+      "image": "images/generated/web/FT-004-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2166,7 +2166,7 @@
         "en": "Pleats add filter area within a limited space. For a replacement, photograph the nameplate, both ends and the seals.",
         "ru": "Складки увеличивают площадь фильтрации при тех же габаритах. Для замены пришлите фото маркировки, обоих торцов и уплотнений."
       },
-      "image": "images/generated/web/FT-005-1500.webp",
+      "image": "images/generated/web/FT-005-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2315,7 +2315,7 @@
         "en": "For a removable basket, measure the seating rim, body diameter and depth. Check handle clearance and mesh opening.",
         "ru": "Для съёмной корзины измерьте посадочное кольцо, диаметр корпуса и глубину. Проверьте зазор для ручки и размер ячейки."
       },
-      "image": "images/generated/web/FT-008-v2-1448.webp",
+      "image": "images/generated/web/FT-008-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2452,7 +2452,7 @@
         "en": "For water treatment and solids separation. Specify outside diameter and flow direction for tubes, frame size and supports for panels.",
         "ru": "Для водоподготовки и отделения твёрдых частиц. Для трубы нужны наружный диаметр и направление потока, для панели — размеры рамы и опоры."
       },
-      "image": "images/generated/web/FT-006-1500.webp",
+      "image": "images/generated/web/FT-006-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2553,7 +2553,7 @@
         "en": "For drilling mud shakers, match the machine model, old panel label and fastening method before selecting the screen designation.",
         "ru": "Для очистки бурового раствора сначала сверьте модель вибросита, маркировку старой панели и способ крепления, затем номер сита."
       },
-      "image": "images/generated/web/FT-007-1500.webp",
+      "image": "images/generated/web/FT-007-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2654,7 +2654,7 @@
         "en": "For removing entrained droplets in towers and separators. Start with vessel ID, gas and liquid loads and allowable pressure drop.",
         "ru": "Для улавливания капель в колоннах и сепараторах. Укажите внутренний диаметр аппарата, нагрузки по газу и жидкости и допустимый перепад давления."
       },
-      "image": "images/generated/web/CF-006-1500.webp",
+      "image": "images/generated/web/CF-006-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2755,7 +2755,7 @@
         "en": "Cut discs, rings and shaped inserts to drawing. For rimmed parts, mark the rim width and active filter area.",
         "ru": "Вырезаем диски, кольца и фигурные вставки по чертежу. Для окантовки укажите её ширину и рабочую площадь сетки."
       },
-      "image": "images/generated/web/CF-001-1500.webp",
+      "image": "images/generated/web/CF-001-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2868,7 +2868,7 @@
         "en": "For filtration inside fittings or small cavities. Measure the seat diameter and available depth before choosing a cap, cup or flanged style.",
         "ru": "Для установки в штуцеры и небольшие полости. Укажите посадочный диаметр и доступную глубину, затем выберите колпачок, чашку или отбортовку."
       },
-      "image": "images/generated/web/CF-002-1500.webp",
+      "image": "images/generated/web/CF-002-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -2957,7 +2957,7 @@
         "en": "A cone strainer catches debris in a pipeline. Send the flange dimensions, available length inside the pipe and flow direction.",
         "ru": "Конус задерживает мусор в трубопроводе. Укажите размеры фланца, свободную длину внутри трубы и направление потока."
       },
-      "image": "images/generated/web/CF-003-v2-1448.webp",
+      "image": "images/generated/web/CF-003-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3094,7 +3094,7 @@
         "en": "Straight mesh cylinders with threaded or flanged ends. Mark the body size, effective filter length and seal locations.",
         "ru": "Сетчатые цилиндры с резьбой или фланцем. Отметьте размеры корпуса, рабочую длину и положение уплотнений."
       },
-      "image": "images/generated/web/CF-004-1500.webp",
+      "image": "images/generated/web/CF-004-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3243,7 +3243,7 @@
         "en": "Curved screens, slotted baskets and nozzles for a specific mounting space. Mark the radius, slot direction and connections on a sketch.",
         "ru": "Дуговые сита, щелевые корзины и колпачки под монтажное место. Обозначьте на эскизе радиус, направление щелей и присоединения."
       },
-      "image": "images/generated/web/CF-005-1500.webp",
+      "image": "images/generated/web/CF-005-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3344,7 +3344,7 @@
         "en": "Cut, bent and welded parts made to drawing. Mark load points for trays, or mounting holes and clearances for guards.",
         "ru": "Резка, гибка и сварка сетки по чертежу. Для лотков отметьте точки опоры, для кожухов — отверстия и зазоры."
       },
-      "image": "images/generated/web/MX-006-1500.webp",
+      "image": "images/generated/web/MX-006-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3445,7 +3445,7 @@
         "en": "For coarse screening, support and guarding. Choose the clear opening for the material, then select the wire diameter for the load and mounting.",
         "ru": "Для грубого просеивания, опоры и ограждений. Подберите ячейку под материал, а диаметр проволоки — под нагрузку и крепление."
       },
-      "image": "images/generated/web/MX-001-1500.webp",
+      "image": "images/generated/web/MX-001-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3546,7 +3546,7 @@
         "en": "Order rolls or panels. When specifying the mesh, state whether you measured the clear gap or the distance between wire centres.",
         "ru": "Поставка в рулонах или картах. Уточните, измеряли ли вы просвет между проволоками или шаг по центрам."
       },
-      "image": "images/generated/web/MX-002-1500.webp",
+      "image": "images/generated/web/MX-002-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3659,7 +3659,7 @@
         "en": "Slit and expanded sheet with diamond openings for guards and enclosures. Choose raised or flattened mesh.",
         "ru": "Лист с ромбическими отверстиями для кожухов и ограждений. Уточните, нужен рельефный или плоский вариант."
       },
-      "image": "images/generated/web/MX-003-1500.webp",
+      "image": "images/generated/web/MX-003-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3760,7 +3760,7 @@
         "en": "For ventilation panels, screens and covers. Mark hole shape, pitch and unperforated margins on the drawing.",
         "ru": "Для вентиляционных панелей, сит и кожухов. Отметьте форму и шаг отверстий, а также ширину полей без перфорации."
       },
-      "image": "images/generated/web/MX-004-1500.webp",
+      "image": "images/generated/web/MX-004-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -3861,7 +3861,7 @@
         "en": "For a complete fence, match panels, posts and fixings. Send the total run, height and mounting surface.",
         "ru": "Для секционного ограждения подберём панели, столбы и крепёж. Укажите общую длину, высоту и тип основания."
       },
-      "image": "images/generated/web/MX-005-1500.webp",
+      "image": "images/generated/web/MX-005-v3-1448.webp",
       "specs": {
         "material": {
           "label": {
@@ -4048,7 +4048,7 @@
         "en": "Interlocking wire spirals form diamond openings. For rolls, specify fence height, roll length and edge finish at the top and bottom.",
         "ru": "Спирали проволоки образуют ромбические ячейки. Для рулонной сетки укажите высоту, длину рулона и обработку обеих кромок."
       },
-      "image": "images/generated/web/MX-007-v2-1448.webp"
+      "image": "images/generated/web/MX-007-v3-1448.webp"
     }
   ],
   "sections": [
@@ -4081,7 +4081,7 @@
             "en": "Tying, fencing or machine feeding? Tell us the use, quantity and any known wire diameter.",
             "ru": "Вязка, ограждения или подача на станок? Укажите назначение, объём и диаметр, если он известен."
           },
-          "image": "images/generated/web/GW-002-1448.webp",
+          "image": "images/generated/web/GW-002-v3-1448.webp",
           "productIds": [
             "GW-002",
             "GW-001",
@@ -4100,7 +4100,7 @@
             "en": "Photograph the part, both ends or the basket rim. Tell us the fluid and equipment model.",
             "ru": "Пришлите фото детали, торцов или кольца корзины. Укажите среду и модель оборудования."
           },
-          "image": "images/generated/web/FT-005-1500.webp",
+          "image": "images/generated/web/FT-005-v3-1448.webp",
           "productIds": [
             "FT-005",
             "CF-004",
@@ -4119,7 +4119,7 @@
             "en": "A dimensioned sketch is enough to start. Mark mounting points, critical dimensions and quantity.",
             "ru": "Для начала хватит эскиза. Отметьте места крепления, важные размеры и количество."
           },
-          "image": "images/generated/web/CF-001-1500.webp",
+          "image": "images/generated/web/CF-001-v3-1448.webp",
           "productIds": [
             "CF-001",
             "CF-002",
@@ -4329,7 +4329,7 @@
             "FT-005",
             "CF-006"
           ],
-          "image": "images/generated/web/FT-003-1500.webp"
+          "image": "images/generated/web/FT-003-v3-1448.webp"
         },
         {
           "id": "drilling",
@@ -4346,7 +4346,7 @@
           "productIds": [
             "FT-007"
           ],
-          "image": "images/generated/web/FT-007-1500.webp"
+          "image": "images/generated/web/FT-007-v3-1448.webp"
         },
         {
           "id": "industrial",
@@ -4366,7 +4366,7 @@
             "FT-001",
             "FT-002"
           ],
-          "image": "images/generated/web/FT-006-1500.webp"
+          "image": "images/generated/web/FT-006-v3-1448.webp"
         }
       ]
     },
@@ -4608,145 +4608,10 @@
       "800": "images/factory-illustrations/web/factory-winding-800.webp",
       "1448": "images/factory-illustrations/web/factory-winding-1448.webp"
     },
-    "images/generated/web/CF-001-1500.webp": {
-      "480": "images/generated/web/CF-001-480.webp",
-      "800": "images/generated/web/CF-001-800.webp",
-      "1500": "images/generated/web/CF-001-1500.webp"
-    },
-    "images/generated/web/CF-002-1500.webp": {
-      "480": "images/generated/web/CF-002-480.webp",
-      "800": "images/generated/web/CF-002-800.webp",
-      "1500": "images/generated/web/CF-002-1500.webp"
-    },
-    "images/generated/web/CF-004-1500.webp": {
-      "480": "images/generated/web/CF-004-480.webp",
-      "800": "images/generated/web/CF-004-800.webp",
-      "1500": "images/generated/web/CF-004-1500.webp"
-    },
-    "images/generated/web/CF-005-1500.webp": {
-      "480": "images/generated/web/CF-005-480.webp",
-      "800": "images/generated/web/CF-005-800.webp",
-      "1500": "images/generated/web/CF-005-1500.webp"
-    },
-    "images/generated/web/CF-006-1500.webp": {
-      "480": "images/generated/web/CF-006-480.webp",
-      "800": "images/generated/web/CF-006-800.webp",
-      "1500": "images/generated/web/CF-006-1500.webp"
-    },
-    "images/generated/web/FT-001-1448.webp": {
-      "480": "images/generated/web/FT-001-480.webp",
-      "800": "images/generated/web/FT-001-800.webp",
-      "1448": "images/generated/web/FT-001-1448.webp"
-    },
-    "images/generated/web/FT-002-1448.webp": {
-      "480": "images/generated/web/FT-002-480.webp",
-      "800": "images/generated/web/FT-002-800.webp",
-      "1448": "images/generated/web/FT-002-1448.webp"
-    },
-    "images/generated/web/FT-003-1500.webp": {
-      "480": "images/generated/web/FT-003-480.webp",
-      "800": "images/generated/web/FT-003-800.webp",
-      "1500": "images/generated/web/FT-003-1500.webp"
-    },
-    "images/generated/web/FT-004-1500.webp": {
-      "480": "images/generated/web/FT-004-480.webp",
-      "800": "images/generated/web/FT-004-800.webp",
-      "1500": "images/generated/web/FT-004-1500.webp"
-    },
-    "images/generated/web/FT-005-1500.webp": {
-      "480": "images/generated/web/FT-005-480.webp",
-      "800": "images/generated/web/FT-005-800.webp",
-      "1500": "images/generated/web/FT-005-1500.webp"
-    },
-    "images/generated/web/FT-006-1500.webp": {
-      "480": "images/generated/web/FT-006-480.webp",
-      "800": "images/generated/web/FT-006-800.webp",
-      "1500": "images/generated/web/FT-006-1500.webp"
-    },
-    "images/generated/web/FT-007-1500.webp": {
-      "480": "images/generated/web/FT-007-480.webp",
-      "800": "images/generated/web/FT-007-800.webp",
-      "1500": "images/generated/web/FT-007-1500.webp"
-    },
-    "images/generated/web/GW-001-1448.webp": {
-      "480": "images/generated/web/GW-001-480.webp",
-      "800": "images/generated/web/GW-001-800.webp",
-      "1448": "images/generated/web/GW-001-1448.webp"
-    },
-    "images/generated/web/GW-002-1448.webp": {
-      "480": "images/generated/web/GW-002-480.webp",
-      "800": "images/generated/web/GW-002-800.webp",
-      "1448": "images/generated/web/GW-002-1448.webp"
-    },
-    "images/generated/web/GW-005-1448.webp": {
-      "480": "images/generated/web/GW-005-480.webp",
-      "800": "images/generated/web/GW-005-800.webp",
-      "1448": "images/generated/web/GW-005-1448.webp"
-    },
-    "images/generated/web/GW-006-1448.webp": {
-      "480": "images/generated/web/GW-006-480.webp",
-      "800": "images/generated/web/GW-006-800.webp",
-      "1448": "images/generated/web/GW-006-1448.webp"
-    },
-    "images/generated/web/GW-007-1448.webp": {
-      "480": "images/generated/web/GW-007-480.webp",
-      "800": "images/generated/web/GW-007-800.webp",
-      "1448": "images/generated/web/GW-007-1448.webp"
-    },
     "images/generated/web/GW-008-1448.webp": {
       "480": "images/generated/web/GW-008-480.webp",
       "800": "images/generated/web/GW-008-800.webp",
       "1448": "images/generated/web/GW-008-1448.webp"
-    },
-    "images/generated/web/GW-009-1448.webp": {
-      "480": "images/generated/web/GW-009-480.webp",
-      "800": "images/generated/web/GW-009-800.webp",
-      "1448": "images/generated/web/GW-009-1448.webp"
-    },
-    "images/generated/web/GW-010-1448.webp": {
-      "480": "images/generated/web/GW-010-480.webp",
-      "800": "images/generated/web/GW-010-800.webp",
-      "1448": "images/generated/web/GW-010-1448.webp"
-    },
-    "images/generated/web/GW-011-1448.webp": {
-      "480": "images/generated/web/GW-011-480.webp",
-      "800": "images/generated/web/GW-011-800.webp",
-      "1448": "images/generated/web/GW-011-1448.webp"
-    },
-    "images/generated/web/GW-012-1448.webp": {
-      "480": "images/generated/web/GW-012-480.webp",
-      "800": "images/generated/web/GW-012-800.webp",
-      "1448": "images/generated/web/GW-012-1448.webp"
-    },
-    "images/generated/web/MX-001-1500.webp": {
-      "480": "images/generated/web/MX-001-480.webp",
-      "800": "images/generated/web/MX-001-800.webp",
-      "1500": "images/generated/web/MX-001-1500.webp"
-    },
-    "images/generated/web/MX-002-1500.webp": {
-      "480": "images/generated/web/MX-002-480.webp",
-      "800": "images/generated/web/MX-002-800.webp",
-      "1500": "images/generated/web/MX-002-1500.webp"
-    },
-    "images/generated/web/MX-003-1500.webp": {
-      "480": "images/generated/web/MX-003-480.webp",
-      "800": "images/generated/web/MX-003-800.webp",
-      "1500": "images/generated/web/MX-003-1500.webp"
-    },
-    "images/generated/web/MX-004-1500.webp": {
-      "480": "images/generated/web/MX-004-480.webp",
-      "800": "images/generated/web/MX-004-800.webp",
-      "1500": "images/generated/web/MX-004-1500.webp"
-    },
-    "images/generated/web/MX-005-1500.webp": {
-      "480": "images/generated/web/MX-005-480.webp",
-      "800": "images/generated/web/MX-005-800.webp",
-      "1500": "images/generated/web/MX-005-1500.webp"
-    },
-    "images/generated/web/MX-006-1500.webp": {
-      "480": "images/generated/web/MX-006-480.webp",
-      "800": "images/generated/web/MX-006-800.webp",
-      "1500": "images/generated/web/MX-006-1500.webp"
     },
     "images/generated/web/filtration-family-1448.webp": {
       "480": "images/generated/web/filtration-family-480.webp",
@@ -4773,35 +4638,170 @@
       "800": "images/generated/web/wire-processing-800.webp",
       "1448": "images/generated/web/wire-processing-1448.webp"
     },
-    "images/generated/web/GW-003-v2-1448.webp": {
-      "480": "images/generated/web/GW-003-v2-480.webp",
-      "800": "images/generated/web/GW-003-v2-800.webp",
-      "1448": "images/generated/web/GW-003-v2-1448.webp"
-    },
-    "images/generated/web/GW-004-v2-1448.webp": {
-      "480": "images/generated/web/GW-004-v2-480.webp",
-      "800": "images/generated/web/GW-004-v2-800.webp",
-      "1448": "images/generated/web/GW-004-v2-1448.webp"
-    },
-    "images/generated/web/FT-008-v2-1448.webp": {
-      "480": "images/generated/web/FT-008-v2-480.webp",
-      "800": "images/generated/web/FT-008-v2-800.webp",
-      "1448": "images/generated/web/FT-008-v2-1448.webp"
-    },
-    "images/generated/web/CF-003-v2-1448.webp": {
-      "480": "images/generated/web/CF-003-v2-480.webp",
-      "800": "images/generated/web/CF-003-v2-800.webp",
-      "1448": "images/generated/web/CF-003-v2-1448.webp"
-    },
-    "images/generated/web/MX-007-v2-1448.webp": {
-      "480": "images/generated/web/MX-007-v2-480.webp",
-      "800": "images/generated/web/MX-007-v2-800.webp",
-      "1448": "images/generated/web/MX-007-v2-1448.webp"
-    },
     "images/generated/web/GW-008-v2-1448.webp": {
       "480": "images/generated/web/GW-008-v2-480.webp",
       "800": "images/generated/web/GW-008-v2-800.webp",
       "1448": "images/generated/web/GW-008-v2-1448.webp"
+    },
+    "images/generated/web/GW-001-v3-1448.webp": {
+      "480": "images/generated/web/GW-001-v3-480.webp",
+      "800": "images/generated/web/GW-001-v3-800.webp",
+      "1448": "images/generated/web/GW-001-v3-1448.webp"
+    },
+    "images/generated/web/GW-002-v3-1448.webp": {
+      "480": "images/generated/web/GW-002-v3-480.webp",
+      "800": "images/generated/web/GW-002-v3-800.webp",
+      "1448": "images/generated/web/GW-002-v3-1448.webp"
+    },
+    "images/generated/web/GW-003-v3-1448.webp": {
+      "480": "images/generated/web/GW-003-v3-480.webp",
+      "800": "images/generated/web/GW-003-v3-800.webp",
+      "1448": "images/generated/web/GW-003-v3-1448.webp"
+    },
+    "images/generated/web/GW-006-v3-1448.webp": {
+      "480": "images/generated/web/GW-006-v3-480.webp",
+      "800": "images/generated/web/GW-006-v3-800.webp",
+      "1448": "images/generated/web/GW-006-v3-1448.webp"
+    },
+    "images/generated/web/GW-007-v3-1448.webp": {
+      "480": "images/generated/web/GW-007-v3-480.webp",
+      "800": "images/generated/web/GW-007-v3-800.webp",
+      "1448": "images/generated/web/GW-007-v3-1448.webp"
+    },
+    "images/generated/web/GW-004-v3-1448.webp": {
+      "480": "images/generated/web/GW-004-v3-480.webp",
+      "800": "images/generated/web/GW-004-v3-800.webp",
+      "1448": "images/generated/web/GW-004-v3-1448.webp"
+    },
+    "images/generated/web/GW-005-v3-1448.webp": {
+      "480": "images/generated/web/GW-005-v3-480.webp",
+      "800": "images/generated/web/GW-005-v3-800.webp",
+      "1448": "images/generated/web/GW-005-v3-1448.webp"
+    },
+    "images/generated/web/GW-012-v3-1448.webp": {
+      "480": "images/generated/web/GW-012-v3-480.webp",
+      "800": "images/generated/web/GW-012-v3-800.webp",
+      "1448": "images/generated/web/GW-012-v3-1448.webp"
+    },
+    "images/generated/web/GW-009-v3-1448.webp": {
+      "480": "images/generated/web/GW-009-v3-480.webp",
+      "800": "images/generated/web/GW-009-v3-800.webp",
+      "1448": "images/generated/web/GW-009-v3-1448.webp"
+    },
+    "images/generated/web/GW-010-v3-1448.webp": {
+      "480": "images/generated/web/GW-010-v3-480.webp",
+      "800": "images/generated/web/GW-010-v3-800.webp",
+      "1448": "images/generated/web/GW-010-v3-1448.webp"
+    },
+    "images/generated/web/GW-011-v3-1448.webp": {
+      "480": "images/generated/web/GW-011-v3-480.webp",
+      "800": "images/generated/web/GW-011-v3-800.webp",
+      "1448": "images/generated/web/GW-011-v3-1448.webp"
+    },
+    "images/generated/web/FT-001-v3-1448.webp": {
+      "480": "images/generated/web/FT-001-v3-480.webp",
+      "800": "images/generated/web/FT-001-v3-800.webp",
+      "1448": "images/generated/web/FT-001-v3-1448.webp"
+    },
+    "images/generated/web/FT-002-v3-1448.webp": {
+      "480": "images/generated/web/FT-002-v3-480.webp",
+      "800": "images/generated/web/FT-002-v3-800.webp",
+      "1448": "images/generated/web/FT-002-v3-1448.webp"
+    },
+    "images/generated/web/FT-003-v3-1448.webp": {
+      "480": "images/generated/web/FT-003-v3-480.webp",
+      "800": "images/generated/web/FT-003-v3-800.webp",
+      "1448": "images/generated/web/FT-003-v3-1448.webp"
+    },
+    "images/generated/web/FT-004-v3-1448.webp": {
+      "480": "images/generated/web/FT-004-v3-480.webp",
+      "800": "images/generated/web/FT-004-v3-800.webp",
+      "1448": "images/generated/web/FT-004-v3-1448.webp"
+    },
+    "images/generated/web/FT-005-v3-1448.webp": {
+      "480": "images/generated/web/FT-005-v3-480.webp",
+      "800": "images/generated/web/FT-005-v3-800.webp",
+      "1448": "images/generated/web/FT-005-v3-1448.webp"
+    },
+    "images/generated/web/FT-008-v3-1448.webp": {
+      "480": "images/generated/web/FT-008-v3-480.webp",
+      "800": "images/generated/web/FT-008-v3-800.webp",
+      "1448": "images/generated/web/FT-008-v3-1448.webp"
+    },
+    "images/generated/web/FT-006-v3-1448.webp": {
+      "480": "images/generated/web/FT-006-v3-480.webp",
+      "800": "images/generated/web/FT-006-v3-800.webp",
+      "1448": "images/generated/web/FT-006-v3-1448.webp"
+    },
+    "images/generated/web/FT-007-v3-1448.webp": {
+      "480": "images/generated/web/FT-007-v3-480.webp",
+      "800": "images/generated/web/FT-007-v3-800.webp",
+      "1448": "images/generated/web/FT-007-v3-1448.webp"
+    },
+    "images/generated/web/CF-006-v3-1448.webp": {
+      "480": "images/generated/web/CF-006-v3-480.webp",
+      "800": "images/generated/web/CF-006-v3-800.webp",
+      "1448": "images/generated/web/CF-006-v3-1448.webp"
+    },
+    "images/generated/web/CF-001-v3-1448.webp": {
+      "480": "images/generated/web/CF-001-v3-480.webp",
+      "800": "images/generated/web/CF-001-v3-800.webp",
+      "1448": "images/generated/web/CF-001-v3-1448.webp"
+    },
+    "images/generated/web/CF-002-v3-1448.webp": {
+      "480": "images/generated/web/CF-002-v3-480.webp",
+      "800": "images/generated/web/CF-002-v3-800.webp",
+      "1448": "images/generated/web/CF-002-v3-1448.webp"
+    },
+    "images/generated/web/CF-003-v3-1448.webp": {
+      "480": "images/generated/web/CF-003-v3-480.webp",
+      "800": "images/generated/web/CF-003-v3-800.webp",
+      "1448": "images/generated/web/CF-003-v3-1448.webp"
+    },
+    "images/generated/web/CF-004-v3-1448.webp": {
+      "480": "images/generated/web/CF-004-v3-480.webp",
+      "800": "images/generated/web/CF-004-v3-800.webp",
+      "1448": "images/generated/web/CF-004-v3-1448.webp"
+    },
+    "images/generated/web/CF-005-v3-1448.webp": {
+      "480": "images/generated/web/CF-005-v3-480.webp",
+      "800": "images/generated/web/CF-005-v3-800.webp",
+      "1448": "images/generated/web/CF-005-v3-1448.webp"
+    },
+    "images/generated/web/MX-006-v3-1448.webp": {
+      "480": "images/generated/web/MX-006-v3-480.webp",
+      "800": "images/generated/web/MX-006-v3-800.webp",
+      "1448": "images/generated/web/MX-006-v3-1448.webp"
+    },
+    "images/generated/web/MX-001-v3-1448.webp": {
+      "480": "images/generated/web/MX-001-v3-480.webp",
+      "800": "images/generated/web/MX-001-v3-800.webp",
+      "1448": "images/generated/web/MX-001-v3-1448.webp"
+    },
+    "images/generated/web/MX-002-v3-1448.webp": {
+      "480": "images/generated/web/MX-002-v3-480.webp",
+      "800": "images/generated/web/MX-002-v3-800.webp",
+      "1448": "images/generated/web/MX-002-v3-1448.webp"
+    },
+    "images/generated/web/MX-003-v3-1448.webp": {
+      "480": "images/generated/web/MX-003-v3-480.webp",
+      "800": "images/generated/web/MX-003-v3-800.webp",
+      "1448": "images/generated/web/MX-003-v3-1448.webp"
+    },
+    "images/generated/web/MX-004-v3-1448.webp": {
+      "480": "images/generated/web/MX-004-v3-480.webp",
+      "800": "images/generated/web/MX-004-v3-800.webp",
+      "1448": "images/generated/web/MX-004-v3-1448.webp"
+    },
+    "images/generated/web/MX-005-v3-1448.webp": {
+      "480": "images/generated/web/MX-005-v3-480.webp",
+      "800": "images/generated/web/MX-005-v3-800.webp",
+      "1448": "images/generated/web/MX-005-v3-1448.webp"
+    },
+    "images/generated/web/MX-007-v3-1448.webp": {
+      "480": "images/generated/web/MX-007-v3-480.webp",
+      "800": "images/generated/web/MX-007-v3-800.webp",
+      "1448": "images/generated/web/MX-007-v3-1448.webp"
     }
   }
 }
