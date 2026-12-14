@@ -1,6 +1,7 @@
 """Local Git checkpoint manager. No network service or website code changes."""
 import argparse
 import os
+import re
 import shutil
 import subprocess
 from datetime import datetime, timezone, timedelta
@@ -52,7 +53,9 @@ def record(message,points,root=ROOT):
     entry+='\n'.join('- '+p.replace('\n','\n  ') for p in points)+'\n\n'
     entry+='涉及文件（含本次保存前已有的本地改动）：\n\n'
     entry+='\n'.join('- '+name.replace('\n',' ') for _,name in rows)+'\n'
-    path.write_text(previous+entry,encoding='utf-8')
+    # Older Windows builds decoded bytes and applied CRLF conversion again on every save.
+    previous=re.sub(r'\r+\n','\n',previous)
+    path.write_bytes((previous+entry).encode('utf-8'))
     try:
         git('add','--all',root=root)
         git('commit','-m',message,'-m','\n'.join('- '+p for p in points),root=root)
