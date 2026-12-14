@@ -50,7 +50,7 @@ h3{font-size:clamp(18px,1.44vw,22px);letter-spacing:-.012em}
 :lang(zh) .hero-new h1{line-height:1.28;letter-spacing:-.025em;font-size:clamp(36px,3.65vw,58px)}
 :lang(ru) .hero-new h1{font-size:clamp(34px,3.1vw,54px);line-height:1.14}
 .hero-new p{color:#d1e4e4;max-width:560px;font-size:clamp(16px,1.18vw,18px);line-height:1.7}
-.hero-new .actions,.about .actions{margin-top:26px}
+.hero-new .actions{margin-top:26px}
 .hero-new .button,.about .button{background:var(--mint);border-color:var(--mint);color:var(--deep);gap:15px}
 .hero-new .secondary,.about .secondary{background:transparent;border-color:#83a6a6;color:white}
 .hero-new .button:hover,.about .button:hover{background:white;color:var(--deep)}
@@ -120,8 +120,29 @@ details p{font-size:15px;padding-bottom:16px}
 .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center}
 .about h2{margin:10px 0 15px;font-size:clamp(22px,2vw,30px)}
 .about p{font-size:15px;color:#d6e5e6}
-.trade-link{margin-top:20px;color:var(--mint)}
-.trade-link:hover{color:white}
+.about-actions{
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px 12px;
+  width:100%;max-width:460px;min-width:0;reading-flow:grid-rows;
+}
+.about-actions h2{grid-column:1/-1;font-size:clamp(21px,1.8vw,26px);margin:0}
+.about-actions .actions{align-items:stretch}
+.about-actions .button,.about-actions .trade-link{
+  width:100%;min-height:46px;padding:10px 12px;gap:10px;border-radius:5px;text-align:center;
+}
+.about-actions .trade-link{grid-area:2/2;border:1px solid #719c99;color:#e0f7ef}
+.about-actions .trade-link:hover{border-color:var(--mint);background:#123f44;color:var(--mint);text-decoration:none}
+.about-actions .trade-link .ico{width:18px}
+.about-actions .quick-number{
+  grid-column:1/-1;flex-wrap:nowrap;margin:0;padding-top:11px;
+  border-top:1px solid #31565b;color:#b1cdca;font-size:14px;
+}
+.about-actions .copy-field{flex:1;column-gap:8px}
+.about-actions .contact-value{color:white;letter-spacing:.02em}
+.about-actions .quick-number .copy-control{
+  min-height:42px;min-width:44px;padding:6px 0 6px 8px;background:none;border:0;color:var(--mint);gap:6px;
+}
+.about-actions .copy-control:is(:hover,.copied){color:white;text-decoration:underline;text-underline-offset:4px}
+.about-actions .copy-feedback{color:#e0f7ef}
 footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:14px}
 .footer-grid{gap:20px;justify-content:space-between;flex-wrap:wrap}
 .footer-grid a{margin-right:20px}
@@ -320,7 +341,7 @@ body:has(.selection-bar:not([hidden])){padding-bottom:80px}
  .hero-new p{font-size:15px;line-height:1.55}
  .hero-copy{padding:28px 4.5% 23px}
  .kicker{font-size:10.5px;gap:9px}
- .hero-new .actions,.about .actions{margin-top:19px}
+ .hero-new .actions{margin-top:19px}
  .actions{gap:8px}
  .button,.hero-new .button,.about .button,.quote-brief .button{font-size:14px;gap:6px;min-height:44px;padding:10px 13px}
  .button .ico{width:16px;height:16px}
@@ -368,7 +389,12 @@ body:has(.selection-bar:not([hidden])){padding-bottom:80px}
  .series-link,.text-action{font-size:14px}
  .order-step{padding-top:10px}
  .order-step p{margin-top:5px}
+ .about-actions{gap:15px 9px}
  .about-actions h2{font-size:20px}
+ .about-actions .button,.about-actions .trade-link{min-height:44px;font-size:14px;gap:6px;padding-inline:8px}
+ .about-actions .quick-number{gap:8px;padding-top:7px}
+ .about-actions .quick-number .copy-control{min-height:44px}
+ .about-actions .contact-value{font-size:15px}
  .page{padding-block:21px 42px}
  .filters{margin-block:15px}
  .filters .tag{font-size:13px;padding:7px 9px}
@@ -399,15 +425,30 @@ body:has(.selection-bar:not([hidden])){padding-bottom:80px}
  .scroll-controls button{width:40px;height:40px}
  .footer-grid{display:grid;gap:14px}
 }
+@media(max-width:480px),(min-width:851px) and (max-width:1080px){
+ :lang(ru) .about-actions{grid-template-columns:1fr;gap:12px}
+ :lang(ru) .about-actions .trade-link{grid-area:3/1}
+}
+@media(max-width:420px){
+ :lang(en) .about-actions{grid-template-columns:1fr;gap:12px}
+ :lang(en) .about-actions .trade-link{grid-area:3/1}
+ :lang(ru) .about-actions .copy-control .ico{display:none}
+ .about-actions .quick-number{font-size:13px}
+ .about-actions .quick-number .copy-control{font-size:13px;padding-inline:2px}
+}
 @media(max-width:400px){
  .actions .button{padding-inline:10px;font-size:13px}
  .actions .button .ico{display:none}
+ .about-actions .trade-link{font-size:13px}
+ .about-actions .trade-link .ico{display:none}
  .nav nav{font-size:12px}
  :lang(ru) .nav nav{font-size:11px}
  .compare-table td{min-width:155px}
  .compare-table th{min-width:90px}
 }
 @media(max-width:355px){
+ :lang(ru) .about-actions .quick-number{flex-wrap:wrap;gap:0}
+ :lang(ru) .about-actions .copy-field{flex-basis:100%}
  .nav nav{flex-wrap:wrap}
  .brand-name{font-size:9px}
  .features a{font-size:12px}
