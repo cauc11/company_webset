@@ -73,7 +73,8 @@ def contact_groups(site, lang):
     same = [p for p in phones if number and dial_number(p).lstrip('+') == number[1:]]
     rows = []
     if number:
-        rows.append(('chat', shared if same else 'WhatsApp', number))
+        label = site.get('whatsappLabel', {}).get(lang, '').strip()
+        rows.append(('chat', label or (shared if same else 'WhatsApp'), number))
     rows.extend(('mail', email_label, email) for email in contact_values(site, 'email'))
     rows.extend(('phone', phone_label, p) for p in phones if p not in same)
     for field, title in [('telegram','Telegram'), ('linkedin','LinkedIn'), ('facebook','Facebook'),

@@ -100,7 +100,10 @@ function contactMethods(){
  const wa=digits(data.site.whatsapp||'');
  const phones=values('phone'),rows=[];
  const valid=/^[1-9]\d{6,14}$/.test(wa);
- if(valid)rows.push([phones.some(p=>digits(p)===wa)?both:'WhatsApp','+'+wa]);
+ if(valid){
+  const label=data.site.whatsappLabel?.[lang]?.trim();
+  rows.push([label||(phones.some(p=>digits(p)===wa)?both:'WhatsApp'),'+'+wa]);
+ }
  values('email').forEach(email=>rows.push([emailTitle,email]));
  phones.filter(p=>!valid||digits(p)!==wa).forEach(p=>rows.push([phoneTitle,p]));
  for(const [key,label] of [['telegram','Telegram'],['linkedin','LinkedIn'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']]){

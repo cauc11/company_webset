@@ -95,6 +95,31 @@ class BuyerTests(unittest.TestCase):
         self.assertIn('>+8615500000022</bdi>',html)
         self.assertEqual(html.count('data-contact-copy'),1)
 
+    def test_contact_whatsapp_label(self):
+        site=self.data['site']
+        site.update(whatsapp='+8613800000000',phones=['+86 138 0000 0000'],emails=[])
+        site.pop('whatsappLabel',None)
+        server.validate(self.data)
+        self.assertIn('WhatsApp / 电话</dt>', seo.contact_groups(site,'zh'))
+        site['whatsappLabel']={'zh':'  销售 <华北> & 出口  ','en':'Sales team','ru':'  '}
+        server.validate(self.data)
+        files=seo.build(self.data,self.translations)
+        for lang, label in [('zh','销售 &lt;华北&gt; &amp; 出口'), ('en','Sales team'), ('ru','WhatsApp / Телефон')]:
+            page=files[f'{lang}/contact.html']
+            self.assertIn(label+'</dt>', page)
+            self.assertIn(' · '+label+' · +8613800000000"', page)
+            self.assertEqual(page.count('>+8613800000000</bdi>'),1)
+            self.assertNotIn(label+'</dt>', files[f'{lang}/index.html'])
+        self.assertNotIn('<华北>',files['zh/contact.html'])
+        site['phones']=[]
+        self.assertIn('WhatsApp</dt>', seo.contact_groups(site,'ru'))
+        self.assertIn('Sales team</dt>', seo.contact_groups(site,'en'))
+        site['whatsapp']=''
+        self.assertNotIn('Sales team', seo.contact_groups(site,'en'))
+        site['whatsappLabel']['zh']=[]
+        with self.assertRaises(ValueError):
+            server.validate(self.data)
+
     def test_hidden_modules_and_channels(self):
         self.data['site'].update(whatsapp='',emails=[],phones=[])
         for s in self.data['sections']:s['visible']=False

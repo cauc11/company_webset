@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 function render(site,lang='zh'){
  const data=JSON.parse(fs.readFileSync('data/published.json','utf8'));
- const {phones,emails,...base}=data.site;
+ const {phones,emails,whatsappLabel,...base}=data.site;
  data.site={...base,email:'',phone:'',whatsapp:'',linkedin:'',telegram:'',facebook:'',instagram:'',youtube:'',...site};
  const app={innerHTML:''},ctx={window:{SITE_DATA:data},location:{pathname:'/contact.html',search:'?product=GW-001'},localStorage:{getItem:()=>lang},document:{documentElement:{},querySelector:()=>app,querySelectorAll:()=>[]},URL,URLSearchParams};
  vm.createContext(ctx);for(const file of ['js/i18n.js','js/site.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);return app.innerHTML;
@@ -40,7 +40,13 @@ for(const lang of ['zh','en','ru']){
 }
 assert(!render({...multiple,phones:[],emails:[],whatsapp:''}).includes('data-contact-copy'));
 assert(render({phone:multiple.phone,email:multiple.email}).includes('>old@example.com</bdi>'));
-console.log('PASS: shared WhatsApp number shown only once and legacy contacts supported');
+const custom={...multiple,whatsappLabel:{zh:' 外贸 <销售> ',en:'Export sales',ru:' '}};
+assert(render(custom).includes('外贸 &lt;销售&gt;</dt>'));
+assert(render(custom,'en').includes('Export sales</dt>'));
+assert(render(custom,'ru').includes('WhatsApp / Телефон</dt>'));
+assert(render({...custom,phones:[]},'ru').includes('WhatsApp</dt>'));
+assert(!render({...custom,whatsapp:''},'en').includes('Export sales'));
+console.log('PASS: shared WhatsApp number, legacy contacts, localized custom labels and defaults');
 
 async function checkCopy(mobile,allowClipboard){
  let action,feedback,selected=false;

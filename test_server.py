@@ -20,8 +20,15 @@ with tempfile.TemporaryDirectory() as tmp:
         draft['site']['phones']=['+86 138 0000 0000','+86 10 5555 0001']
         draft['site']['emails']=['sales@example.com','orders@example.com']
         draft['site']['whatsapp']='+8613800000000'
+        labels={'zh':'外贸销售（WhatsApp 同号）','en':'Export sales','ru':'Отдел продаж'}
+        draft['site']['whatsappLabel']=labels
+        initial_contacts={lang:(site/lang/'contact.html').read_bytes() for lang in labels}
         post('/api/save',draft,token)
         assert json.loads(get('/api/draft'))==draft
+        for language, label in labels.items():
+            path=f'/{language}/contact.html'
+            assert (label+'</dt>').encode() in get(path+'?preview=1')
+            assert get(path)==initial_contacts[language]
         assert (site/'js/content.js').read_bytes()==published
         image=(site/'images/galvanized-wire/gw-001.jpg').read_bytes()
         upload=post('/api/upload',image,token,True);assert get('/'+upload['path'])==image
@@ -43,6 +50,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert b'Integration Test' in get('/ru/index.html')
         for language in ('zh','en','ru'):
             contact=package.read(f'{language}/contact.html')
+            assert (labels[language]+'</dt>').encode() in contact
+            assert contact==get(f'/{language}/contact.html')
             assert b'>+8613800000000</bdi>' in contact and b'>+86 10 5555 0001</bdi>' in contact
             assert b'>sales@example.com</bdi>' in contact and b'>orders@example.com</bdi>' in contact
             assert contact.count(b'data-contact-copy')==4

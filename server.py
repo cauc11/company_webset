@@ -46,6 +46,7 @@ def validate(data):
         if value:
             url=urlparse(value)
             if url.scheme!='https' or not url.hostname or url.username or url.password or re.search(r'\s',value): raise ValueError(key+' 请填写有效 HTTPS 链接')
+    if 'whatsappLabel' in data['site']: translation(data['site']['whatsappLabel'])
     wa=data['site'].get('whatsapp','')
     if not isinstance(wa,str): raise ValueError('WhatsApp 号码无效')
     if wa and (not re.fullmatch(r'\+?[1-9][0-9 ()-]{5,24}',wa) or not re.fullmatch(r'[1-9]\d{6,14}',re.sub(r'[ ()+-]','',wa))): raise ValueError('WhatsApp 请填写带国家代码的电话号码')
