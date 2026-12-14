@@ -270,7 +270,7 @@ def build(data, translations):
                 body+=f'<section id="{esc(sid)}" class="{classes}" style="--columns:{section["columns"]};--ratio:{section["ratio"]}"><div class="wrap">{heading}<div class="cards">{"".join(cards)}</div>{extras}</div></section>'
             body+=f'''<section id="about" class="about"><div class="wrap about-grid">
               <div><span class="kicker">{w[2]}</span><h2>{esc(brand)}</h2><p>{esc(t(site["about"]))}</p></div>
-              <div class="about-actions"><h2>{u("有采购清单或产品照片？","Have a parts list or photo?","Есть список или фото?")}</h2>
+              <div class="about-actions"><h2>{u("产品选型与询价","Product selection and quotes","Подбор продукции и расчёт цены")}</h2>
               <div class="actions"><a class="button" href="{href("contact")}">{w[4]}{arrow}</a></div>{whatsapp_info}
               <a class="trade-link" href="{inquiry_url(intent="trade")}">{u("批量采购与经销合作","Wholesale & distribution","Оптовые закупки и сотрудничество")}{arrow}</a></div>
               </div></section></main>'''
