@@ -43,12 +43,11 @@ with tempfile.TemporaryDirectory() as tmp:
         assert b'Integration Test' in get('/ru/index.html')
         for language in ('zh','en','ru'):
             contact=package.read(f'{language}/contact.html')
-            assert b'tel:+8613800000000' in contact and b'tel:+861055550001' in contact
-            assert b'mailto:sales%40example.com' in contact and b'mailto:orders%40example.com' in contact
-            assert contact.count(b'class="contact-note"')==1
-            assert contact.count(b'data-inquiry="email"')==2
+            assert b'>+8613800000000</bdi>' in contact and b'>+86 10 5555 0001</bdi>' in contact
+            assert b'>sales@example.com</bdi>' in contact and b'>orders@example.com</bdi>' in contact
             assert contact.count(b'data-contact-copy')==4
-            assert b'contact-channel--chat' in contact and b'contact-channel--profiles' not in contact
+            assert not any(part in contact for part in [b'wa.me/',b'mailto:',b'tel:',b'data-inquiry',b'id="composer"'])
+            assert b'<a ' not in contact.split(b'<main')[1].split(b'</main>')[0]
             assert b'target="_blank"' not in contact
         assert 'js/contact-actions.js' in package.namelist()
         duplicate=copy.deepcopy(draft)

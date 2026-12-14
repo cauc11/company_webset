@@ -1,52 +1,49 @@
+/* Display-only contact details. Never invoke an app or navigate to a profile. */
 (()=>{
-  const mobile=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(mobile)return;
+  'use strict';
+  const language=(document.documentElement.lang||'en').split('-')[0];
+  const [done,manual]=({
+    zh:['已复制','已选中文字，请用系统的复制功能。'],
+    en:['Copied','Text selected. Use your device’s Copy command.'],
+    ru:['Скопировано','Текст выделен. Используйте команду «Копировать».']
+  })[language]||['Copied','Select and copy the text.'];
 
-  const copyText={
-    zh:['点击号码或邮箱即可复制','已复制','请按 Ctrl+C 或 ⌘C 复制选中的内容'],
-    en:['Click a phone number or email address to copy it','Copied','Press Ctrl+C or ⌘C to copy the selected text'],
-    ru:['Нажмите на номер или адрес, чтобы скопировать','Скопировано','Нажмите Ctrl+C или ⌘C, чтобы скопировать выделенный текст']
-  };
-  function messages(){
-    return copyText[document.documentElement.lang.split('-')[0]] || copyText.en;
-  }
-  function notice(){
-    const group=document.querySelector('.contact-methods');
-    if(!group)return null;
-    let status=group.nextElementSibling;
-    if(!status?.matches('.contact-copy-status')){
-      status=document.createElement('p');
-      status.className='contact-copy-status';
-      status.setAttribute('role','status');
-      group.after(status);
-    }
-    status.textContent=messages()[0];
-    return status;
-  }
-  document.documentElement.dataset.copyContacts='';
-  notice();
-  document.addEventListener('click',async event=>{
-    const link=event.target.closest('a[data-contact-copy]');
-    if(!link){
-      if(event.target.closest('[data-lang]'))notice();
-      return;
-    }
-    event.preventDefault();
-    const value=link.textContent.trim();
-    const status=notice();
-    if(!status)return;
-    const [,copied,manual]=messages();
-    try{
-      await navigator.clipboard.writeText(value);
-      status.textContent=copied+' · '+value;
-    }catch{
-      const range=document.createRange();
-      range.selectNodeContents(link);
-      const selection=window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent=manual;
-    }
+  document.querySelectorAll('[data-contact-copy]').forEach(button=>{
+    const field=button.closest('.copy-field');
+    const value=field.querySelector('.contact-value');
+    const label=button.querySelector('span');
+    const original=label.textContent;
+    const status=document.createElement('small');
+    status.className='copy-feedback';
+    status.setAttribute('role','status');
+    field.append(status);
+    let timer;
+    button.hidden=false;
+    button.addEventListener('click',async()=>{
+      clearTimeout(timer);
+      status.textContent='';
+      try{
+        await navigator.clipboard.writeText(value.textContent);
+        label.textContent=done;
+        button.classList.add('copied');
+        status.classList.add('voice-only');
+        status.textContent=done;
+      }catch{
+        status.classList.remove('voice-only');
+        const selection=window.getSelection();
+        if(selection){
+          const range=document.createRange();
+          range.selectNodeContents(value);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        status.textContent=manual;
+      }
+      timer=setTimeout(()=>{
+        button.classList.remove('copied');
+        label.textContent=original;
+        status.textContent='';
+      },3500);
+    });
   });
 })();

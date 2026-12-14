@@ -8,17 +8,15 @@ function render(site,lang='zh'){
 }
 for(const lang of ['zh','en','ru']){
  const html=render({whatsapp:'+86 138 0000 0000',linkedin:'https://www.linkedin.com/company/example/',telegram:'https://t.me/example',facebook:'https://www.facebook.com/example',instagram:'https://www.instagram.com/example/',youtube:'https://www.youtube.com/@example'},lang);
- assert.equal((html.match(/class="social-link"/g)||[]).length,6);
- assert(html.includes('https://wa.me/8613800000000?text=')&&html.includes('GW-001'));
- const chat=html.split('contact-channel--chat')[1].split('</section>')[0];
- const profiles=html.split('contact-channel--profiles')[1].split('</section>')[0];
- assert(chat.includes('WhatsApp')&&chat.includes('Telegram')&&!chat.includes('LinkedIn'));
- assert(profiles.includes('LinkedIn')&&!profiles.includes('WhatsApp')&&!profiles.includes('Telegram'));
- assert(!html.includes('target="_blank"'));
+ const body=html.split('<main')[1].split('</main>')[0];
+ assert.equal((body.match(/data-contact-copy/g)||[]).length,6);
+ assert(!/<a |<form |mailto:|wa\.me\/|tel:/.test(body));
+ assert(body.includes('>+8613800000000</bdi>'));
+ assert(body.includes('LinkedIn')&&body.includes('Telegram')&&body.includes('Instagram'));
 }
-assert(!render({}).includes('class="social-link"'));
-assert(!render({linkedin:'javascript:alert(1)',telegram:'https://user:password@example.com',whatsapp:'bad'}).includes('class="social-link"'));
-console.log('PASS: six contact channels, three languages, inquiry prefilling, hidden empty and unsafe links');
+assert(!render({}).includes('data-contact-copy'));
+assert(!render({linkedin:'javascript:alert(1)',telegram:'https://user:password@example.com',whatsapp:'bad'}).includes('data-contact-copy'));
+console.log('PASS: six display-only channels in three languages, hidden empty and unsafe values');
 
 for(const [lang,name] of Object.entries({zh:'测试企业',en:'Example Company',ru:'Пример компании'})){
  const html=render({brand:{zh:'测试企业',en:'Example Company',ru:'Пример компании'}},lang);
@@ -35,39 +33,36 @@ const multiple={
 };
 for(const lang of ['zh','en','ru']){
  const html=render(multiple,lang);
- assert(html.includes('tel:+8613800000000')&&html.includes('tel:+861055550001'));
- assert(html.includes('mailto:sales%40example.com')&&html.includes('mailto:orders%40example.com'));
+ assert(html.includes('>+8613800000000</bdi>')&&html.includes('>+86 10 5555 0001</bdi>'));
+ assert(html.includes('>sales@example.com</bdi>')&&html.includes('>orders@example.com</bdi>'));
  assert.equal((html.match(/data-contact-copy/g)||[]).length,4);
- assert(html.includes('GW-001')&&(html.match(/class="contact-note"/g)||[]).length===1);
- assert(!html.includes('old@example.com')&&!html.includes('tel:+861055550000'));
+ assert(!html.includes('old@example.com')&&!html.includes('>+86 10 5555 0000</bdi>'));
 }
-assert(!render({...multiple,phones:[],emails:[]}).includes('class="contact-methods"'));
-assert(render({phone:multiple.phone,email:multiple.email}).includes('mailto:old%40example.com'));
-console.log('PASS: multiple phones and emails, WhatsApp match, empty lists, legacy fallback');
+assert(!render({...multiple,phones:[],emails:[],whatsapp:''}).includes('data-contact-copy'));
+assert(render({phone:multiple.phone,email:multiple.email}).includes('>old@example.com</bdi>'));
+console.log('PASS: shared WhatsApp number shown only once and legacy contacts supported');
 
-async function checkCopy({mobile,allowClipboard}){
- const callbacks={}, group={}, writes=[], status={matches:()=>true,setAttribute(){}};
- const link={textContent:'sales@example.com'};
- let prevented=false, selected=false;
- group.after=node=>{group.nextElementSibling=node};
+async function checkCopy(mobile,allowClipboard){
+ let action,feedback,selected=false;
+ const text={textContent:'sales@example.com'}, label={textContent:'Copy'},writes=[];
+ const field={querySelector:()=>text,append:el=>{feedback=el}};
+ const button={hidden:true,closest:()=>field,querySelector:()=>label,classList:{add(){},remove(){}},
+   addEventListener:(type,handler)=>{if(type==='click')action=handler}};
  const ctx={
-  navigator:{userAgent:mobile?'iPhone':'Desktop',clipboard:{writeText:async value=>{
-   if(!allowClipboard)throw Error('Clipboard unavailable');
-   writes.push(value);
+  clearTimeout(){},setTimeout(){},navigator:{userAgent:mobile?'iPhone':'Desktop',clipboard:{writeText:async value=>{
+   if(!allowClipboard)throw Error('Clipboard unavailable');writes.push(value);
   }}},
-  document:{documentElement:{lang:'en',dataset:{}},querySelector:()=>group,
-   createElement:()=>status,createRange:()=>({selectNodeContents(node){assert.equal(node,link)}}),
-   addEventListener:(event,handler)=>{callbacks[event]=handler}},
+  document:{documentElement:{lang:'en'},querySelectorAll:()=>[button],
+   createElement:()=>({classList:{add(){},remove(){}},setAttribute(){}}),
+   createRange:()=>({selectNodeContents(node){assert.equal(node,text)}})},
   window:{getSelection:()=>({removeAllRanges(){},addRange(){selected=true}})}
  };
  vm.runInNewContext(fs.readFileSync('js/contact-actions.js','utf8'),ctx);
- if(mobile){assert(!callbacks.click);return}
- assert(status.textContent.includes('Click'));
- await callbacks.click({target:{closest:()=>link},preventDefault(){prevented=true}});
- assert(prevented);
- if(allowClipboard){assert.deepEqual(writes,['sales@example.com']);assert(status.textContent.includes('Copied'))}
- else{assert(selected);assert(status.textContent.includes('Ctrl+C'))}
+ assert(!button.hidden);
+ await action();
+ if(allowClipboard){assert.deepEqual(writes,['sales@example.com']);assert.equal(label.textContent,'Copied')}
+ else{assert(selected);assert(feedback.textContent.includes('selected'))}
 }
-Promise.all([checkCopy({mobile:true}),checkCopy({allowClipboard:true}),checkCopy({allowClipboard:false})])
- .then(()=>console.log('PASS: desktop copy, selection fallback, and mobile link behavior'))
+Promise.all([checkCopy(true,true),checkCopy(false,true),checkCopy(false,false),checkCopy(true,false)])
+ .then(()=>console.log('PASS: desktop and mobile copy and manual selection fallback'))
  .catch(error=>{console.error(error);process.exitCode=1});

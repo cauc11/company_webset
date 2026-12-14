@@ -60,15 +60,40 @@ class BuyerTests(unittest.TestCase):
             self.assertNotIn('id="order-cases"',home)
             self.assertIn('intent=visit',home)
             self.assertIn('intent=trade',home)
-            self.assertIn('id="composer"',files[f'{lang}/contact.html'])
+            contact=files[f'{lang}/contact.html']
+            self.assertIn('class="contact-directory"', contact)
+            self.assertNotIn('js/buyer.js',contact)
+            self.assertNotRegex(contact.split('<main')[1].split('</main>')[0],r'<(?:form|input|textarea|select|a)\b')
             for item in index:
                 html=files[lang+'/'+item['url']]
                 self.assertIn('data-pdf',html)
                 self.assertIn('intent=sample',html)
-                self.assertIn('data-direct',html)
+                self.assertNotIn('wa.me/',html)
+                self.assertIn('data-contact-copy',html)
                 self.assertIn('js/buyer.js',html)
         assets={p.relative_to(ROOT).as_posix() for folder in ['images','css','js'] for p in (ROOT/folder).rglob('*')}
         self.assertEqual(invalid_links(files,set(files)|assets),[])
+
+    def test_contact_values_do_not_navigate(self):
+        site=self.data['site']
+        site.update(phones=['+86 139 0000 0011', '+86 155 0000 0022'], emails=['test@example.org','export@example.org'],
+                    whatsapp='+8615500000022',telegram='https://t.me/example',
+                    linkedin='https://linkedin.com/company/example')
+        files=seo.build(self.data,self.translations)
+        for name in ('contact.html','zh/contact.html','en/contact.html','ru/contact.html'):
+            html=files[name]
+            main=html.split('<main')[1].split('</main>')[0]
+            self.assertNotRegex(main,r'<(?:a|form|textarea|input|select)\b|mailto:|wa\.me/|tel:')
+            self.assertEqual(main.count('data-contact-copy'),6)
+            self.assertEqual(main.count('>+8615500000022</bdi>'),1)
+            self.assertIn('>https://t.me/example</bdi>',main)
+            self.assertIn('>https://linkedin.com/company/example</bdi>',main)
+            self.assertIn('format-detection',html)
+            self.assertIn('js/contact-actions.js',html)
+        site.update(phones=[],emails=[],linkedin='',telegram='')
+        html=seo.build(self.data,self.translations)['en/contact.html']
+        self.assertIn('>+8615500000022</bdi>',html)
+        self.assertEqual(html.count('data-contact-copy'),1)
 
     def test_hidden_modules_and_channels(self):
         self.data['site'].update(whatsapp='',emails=[],phones=[])

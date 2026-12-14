@@ -11,9 +11,9 @@ from xml.etree import ElementTree as ET
 LANGS = ('zh', 'en', 'ru')
 BRAND_LOGO = 'images/branding/ouke-logo-v1.png'
 TEXT = {
-    'zh': ['首页','产品中心','关于我们','联系我们','联系询价','查看产品','图片待添加','所有产品','产品规格','暂无产品','发送邮件询价','联系方式待补充','返回产品列表','打开联系页面'],
-    'en': ['Home','Products','About','Contact','Request a quote','Explore products','Image coming soon','All products','Specifications','No products yet','Enquire by email','Contact details coming soon','Back to products','Open contact page'],
-    'ru': ['Главная','Продукция','О нас','Контакты','Запросить цену','Смотреть продукцию','Изображение готовится','Вся продукция','Характеристики','Продукция пока не добавлена','Запрос по почте','Контакты будут добавлены','К списку продукции','Открыть страницу контакта'],
+    'zh': ['首页','产品中心','关于我们','联系我们','联系销售','查看产品','图片待添加','所有产品','产品规格','暂无产品','复制邮箱','联系方式待补充','返回产品列表','打开联系页面'],
+    'en': ['Home','Products','About','Contact','Contact sales','Explore products','Image coming soon','All products','Specifications','No products yet','Copy email','Contact details coming soon','Back to products','Open contact page'],
+    'ru': ['Главная','Продукция','О нас','Контакты','Связаться с нами','Смотреть продукцию','Изображение готовится','Вся продукция','Характеристики','Продукция пока не добавлена','Скопировать адрес','Контакты будут добавлены','К списку продукции','Открыть страницу контакта'],
 }
 
 def esc(value):
@@ -40,14 +40,9 @@ def card_sizes(columns):
     return f'(max-width: 560px) 90vw, (max-width: 900px) 45vw, min({90 / columns:g}vw, {1280 / columns:g}px)'
 
 CONTACT_LABELS = {
-    'zh': ('联系电话', '联系邮箱', 'WhatsApp 同号'),
-    'en': ('Phone', 'Email', 'Also on WhatsApp'),
-    'ru': ('Телефон', 'Электронная почта', 'Этот же номер в WhatsApp'),
-}
-CHANNEL_LABELS = {
-    'zh': ('在线聊天', '企业动态'),
-    'en': ('Chat with us', 'Company updates'),
-    'ru': ('Написать нам', 'Новости компании'),
+    'zh': ('联系电话', '销售邮箱', 'WhatsApp / 电话', '复制'),
+    'en': ('Phone', 'Sales email', 'WhatsApp / Phone', 'Copy'),
+    'ru': ('Телефон', 'Электронная почта', 'WhatsApp / Телефон', 'Копировать'),
 }
 
 
@@ -59,29 +54,43 @@ def dial_number(value):
     return re.sub(r'[ ().-]', '', value)
 
 
-def contact_groups(site, lang, subject):
-    phone_title, email_title, same_whatsapp = CONTACT_LABELS[lang]
-    whatsapp = dial_number(site.get('whatsapp', '')).lstrip('+')
-    phones = []
-    for phone in contact_values(site, 'phone'):
-        number = dial_number(phone)
-        link = f'<a data-contact-copy href="tel:{number}">{esc(phone)}</a>' if re.fullmatch(r'\+?[0-9]{3,15}', number) else esc(phone)
-        badge = f'<span class="contact-note">{same_whatsapp}</span>' if whatsapp and number.lstrip('+') == whatsapp else ''
-        phones.append(f'<li>{link}{badge}</li>')
-    emails = [
-        f'<li><a data-contact-copy data-inquiry="email" href="mailto:{quote(email)}?subject={quote(subject)}">{esc(email)}</a></li>'
-        for email in contact_values(site, 'email')
-    ]
-    groups = ''.join(
-        f'<section class="contact-method"><h3>{title}</h3><ul>{"".join(rows)}</ul></section>'
-        for title, rows in ((phone_title, phones), (email_title, emails)) if rows
-    )
-    return f'<div class="contact-methods">{groups}</div>' if groups else ''
+def whatsapp_number(site):
+    number = dial_number(site.get('whatsapp', '')).lstrip('+')
+    return '+' + number if re.fullmatch('[1-9][0-9]{6,14}', number) else ''
 
+
+def copy_value(value, label, lang):
+    copy = CONTACT_LABELS[lang][3]
+    return (f'<span class="copy-field"><bdi dir="ltr" class="contact-value">{esc(value)}</bdi>'
+            f'<button type="button" class="copy-control" data-contact-copy hidden '
+            f'aria-label="{esc(copy+" · "+label+" · "+value)}">{icon("copy")}<span>{copy}</span></button></span>')
+
+
+def contact_groups(site, lang):
+    phone_label, email_label, shared, _ = CONTACT_LABELS[lang]
+    number = whatsapp_number(site)
+    phones = contact_values(site, 'phone')
+    same = [p for p in phones if number and dial_number(p).lstrip('+') == number[1:]]
+    rows = []
+    if number:
+        rows.append(('chat', shared if same else 'WhatsApp', number))
+    rows.extend(('mail', email_label, email) for email in contact_values(site, 'email'))
+    rows.extend(('phone', phone_label, p) for p in phones if p not in same)
+    for field, title in [('telegram','Telegram'), ('linkedin','LinkedIn'), ('facebook','Facebook'),
+                         ('instagram','Instagram'), ('youtube','YouTube')]:
+        value = site.get(field, '').strip()
+        url = urlparse(value)
+        if url.scheme == 'https' and url.hostname and not url.username and not url.password:
+            rows.append(('globe', title, value))
+    return ''.join(f'<div class="contact-row"><dt>{icon(symbol)}{esc(label)}</dt>'
+                   f'<dd>{copy_value(value,label,lang)}</dd></div>' for symbol,label,value in rows)
 
 
 def icon(name):
     paths={
+        'copy':'M9 9h12v12H9zM15 5V3H3v12h2',
+        'phone':'M6 3H3a2 2 0 0 0-1 2c1 9 8 16 17 17 1 0 2-1 2-2v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2-2-5Z',
+        'globe':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6 8 6 16 12 22M12 2c6 6 6 14 0 20',
         'arrow':'M4 12h16m-6-6 6 6-6 6',
         'down':'M12 3v18m-6-6 6 6 6-6',
         'factory':'M3 21V9l6 4V9l6 4 1-10h4l1 18H3Zm4-4h1m3 0h1m3 0h2',
@@ -178,32 +187,13 @@ def build(data, translations):
                 extra=f'{fact}<div class="card-tools"><a href="{url}">{w[8]}{icon("arrow")}</a>{pick(p["id"])}</div>'
                 cards.append(card(p,url,extra,catalog=True))
             return ''.join(cards) or f'<p>{w[9]}</p>'
-        whatsapp=dial_number(site.get('whatsapp','')).lstrip('+')
-        wa_url='https://wa.me/'+whatsapp if re.fullmatch(r'[1-9][0-9]{6,14}',whatsapp) else ''
-        def whatsapp_link(text):
-            if not wa_url: return ''
-            return f'<a class="button secondary" data-direct href="{wa_url}?text={quote(text)}">{icon("chat")}WhatsApp</a>'
+        number=whatsapp_number(site)
+        whatsapp_info=('<div class="quick-number">WhatsApp '+copy_value(number,'WhatsApp',lang)+'</div>') if number else ''
         def inquiry_url(pid=None,intent=None):
             parts=[]
             if pid: parts.append('product='+quote(pid,safe=''))
             if intent: parts.append('intent='+intent)
             return href('contact')+('?'+'&amp;'.join(parts) if parts else '')
-        def contact_links():
-            chat=[]
-            profiles=[]
-            if wa_url:
-                chat.append(('WhatsApp',wa_url+'?text='+quote(w[4]),' data-inquiry="whatsapp"'))
-            for name in ('linkedin','telegram','facebook','instagram','youtube'):
-                value=site.get(name,'');url=urlparse(value)
-                if url.scheme=='https' and url.hostname and not url.username and not url.password:
-                    group=chat if name=='telegram' else profiles
-                    group.append(({'linkedin':'LinkedIn','telegram':'Telegram','facebook':'Facebook','instagram':'Instagram','youtube':'YouTube'}[name],value,''))
-            blocks=[]
-            for channel,label,links in zip(('chat','profiles'),CHANNEL_LABELS[lang],(chat,profiles)):
-                if not links: continue
-                anchors=''.join(f'<a class="social-link" href="{esc(url)}"{attrs}>{name}</a>' for name,url,attrs in links)
-                blocks.append(f'<section class="contact-channel contact-channel--{channel}"><h3>{label}</h3><div>{anchors}</div></section>')
-            return ''.join(blocks)
         title=t(site['heroTitle']);description=t(site['heroText'])
         arrow=icon('arrow')
         if kind=='home':
@@ -273,7 +263,7 @@ def build(data, translations):
             body+=f'''<section id="about" class="about"><div class="wrap about-grid">
               <div><span class="kicker">{w[2]}</span><h2>{esc(brand)}</h2><p>{esc(t(site["about"]))}</p></div>
               <div class="about-actions"><h2>{u("有采购清单或产品照片？","Have a parts list or photo?","Есть список или фото?")}</h2>
-              <div class="actions"><a class="button" href="{href("contact")}">{w[4]}{arrow}</a>{whatsapp_link(w[4])}</div>
+              <div class="actions"><a class="button" href="{href("contact")}">{w[4]}{arrow}</a></div>{whatsapp_info}
               <a class="trade-link" href="{inquiry_url(intent="trade")}">{u("批量采购与经销合作","Wholesale & distribution","Оптовые закупки и сотрудничество")}{arrow}</a></div>
               </div></section></main>'''
         elif kind in ('catalog','categories'):
@@ -326,24 +316,20 @@ def build(data, translations):
               <a class="back" href="{href("categories",p["category"])}">← {esc(t(categories[p["category"]]["title"]))}</a>
               <div class="detail"><div class="product-media"><div class="media">{image(p["image"],title,hero=True)}</div>{guide}</div>
               <div class="product-info"><span class="eyebrow">{esc(key)}</span><h1>{esc(title)}</h1><p class="intro">{esc(description)}</p>{quick}
-              <section class="quote-brief"><p>{lead}</p><div class="actions"><a class="button" href="{inquiry}">{w[4]}{arrow}</a>{whatsapp_link(w[4]+' · '+key+' '+title)}</div>
+              <section class="quote-brief"><p>{lead}</p><div class="actions"><a class="button" href="{inquiry}">{w[4]}{arrow}</a></div>{whatsapp_info}
               <a class="sample" href="{inquiry_url(key,"sample")}">{sample}{arrow}</a>{checklist}</section>
               <div class="spec-head"><h2 id="specs">{w[8]}</h2><button type="button" data-pdf hidden>{icon("file")}{sheet}</button></div>
               <table>{rows}</table><div class="actions"><a class="button" href="{inquiry}">{w[4]}{arrow}</a>{pick(key)}</div></div></div>
               <div class="print-contact">{esc(brand)} · {esc(next(iter(contact_values(site,'email')),''))}</div></main>'''
         else:
             title=w[3];description=w[3]+' — '+brand
-            contacts=contact_links()+contact_groups(site,lang,w[4])
-            emails=contact_values(site,'email')
-            mail=f'<a class="button secondary" data-compose href="mailto:{quote(emails[0],safe="@")}?subject={quote(w[4])}">{icon("mail")}{w[10]}</a>' if emails else ''
-            prompt=u('用途、照片或图纸都可以作为起点，资料不全也可以先问。','Start with an application, a photo or a drawing. It’s fine to leave unknown details blank.','Опишите задачу или пришлите фото либо чертёж. Неизвестные параметры можно пропустить.')
-            body=f'''<main class="wrap page contact"><div class="contact-intro"><h1>{w[3]}</h1><p>{prompt}</p></div>
-              <div class="contact-layout"><section class="enquiry-panel">
-              <h2>{w[4]}</h2><div id="enquiry-items"></div>
-              <div class="actions">{whatsapp_link(w[4])}{mail}</div>
-              <div id="composer" hidden></div>
-              <p class="send-note">{u("在 WhatsApp 或邮件中附上照片或图纸，检查后再发送。网站不会自动发出消息。","Attach photos or drawings in WhatsApp or your email app. Review and send there. Nothing is sent automatically.","Добавьте фото или чертёж в WhatsApp или письме. Проверьте текст и отправьте его самостоятельно.")}</p></section>
-              <aside class="contact-panel"><h2>{esc(brand)}</h2>{contacts or "<p>"+w[11]+"</p>"}</aside></div></main>'''
+            contacts=contact_groups(site,lang)
+            hint=u('复制号码或邮箱，再用 WhatsApp、电话或邮件联系我们。','Copy a number or email address and contact us using your preferred app.','Скопируйте номер или адрес и свяжитесь с нами по телефону, в WhatsApp или по почте.')
+            directory=f'<dl class="contact-directory">{contacts}</dl>' if contacts else f'<p>{w[11]}</p>'
+            body=f'''<main class="wrap page contact"><div class="contact-sheet">
+              <h1>{w[3]}</h1><p class="contact-brand">{esc(brand)}</p>
+              {directory}<p class="contact-hint">{hint if contacts else ""}</p>
+              </div></main>'''
         current=' aria-current="page"'
         language_links=''.join(f'<a href="{href(kind,key,l)}" hreflang="{l}" lang="{l}" class="{"selected" if l==lang else ""}"{current if l==lang else ""}>{label}</a>' for l,label in zip(LANGS,('中文','EN','RU')))
         logo_path=relative(BRAND_LOGO)
@@ -361,12 +347,12 @@ def build(data, translations):
         if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
         head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title+" | "+brand)}"><meta property="og:description" content="{esc(description[:300])}">'
         script_names=['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']
-        if not legacy and kind!='home':
+        if not legacy and kind not in ('home','contact'):
             script_names.extend([f'catalog-{lang}.js','buyer.js'])
             if kind=='products': script_names.append('datasheet.js')
-        if kind=='contact': script_names.append('contact-actions.js')
+        script_names.append('contact-actions.js')
         scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in script_names)
-        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title+" | "+brand)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
+        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><title>{esc(title+" | "+brand)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
     output={}
     for lang in LANGS:
         output[f'js/catalog-{lang}.js']=buyer_index(data,lang,routes,translations)
