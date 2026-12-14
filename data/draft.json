@@ -7,7 +7,7 @@
       "ru": "Tianjin Ouke Metal Products Co., Ltd."
     },
     "email": "sales@oukemetalworks.com",
-    "phone": "+8615210871396",
+    "phone": "+8615911175052",
     "heroTitle": {
       "zh": "镀锌丝生产厂家\n工业过滤与丝网供应商",
       "en": "Galvanized Wire Manufacturer & Industrial Mesh Supplier",
@@ -30,14 +30,19 @@
     "facebook": "",
     "instagram": "",
     "youtube": "",
-    "whatsapp": "+8615911175052",
+    "whatsapp": "+8615210871396",
     "phones": [
-      "+8615210871396",
-      "+8615911175052"
+      "+8615911175052",
+      "+8615210871396"
     ],
     "emails": [
       "sales@oukemetalworks.com"
-    ]
+    ],
+    "whatsappLabel": {
+      "zh": "",
+      "en": "",
+      "ru": ""
+    }
   },
   "categories": [
     {
