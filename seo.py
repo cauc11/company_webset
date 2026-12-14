@@ -202,6 +202,7 @@ def build(data, translations):
             if intent: parts.append('intent='+intent)
             return href('contact')+('?'+'&amp;'.join(parts) if parts else '')
         title=t(site['heroTitle']);description=t(site['heroText'])
+        home_meta = site.get('homeSeo', {}).get(lang, {}) if kind == 'home' else {}
         arrow=icon('arrow')
         if kind=='home':
             first_link='#find-by-need' if show_needs else href('catalog')
@@ -213,7 +214,7 @@ def build(data, translations):
             elif hero_src=='images/factory-illustrations/galvanized-wire-hero.jpg':
                 hero_alt=u('镀锌丝收线设备与线轴插画','Illustration of a wire winding machine and reel','Намоточный станок и катушка проволоки')
             body=f'''<main><section class="hero-new"><div class="wrap hero-grid">
-              <div class="hero-copy"><span class="kicker">OUKE METAL WORKS</span>
+              <div class="hero-copy"><span class="kicker">{esc(home_meta.get('brandLine') or 'OUKE METAL WORKS')}</span>
               <h1>{esc(title)}</h1><p>{esc(description)}</p>
               <div class="actions"><a class="button" href="{href("contact")}">{w[4]}{arrow}</a>
               <a class="button secondary" href="{first_link}">{first_label}{icon("down")}</a></div></div>
@@ -343,7 +344,8 @@ def build(data, translations):
         factory_nav=f'<a href="{href()}#factory">{u("工厂","Factory","Завод")}</a>' if 'factory' in sections else ''
         header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a>{factory_nav}<a href="{href()}#about">{w[2]}</a><a class="nav-contact" href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
         footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></div><div><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a></div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
-        title=' '.join(title.split())
+        page_title = home_meta.get('title') or (' '.join(title.split()) + ' | ' + brand)
+        description = home_meta.get('description') or description
         head=f'<meta name="description" content="{esc(description[:300])}">'
         if base and not (legacy and kind=='catalog'):
             canonical=base+'/'+lang+'/'+pagefile(kind,key)
@@ -352,14 +354,14 @@ def build(data, translations):
             head+=f'<link rel="alternate" hreflang="x-default" href="{esc(base+"/en/"+pagefile(kind,key))}">'
             head+=f'<meta property="og:url" content="{esc(canonical)}">'
         if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
-        head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title+" | "+brand)}"><meta property="og:description" content="{esc(description[:300])}">'
+        head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(page_title)}"><meta property="og:description" content="{esc(description[:300])}">'
         script_names=['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']
         if not legacy and kind not in ('home','contact'):
             script_names.extend([f'catalog-{lang}.js','buyer.js'])
             if kind=='products': script_names.append('datasheet.js')
         script_names.append('contact-actions.js')
         scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in script_names)
-        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><title>{esc(title+" | "+brand)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
+        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><title>{esc(page_title)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
     output={}
     for lang in LANGS:
         output[f'js/catalog-{lang}.js']=buyer_index(data,lang,routes,translations)

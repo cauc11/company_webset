@@ -1,6 +1,7 @@
 """Local editing service. Python 3.9+, standard library only."""
 import json, os, secrets, threading, webbrowser, zipfile, io
 import re
+from http.client import HTTPConnection, HTTPException
 import seo
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -21,6 +22,13 @@ def validate(data):
         raise ValueError('无效的网站数据')
     if not isinstance(data['site'].get('publicUrl',''),str): raise ValueError('正式网站地址必须是文字')
     seo.base_url(data['site'])
+    home_meta = data['site'].get('homeSeo', {})
+    if not isinstance(home_meta, dict) or any(
+        not isinstance(entry, dict) or any(not isinstance(entry.get(k, ''), str)
+                                           for k in ('title', 'description', 'brandLine'))
+        for entry in home_meta.values()
+    ):
+        raise ValueError('首页搜索标题、描述和品牌行必须为文字')
     def translation(value):
         if not isinstance(value,dict) or any(not isinstance(value.get(l),str) for l in ('zh','en','ru')): raise ValueError('三语字段必须包含中文、英文和俄文')
     if not isinstance(data['site'].get('brand'),str): translation(data['site'].get('brand'))
@@ -186,12 +194,29 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError,KeyError,TypeError) as e: self.reply({'error':str(e)},400)
         except OSError: self.reply({'error':'写入失败，请检查磁盘空间与目录权限'},500)
 
+def editor_running(port):
+    # On Windows two Python HTTP servers can otherwise share a listening port.
+    conn = HTTPConnection('127.0.0.1', port, timeout=2)
+    try:
+        conn.request('GET', '/admin.html')
+        response = conn.getresponse()
+        page = (ROOT/'admin.html').read_bytes()
+        return response.status == 200 and response.read(len(page)+1) == page
+    except (OSError, HTTPException):
+        return False
+    finally:
+        conn.close()
+
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument('--no-browser',action='store_true');parser.add_argument('--port',type=int,default=8765);args=parser.parse_args()
-    seo.publish(ROOT,json.loads((ROOT/'data/published.json').read_text(encoding='utf-8')))
-    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
     url=f'http://127.0.0.1:{args.port}/admin.html'
+    if editor_running(args.port):
+        print('Editor already running:',url,flush=True)
+        if not args.no_browser: webbrowser.open(url)
+        raise SystemExit(0)
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    seo.publish(ROOT,json.loads((ROOT/'data/published.json').read_text(encoding='utf-8')))
     print('Editor: '+url,flush=True)
     if not args.no_browser: threading.Timer(0.7,lambda:webbrowser.open(url)).start()
     server.serve_forever()

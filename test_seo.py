@@ -28,6 +28,22 @@ class SEOTests(unittest.TestCase):
         self.data['site']['publicUrl']='https://example.org/company'
         self.translations=json.loads((ROOT/'data/translations.json').read_text(encoding='utf-8'))
         self.files=seo.build(self.data,self.translations)
+    def test_home_metadata_is_localized_and_separate_from_hero(self):
+        site=self.data['site']
+        site.pop('homeSeo',None)
+        original=seo.build(self.data,self.translations)
+        site['homeSeo']={'zh':{'title':'测试品牌｜产品 & 服务','description':'供应 "定制" <产品>','brandLine':'测试品牌 · TEST'}}
+        files=seo.build(self.data,self.translations)
+        self.assertEqual({k for k in files if files[k]!=original[k]}, {'index.html','zh/index.html'})
+        for name in ('index.html','zh/index.html'):
+            page=files[name]
+            self.assertIn('<title>测试品牌｜产品 &amp; 服务</title>',page)
+            self.assertIn('property="og:title" content="测试品牌｜产品 &amp; 服务"',page)
+            for key in ('name="description"','property="og:description"'):
+                self.assertIn(key+' content="供应 &quot;定制&quot; &lt;产品&gt;"',page)
+            self.assertIn('<h1>'+seo.esc(site['heroTitle']['zh'])+'</h1>',page)
+            self.assertIn('测试品牌 · TEST</span>',page)
+
     def test_localized_pages_and_reciprocal_links(self):
         localized=[name for name in self.files if name.split('/')[0] in seo.LANGS]
         self.assertEqual(len(localized),3*(3+len(self.data['products'])+len(self.data['categories'])))

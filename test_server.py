@@ -14,6 +14,10 @@ with tempfile.TemporaryDirectory() as tmp:
         for _ in range(30):
             try: token=json.loads(get('/api/session'))['token'];break
             except OSError: time.sleep(.1)
+        again=subprocess.run([sys.executable,str(site/'server.py'),'--no-browser','--port','18766'],
+                             capture_output=True,timeout=10,check=True)
+        assert b'Editor already running' in again.stdout
+        assert json.loads(get('/api/session'))['token']==token
         draft=json.loads(get('/api/draft'));published=(site/'js/content.js').read_bytes()
         draft['sections'].reverse();draft['sections'][0]['columns']=2;draft['site']['brand']='Integration Test'
         draft['site']['publicUrl']='https://example.org/company'

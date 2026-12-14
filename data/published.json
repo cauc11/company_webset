@@ -20,7 +20,7 @@
     },
     "heroImage": "images/generated/web/wire-processing-1448.webp",
     "about": {
-      "zh": "天津市欧刻金属制品有限公司自有工厂生产镀锌丝。我们会根据绑扎、围栏或编网用途，和您确认线径、锌层、软硬状态及包装。工业过滤、筛分和定制网件由我们协助选型与供货，货源、检验要求及交期在下单前确认。",
+      "zh": "天津市欧刻金属制品有限公司（简称“天津欧刻金属”，英文品牌 OUKE METAL）从事金属制品生产与出口。自有工厂直供热镀锌丝和电镀锌丝，可根据绑扎、围栏或编网用途定制丝径、锌层和包装。采购金属丝网、工业滤芯或定制网件时，您可以发来图纸或样品照片。我们会协助选型，并在下单前与您确认规格、货源、检验要求和交期。",
       "en": "Tianjin Ouke Metal Products Co., Ltd. manufactures galvanized wire in its own factory. We match diameter, coating, temper and packing to your application. We also source filtration, screening and custom mesh products. We confirm the source, inspection requirements and delivery terms for each order.",
       "ru": "Tianjin Ouke Metal Products Co., Ltd. выпускает оцинкованную проволоку на собственном заводе. Подбираем диаметр, покрытие, жёсткость и упаковку под вашу задачу. Для фильтров, сит и заказных изделий из сетки согласуем поставщика, требования к контролю и сроки до оформления заказа."
     },
@@ -37,7 +37,14 @@
     ],
     "emails": [
       "sales@oukemetalworks.com"
-    ]
+    ],
+    "homeSeo": {
+      "zh": {
+        "title": "天津欧刻金属｜镀锌丝及金属丝网生产厂家｜镀锌丝生产厂家｜天津市欧刻金属制品有限公司",
+        "description": "天津市欧刻金属制品有限公司（天津欧刻金属）是一家集生产制造与国际贸易于一体的金属制品企业，主要供应热镀锌丝、电镀锌丝及金属丝网产品，提供工厂直供、定制生产及出口服务。",
+        "brandLine": "天津欧刻金属 · OUKE METAL"
+      }
+    }
   },
   "categories": [
     {
