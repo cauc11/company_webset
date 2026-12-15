@@ -89,6 +89,11 @@ if(product){
  return `<main class="wrap page"><a href="${root}catalog.html?category=${encodeURIComponent(product.category)}">${w(12)}</a><div class="detail"><div class="media">${picture(product.image,tr(product.name))}</div><div><span class="eyebrow">${esc(product.id)}</span><h1>${esc(tr(product.name))}</h1><p>${esc(tr(product.description))}</p>${brief}<h2>${w(8)}</h2><table>${rows}</table><a class="button" href="${esc(inquiry)}">${w(4)}</a></div></div></main>`;
 }
 const items=data.products.filter(p=>!category||p.category===category);return `<main class="wrap page"><span class="eyebrow">WIRE PORTAL / COLLECTION</span><h1>${esc(tr(data.categories.find(c=>c.id===category)?.title)||w(1))}</h1><div class="filters"><a class="tag ${!category?'selected':''}" href="${root}catalog.html">${w(7)}</a>${data.categories.map(c=>`<a class="tag ${category===c.id?'selected':''}" href="${root}catalog.html?category=${encodeURIComponent(c.id)}">${esc(tr(c.title))}</a>`).join('')}</div><div class="cards">${items.length?items.map(p=>card(p,link(p),`<span class="eyebrow">${esc(p.id)}</span><p>${Object.entries(p.specs).slice(0,2).map(([k,v])=>esc(tr(v.value||v))).join(' · ')}</p><a href="${esc(link(p))}">${w(8)}</a>`)).join(''):`<p>${w(9)}</p>`}</div></main>`}
+function facebookLink(){
+ const url=(data.site.facebook||'').trim();
+ if(!/^https:\/\/(?:(?:www|m)\.)?facebook\.com\/[^\s\\]+$/i.test(url))return '';
+ return '<a class="facebook-link" href="'+esc(url)+'" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866ff"/><path fill="white" d="M13.7 24v-9.7h3.2l.5-3.7h-3.7V8.3c0-1.1.3-1.9 1.9-1.9h2V3.1a23 23 0 0 0-3-.2c-3 0-5 1.8-5 5.1v2.6h-3v3.7h3V24z"/></svg>Facebook</a>';
+}
 function contactMethods(){
  const [phoneTitle,emailTitle,both,copy]={
   zh:['联系电话','销售邮箱','WhatsApp / 电话','复制'],
@@ -106,7 +111,7 @@ function contactMethods(){
  }
  phones.filter(p=>!valid||digits(p)!==wa).forEach(p=>numbers.push([phoneTitle,p]));
  const emails=values('email').map(email=>[emailTitle,email]);
- for(const [key,label] of [['telegram','Telegram'],['linkedin','LinkedIn'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube']]){
+ for(const [key,label] of [['telegram','Telegram'],['linkedin','LinkedIn'],['instagram','Instagram'],['youtube','YouTube']]){
   try{
    const url=new URL(data.site[key]);
    if(url.protocol==='https:'&&!url.username&&!url.password)profiles.push([label,data.site[key]]);
@@ -115,7 +120,9 @@ function contactMethods(){
  const row=([label,value])=>`<div class="contact-row"><dt>${esc(label)}</dt><dd><span class="copy-field"><bdi dir="ltr" class="contact-value">${esc(value)}</bdi><button type="button" class="copy-control" data-contact-copy hidden><span>${copy}</span></button></span></dd></div>`;
  const groups=[numbers,emails,profiles].filter(rows=>rows.length)
   .map(rows=>`<dl class="contact-group">${rows.map(row).join('')}</dl>`).join('');
- return groups?`<div class="contact-directory">${groups}</div>`:`<p>${w(11)}</p>`;
+ const fb=facebookLink(),heading={zh:'关注我们',en:'Follow us',ru:'Мы в соцсетях'}[lang];
+ const channels=groups?'<div class="contact-directory">'+groups+'</div>':'';
+ return channels+(fb?'<div class="social-profiles"><strong>'+heading+'</strong>'+fb+'</div>':(groups?'':'<p>'+w(11)+'</p>'));
 }
 function hero(){
  const showNeeds=data.sections.some(s=>s.id==='find-by-need'&&s.visible&&s.items.length);
@@ -132,7 +139,7 @@ function hero(){
 function render(){document.documentElement.lang=lang==='zh'?'zh-CN':lang;const contact=location.pathname.endsWith('contact.html'),catalogue=location.pathname.includes('/products/')||location.pathname.endsWith('catalog.html');
  const homeMeta=!contact&&!catalogue&&data.site.homeSeo?.[lang];
  document.title=homeMeta?.title||(contact?w(3):catalogue?w(1):tr(data.site.heroTitle))+' | '+tr(data.site.brand);
-$('#app').innerHTML=`<header class="site-header"><div class="wrap nav"><a class="brand" href="${root}index.html"><img class="brand-logo" src="${root}images/branding/ouke-logo-v1.png" alt="OUKE" width="576" height="192"><span class="brand-name">${esc(tr(data.site.brand))}</span></a><nav aria-label="Navigation"><a href="${root}index.html">${w(0)}</a><a href="${root}catalog.html">${w(1)}</a><a href="${root}index.html#about">${w(2)}</a><a href="${root}contact.html">${w(3)}</a></nav><div class="languages">${['zh','en','ru'].map((l,i)=>`<button data-lang="${l}" aria-pressed="${lang===l}" class="${lang===l?'selected':''}">${['中文','EN','RU'][i]}</button>`).join('')}</div></div></header>`+(contact?`<main class="wrap page contact"><div class="contact-sheet"><h1>${w(3)}</h1><p class="contact-brand">${esc(tr(data.site.brand))}</p>${contactMethods()}</div></main>`:catalogue?catalog():`<main>${hero()}${sections()}<section id="about" class="about"><div class="wrap"><span class="eyebrow">${esc(tr(data.site.brand))}</span><h2>${w(2)}</h2><p>${esc(tr(data.site.about))}</p><a class="button" href="contact.html">${w(4)}</a></div></section></main>`)+`<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="${root}images/branding/ouke-logo-v1.png" alt="OUKE" width="576" height="192"><span class="brand-name">${esc(tr(data.site.brand))}</span></div><div><a href="${root}catalog.html">${w(1)}</a><a href="${root}contact.html">${w(3)}</a></div><p>© ${new Date().getFullYear()} ${esc(tr(data.site.brand))}</p></div></footer>`;
+$('#app').innerHTML=`<header class="site-header"><div class="wrap nav"><a class="brand" href="${root}index.html"><img class="brand-logo" src="${root}images/branding/ouke-logo-v1.png" alt="OUKE" width="576" height="192"><span class="brand-name">${esc(tr(data.site.brand))}</span></a><nav aria-label="Navigation"><a href="${root}index.html">${w(0)}</a><a href="${root}catalog.html">${w(1)}</a><a href="${root}index.html#about">${w(2)}</a><a href="${root}contact.html">${w(3)}</a></nav><div class="languages">${['zh','en','ru'].map((l,i)=>`<button data-lang="${l}" aria-pressed="${lang===l}" class="${lang===l?'selected':''}">${['中文','EN','RU'][i]}</button>`).join('')}</div></div></header>`+(contact?`<main class="wrap page contact"><div class="contact-sheet"><h1>${w(3)}</h1><p class="contact-brand">${esc(tr(data.site.brand))}</p>${contactMethods()}</div></main>`:catalogue?catalog():`<main>${hero()}${sections()}<section id="about" class="about"><div class="wrap"><span class="eyebrow">${esc(tr(data.site.brand))}</span><h2>${w(2)}</h2><p>${esc(tr(data.site.about))}</p><a class="button" href="contact.html">${w(4)}</a></div></section></main>`)+`<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="${root}images/branding/ouke-logo-v1.png" alt="OUKE" width="576" height="192"><span class="brand-name">${esc(tr(data.site.brand))}</span></div><div class="footer-links"><a href="${root}catalog.html">${w(1)}</a><a href="${root}contact.html">${w(3)}</a>${facebookLink()}</div><p>© ${new Date().getFullYear()} ${esc(tr(data.site.brand))}</p></div></footer>`;
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch{}render()});document.querySelectorAll('img').forEach(img=>img.onerror=()=>{img.parentElement.innerHTML=picture('',img.alt)});if(new URLSearchParams(location.search).get('preview')==='1')document.querySelectorAll('a').forEach(a=>{const href=a.getAttribute('href');if(href){const url=new URL(href,location.href);if(url.origin===location.origin){url.searchParams.set('preview','1');a.href=url.href}}})}
 if(new URLSearchParams(location.search).get('preview')==='1'){fetch(root+'api/draft').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;render();const b=document.createElement('div');b.className='preview-banner';b.textContent='草稿预览 · 尚未发布';document.body.prepend(b)}).catch(()=>{render();alert('草稿预览需要通过本地管理服务打开')})}else render();
 })();

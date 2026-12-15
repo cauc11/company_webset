@@ -62,7 +62,9 @@ with tempfile.TemporaryDirectory() as tmp:
             assert contact.count(b'class="contact-group"')==2
             assert contact.index(b'>+86 10 5555 0001</bdi>') < contact.index(b'</dl>') < contact.index(b'>sales@example.com</bdi>')
             assert not any(part in contact for part in [b'wa.me/',b'mailto:',b'tel:',b'data-inquiry',b'id="composer"'])
-            assert b'<a ' not in contact.split(b'<main')[1].split(b'</main>')[0]
+            main=contact.split(b'<main')[1].split(b'</main>')[0]
+            assert b'<a ' not in main.split(b'class="social-profiles"')[0]
+            assert (b'class="facebook-link"' in main)==bool(draft['site'].get('facebook'))
             assert b'target="_blank"' not in contact
         assert 'js/contact-actions.js' in package.namelist()
         duplicate=copy.deepcopy(draft)

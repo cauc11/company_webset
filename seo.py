@@ -5,6 +5,7 @@ import json
 import posixpath
 import re
 from datetime import date
+from pathlib import Path
 from urllib.parse import quote, urlparse
 from xml.etree import ElementTree as ET
 
@@ -66,6 +67,58 @@ def copy_value(value, label, lang):
             f'aria-label="{esc(copy+" · "+label+" · "+value)}">{icon("copy")}<span>{copy}</span></button></span>')
 
 
+def facebook_profile(site):
+    value = site.get('facebook', '').strip()
+    if re.fullmatch(r'https://(?:(?:www|m)\.)?facebook\.com/[^\s\\\\]+', value, re.I):
+        return value
+    return ''
+
+
+def facebook_link(site):
+    url = facebook_profile(site)
+    if not url:
+        return ''
+    return (f'<a class="facebook-link" href="{esc(url)}" rel="noopener noreferrer">'
+            '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">'
+            '<circle cx="12" cy="12" r="12" fill="#0866ff"/>'
+            '<path fill="white" d="M13.7 24v-9.7h3.2l.5-3.7h-3.7V8.3c0-1.1.3-1.9 1.9-1.9h2V3.1a23 23 0 0 0-3-.2c-3 0-5 1.8-5 5.1v2.6h-3v3.7h3V24z"/></svg>'
+            'Facebook</a>')
+
+
+def share_image(source):
+    # Social previews use JPEG siblings. Keep WebP for ordinary page views.
+    if source and re.fullmatch(r'images/(?:[\w-]+/)*[\w-]+\.webp',source):
+        jpeg = source[:-5]+'.jpg'
+        if (Path(__file__).parent/jpeg).is_file():
+            return jpeg
+    return source
+
+
+def meta_options(site):
+    token=site.get("metaDomainVerification","").strip()
+    pixel=site.get("metaPixelId","").strip()
+    policy=site.get("privacyUrl","").strip()
+    if token and not re.fullmatch("[A-Za-z0-9_-]{6,128}",token):
+        raise ValueError("Meta 域名验证只需填写 content 中的验证码")
+    if pixel and not re.fullmatch("[0-9]{5,24}",pixel):
+        raise ValueError("Pixel ID 只能填写 Meta 提供的数字编号")
+    if policy:
+        link=urlparse(policy)
+        if link.scheme!="https" or not link.hostname or link.username or link.password or re.search(r'\s',policy):
+            raise ValueError("隐私政策请填写完整的 HTTPS 地址")
+    return token, pixel if policy else "", policy
+
+
+def organization(site,base,brand):
+    entity = {'@context':'https://schema.org','@type':'Organization',
+              '@id':base+'/#organization','url':base+'/','name':brand,
+              'alternateName':['OUKE METAL','天津欧刻金属'],'logo':base+'/'+BRAND_LOGO}
+    if facebook_profile(site):
+        entity['sameAs']=[facebook_profile(site)]
+    data=json.dumps(entity,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    return f'<script type="application/ld+json">{data}</script>'
+
+
 def contact_groups(site, lang):
     phone_label, email_label, shared, _ = CONTACT_LABELS[lang]
     number = whatsapp_number(site)
@@ -78,7 +131,7 @@ def contact_groups(site, lang):
     numbers.extend(('phone', phone_label, p) for p in phones if p not in same)
     emails = [('mail', email_label, email) for email in contact_values(site, 'email')]
     profiles = []
-    for field, title in [('telegram','Telegram'), ('linkedin','LinkedIn'), ('facebook','Facebook'),
+    for field, title in [('telegram','Telegram'), ('linkedin','LinkedIn'),
                          ('instagram','Instagram'), ('youtube','YouTube')]:
         value = site.get(field, '').strip()
         url = urlparse(value)
@@ -130,6 +183,7 @@ def buyer_index(data,lang,routes,translations):
 
 def build(data, translations):
     base=base_url(data['site'])
+    verification,pixel,policy=meta_options(data['site'])
     show_needs=any(section['id']=='find-by-need' and section['visible'] and section['items']
                    for section in data['sections'])
     categories={c['id']:c for c in data['categories']}
@@ -202,6 +256,9 @@ def build(data, translations):
             if intent: parts.append('intent='+intent)
             return href('contact')+('?'+'&amp;'.join(parts) if parts else '')
         title=t(site['heroTitle']);description=t(site['heroText'])
+        fb=facebook_link(site)
+        follow=u('关注我们','Follow us','Мы в соцсетях')
+        social=f'<div class="social-profiles"><strong>{follow}</strong>{fb}</div>' if fb else ''
         home_meta = site.get('homeSeo', {}).get(lang, {}) if kind == 'home' else {}
         arrow=icon('arrow')
         if kind=='home':
@@ -333,17 +390,17 @@ def build(data, translations):
             title=w[3];description=w[3]+' — '+brand
             contacts=contact_groups(site,lang)
             hint=u('复制号码或邮箱，再用 WhatsApp、电话或邮件联系我们。','Copy a number or email address and contact us using your preferred app.','Скопируйте номер или адрес и свяжитесь с нами по телефону, в WhatsApp или по почте.')
-            directory=f'<div class="contact-directory">{contacts}</div>' if contacts else f'<p>{w[11]}</p>'
+            directory=f'<div class="contact-directory">{contacts}</div>' if contacts else ("" if fb else f'<p>{w[11]}</p>')
             body=f'''<main class="wrap page contact"><div class="contact-sheet">
               <h1>{w[3]}</h1><p class="contact-brand">{esc(brand)}</p>
-              {directory}<p class="contact-hint">{hint if contacts else ""}</p>
+              {directory}<p class="contact-hint">{hint if contacts else ""}</p>{social}
               </div></main>'''
         current=' aria-current="page"'
         language_links=''.join(f'<a href="{href(kind,key,l)}" hreflang="{l}" lang="{l}" class="{"selected" if l==lang else ""}"{current if l==lang else ""}>{label}</a>' for l,label in zip(LANGS,('中文','EN','RU')))
         logo_path=relative(BRAND_LOGO)
         factory_nav=f'<a href="{href()}#factory">{u("工厂","Factory","Завод")}</a>' if 'factory' in sections else ''
         header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a>{factory_nav}<a href="{href()}#about">{w[2]}</a><a class="nav-contact" href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
-        footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></div><div><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a></div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
+        footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></div><div class="footer-links"><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a>{fb}</div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
         page_title = home_meta.get('title') or (' '.join(title.split()) + ' | ' + brand)
         description = home_meta.get('description') or description
         head=f'<meta name="description" content="{esc(description[:300])}">'
@@ -355,11 +412,27 @@ def build(data, translations):
             head+=f'<meta property="og:url" content="{esc(canonical)}">'
         if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
         head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(page_title)}"><meta property="og:description" content="{esc(description[:300])}">'
+        if base:
+            source=site.get('heroImage')
+            if kind=='products': source=products[key].get('image')
+            if kind=='categories': source=categories[key].get('image')
+            cover=share_image(source or site.get('heroImage') or BRAND_LOGO)
+            image_url=base+'/'+quote(cover, safe='/')
+            locale=u('zh_CN','en_US','ru_RU')
+            head+=f'<meta property="og:site_name" content="{esc(brand)}"><meta property="og:locale" content="{locale}">'
+            head+=f'<meta property="og:image" content="{esc(image_url)}"><meta property="og:image:alt" content="{esc(title if kind in ("products","categories") and source else brand)}">'
+            if kind=='home':
+                head+=organization(site,base,brand)
+        if verification and destination=='index.html':
+            head+=f'<meta name="facebook-domain-verification" content="{esc(verification)}">'
         script_names=['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']
         if not legacy and kind not in ('home','contact'):
             script_names.extend([f'catalog-{lang}.js','buyer.js'])
             if kind=='products': script_names.append('datasheet.js')
         script_names.append('contact-actions.js')
+        if pixel and base and not legacy:
+            script_names.append('meta-consent.js')
+            head+=f'<meta name="ouke-pixel" content="{pixel}"><meta name="ouke-policy" content="{esc(policy)}">'
         scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in script_names)
         return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><title>{esc(page_title)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
     output={}

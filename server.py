@@ -22,6 +22,9 @@ def validate(data):
         raise ValueError('无效的网站数据')
     if not isinstance(data['site'].get('publicUrl',''),str): raise ValueError('正式网站地址必须是文字')
     seo.base_url(data['site'])
+    if not all(isinstance(data['site'].get(k,''),str) for k in ('metaDomainVerification','metaPixelId','privacyUrl')):
+        raise ValueError('Meta 配置请使用文本')
+    seo.meta_options(data['site'])
     home_meta = data['site'].get('homeSeo', {})
     if not isinstance(home_meta, dict) or any(
         not isinstance(entry, dict) or any(not isinstance(entry.get(k, ''), str)
@@ -54,6 +57,8 @@ def validate(data):
         if value:
             url=urlparse(value)
             if url.scheme!='https' or not url.hostname or url.username or url.password or re.search(r'\s',value): raise ValueError(key+' 请填写有效 HTTPS 链接')
+    if data['site'].get('facebook') and not seo.facebook_profile(data['site']):
+        raise ValueError('请填写 https://www.facebook.com/ 开头的企业主页链接')
     if 'whatsappLabel' in data['site']: translation(data['site']['whatsappLabel'])
     wa=data['site'].get('whatsapp','')
     if not isinstance(wa,str): raise ValueError('WhatsApp 号码无效')
@@ -149,6 +154,7 @@ class Handler(SimpleHTTPRequestHandler):
                 image_paths.update(p.get('image','') for p in published['products'])
                 image_paths.update(c.get('image','') for c in published['categories'])
                 image_paths.update(item.get('image','') for section in published['sections'] if section['visible'] for item in section['items'])
+                image_paths.update(seo.share_image(src) for src in tuple(image_paths) if src)
                 variants=published.get('imageVariants',{})
                 for source in tuple(image_paths):
                     image_paths.update(variants.get(source,{}).values())
@@ -159,7 +165,11 @@ class Handler(SimpleHTTPRequestHandler):
                     for p in (ROOT/folder).rglob('*'):
                         if p.is_file() and p.name!='admin.js' and p.relative_to(ROOT).as_posix() not in generated: z.write(p,p.relative_to(ROOT))
                 for name in generated: z.write(ROOT/name,name)
-                z.write(ROOT/'_headers','_headers')
+                if seo.meta_options(published['site'])[1] and published['site'].get('publicUrl'):
+                    headers=(ROOT/'_headers').read_text(encoding='utf-8')
+                    z.writestr('_headers',headers.replace("script-src 'self'", "script-src 'self' https://connect.facebook.net"))
+                else:
+                    z.write(ROOT/'_headers','_headers')
                 z.write(ROOT/'data/published.json','content-backup.json')
             self.send_response(200);self.send_header('Content-Type','application/zip');self.send_header('Content-Disposition','attachment; filename="wire-portal.zip"');self.end_headers();self.wfile.write(buffer.getvalue());return
         if path.startswith('/data/') or path.endswith(('.py','.cjs','.cmd')): return self.send_error(403)

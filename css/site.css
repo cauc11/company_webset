@@ -549,3 +549,23 @@ body:has(.selection-bar:not([hidden])){padding-bottom:80px}
  th,td{font-size:10pt;padding:6px}
  .print-contact{display:block}
 }
+
+/* Public Facebook Page, separate from the copy-only sales contacts. */
+.footer-links,.social-profiles,.facebook-link{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-links{gap:8px 22px}
+.footer-links a{margin:0}
+.social-profiles{margin-top:24px;gap:16px;color:var(--ink)}
+.social-profiles strong{font-size:16px}
+.facebook-link{display:inline-flex;min-height:44px;font-size:15px;font-weight:600;gap:8px}
+.social-profiles .facebook-link{border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:white}
+.social-profiles .facebook-link:hover{background:var(--mist)}
+.facebook-link:focus-visible{outline:3px solid #469af5;outline-offset:3px}
+.facebook-link:hover{text-decoration:underline}
+@media print{.social-profiles,.facebook-link{display:none}}
+
+.privacy-settings{font:inherit;color:inherit;background:none;padding:0;border:0;text-decoration:underline;cursor:pointer}
+.meta-consent{position:fixed;bottom:14px;left:4%;z-index:90;max-width:min(560px,92%);max-height:80vh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 6px 36px #082d342e}
+.meta-consent p{margin:0 0 12px;font-size:15px}
+.meta-consent a{color:var(--accent);text-decoration:underline}
+.meta-consent button{background:var(--mist);border:1px solid var(--accent);border-radius:6px;color:var(--accent);padding:10px 16px;font:inherit;cursor:pointer;margin:3px 10px 3px 0}
+@media print{.meta-consent,.privacy-settings{display:none}}

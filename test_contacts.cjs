@@ -9,14 +9,16 @@ function render(site,lang='zh'){
 for(const lang of ['zh','en','ru']){
  const html=render({whatsapp:'+86 138 0000 0000',linkedin:'https://www.linkedin.com/company/example/',telegram:'https://t.me/example',facebook:'https://www.facebook.com/example',instagram:'https://www.instagram.com/example/',youtube:'https://www.youtube.com/@example'},lang);
  const body=html.split('<main')[1].split('</main>')[0];
- assert.equal((body.match(/data-contact-copy/g)||[]).length,6);
- assert(!/<a |<form |mailto:|wa\.me\/|tel:/.test(body));
+ assert.equal((body.match(/data-contact-copy/g)||[]).length,5);
+ assert.equal((body.match(/<a /g)||[]).length,1);
+ assert(body.includes('href="https://www.facebook.com/example"'));
+ assert(!/<form |mailto:|wa\.me\/|tel:/.test(body));
  assert(body.includes('>+8613800000000</bdi>'));
  assert(body.includes('LinkedIn')&&body.includes('Telegram')&&body.includes('Instagram'));
 }
 assert(!render({}).includes('data-contact-copy'));
 assert(!render({linkedin:'javascript:alert(1)',telegram:'https://user:password@example.com',whatsapp:'bad'}).includes('data-contact-copy'));
-console.log('PASS: six display-only channels in three languages, hidden empty and unsafe values');
+console.log('PASS: Facebook Page and five copy-only channels in three languages, hidden empty and unsafe values');
 
 for(const [lang,name] of Object.entries({zh:'测试企业',en:'Example Company',ru:'Пример компании'})){
  const html=render({brand:{zh:'测试企业',en:'Example Company',ru:'Пример компании'}},lang);

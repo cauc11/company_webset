@@ -103,4 +103,35 @@ class SEOTests(unittest.TestCase):
         for bad in ['http://example.com','https://example.com/?x=1','https://u:p@example.com','https://example.com/#test']:
             with self.assertRaises(ValueError): seo.base_url({'publicUrl':bad})
 
+    def test_social_pages(self):
+        site=self.data["site"]
+        site["facebook"]="https://www.facebook.com/profile.php?id=123"
+        pages=seo.build(self.data,self.translations)
+        for lang in seo.LANGS:
+            home=pages[lang+"/index.html"]
+            entity=json.loads(home.split('application/ld+json">')[1].split("</script>")[0])
+            self.assertEqual(entity["sameAs"],[site["facebook"]])
+            contact=pages[lang+"/contact.html"]
+            self.assertEqual(contact.count('href="'+site["facebook"]+'"'),2)
+            self.assertNotIn("meta-consent.js",home)
+            for product in self.data["products"]:
+                detail=pages[lang+"/"+seo.filename("product",product["id"])]
+                jpg=seo.share_image(product["image"])
+                self.assertIn('property="og:image" content="'+site["publicUrl"]+'/'+jpg+'"',detail)
+        for bad in ("","javascript:alert(1)","https://facebook.com.example.org/bad","https://facebook.com@evil.com/"):
+            self.assertFalse(seo.facebook_link({"facebook":bad}))
+
+    def test_meta_settings(self):
+        site=self.data["site"]
+        site.update(metaDomainVerification="demoToken123",metaPixelId="123456789")
+        pages=seo.build(self.data,self.translations)
+        self.assertIn('facebook-domain-verification" content="demoToken123"',pages["index.html"])
+        self.assertNotIn("meta-consent.js",pages["zh/index.html"])
+        site.update(privacyUrl="https://example.org/privacy")
+        pages=seo.build(self.data,self.translations)
+        self.assertIn("meta-consent.js",pages["en/index.html"])
+        self.assertNotIn("meta-consent.js",pages["index.html"])
+        for bad in ({"metaDomainVerification":"<script>"},{"metaPixelId":"abc"},{"privacyUrl":"http://example.com"}):
+            with self.assertRaises(ValueError): seo.meta_options(bad)
+
 if __name__=='__main__': unittest.main()

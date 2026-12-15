@@ -63,7 +63,7 @@ class BuyerTests(unittest.TestCase):
             contact=files[f'{lang}/contact.html']
             self.assertIn('class="contact-directory"', contact)
             self.assertNotIn('js/buyer.js',contact)
-            self.assertNotRegex(contact.split('<main')[1].split('</main>')[0],r'<(?:form|input|textarea|select|a)\b')
+            self.assertNotRegex(contact.split('<main')[1].split('class="social-profiles"')[0].split('</main>')[0],r'<(?:form|input|textarea|select|a)\b')
             for item in index:
                 html=files[lang+'/'+item['url']]
                 self.assertIn('data-pdf',html)
@@ -76,7 +76,7 @@ class BuyerTests(unittest.TestCase):
 
     def test_contact_values_do_not_navigate(self):
         site=self.data['site']
-        site.update(phones=['+86 139 0000 0011', '+86 155 0000 0022'], emails=['test@example.org','export@example.org'],
+        site.update(facebook='',phones=['+86 139 0000 0011', '+86 155 0000 0022'], emails=['test@example.org','export@example.org'],
                     whatsapp='+8615500000022',telegram='https://t.me/example',
                     linkedin='https://linkedin.com/company/example')
         files=seo.build(self.data,self.translations)
