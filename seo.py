@@ -332,8 +332,8 @@ def build(data, translations):
               <a class="trade-link" href="{inquiry_url(intent="trade")}">{u("批量采购与经销合作","Wholesale & distribution","Оптовые закупки и сотрудничество")}{arrow}</a></div>
               </div></section></main>'''
         elif kind in ('catalog','categories'):
-            title=t(categories[key]['title']) if kind=='categories' else w[1]
-            description=t(categories[key]['description']) if kind=='categories' else u('按产品、用途或编号查找。可对比规格，合并询价。','Find a product by name, application or code. Compare specifications or request one quote for several items.','Поиск по названию, применению или коду. Сравните параметры и запросите цены сразу на несколько позиций.')
+            title=t(categories[key]['title']) if kind=='categories' else u('镀锌丝、工业滤芯与金属丝网','Galvanized Wire, Filters & Wire Mesh','Оцинкованная проволока, фильтры и сетки')
+            description=t(categories[key]['description']) if kind=='categories' else u('查找热镀锌丝、轴装细丝、不锈钢过滤网和按图定制的网件。按用途或编号搜索，对比规格后可合并询价。','Browse galvanized wire in coils or on spools, stainless steel filter elements and custom mesh parts. Search by use or code, compare sizes and request a combined quote.','Проволока в бухтах и на катушках, фильтроэлементы из нержавеющей стали и изделия из сетки по чертежу. Найдите товар по назначению или коду, сравните размеры и запросите цены.')
             filters=''.join(f'<a class="tag {"selected" if cid==key else ""}" href="{href("categories",cid) if cid else href("catalog")}">{esc(label)}</a>' for cid,label in [(None,w[7])]+[(cid,t(c['title'])) for cid,c in categories.items()])
             group=sections.get('wire-applications' if key=='galvanized_wire' else 'filtration-applications' if key=='industrial_filtration' else '')
             facets=''

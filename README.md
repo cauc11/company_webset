@@ -57,10 +57,10 @@ python server.py
 
 | 分类 | 款数 | 客户选型示例 |
 | --- | ---: | --- |
-| [镀锌丝系列](https://oukemetalworks.com/zh/category-galvanized-wire-3442b66a66.html) | 12 | 按用途、丝径、镀层和交付形式选择 |
+| [镀锌丝与绑扎丝](https://oukemetalworks.com/zh/category-galvanized-wire-3442b66a66.html) | 12 | 按用途、丝径、镀层和交付形式选择 |
 | [工业过滤与筛分](https://oukemetalworks.com/zh/category-industrial-filtration-13f6068792.html) | 9 | 按过滤介质、精度、安装尺寸及工况选型 |
 | [异形网件与深加工](https://oukemetalworks.com/zh/category-custom-fabrication-6403b2d716.html) | 6 | 提供图纸、样品或带尺寸的照片 |
-| [金属网材与围栏](https://oukemetalworks.com/zh/category-metal-mesh-1268778f28.html) | 6 | 核对网孔、丝径或板厚、幅宽及数量 |
+| [金属丝网与围栏](https://oukemetalworks.com/zh/category-metal-mesh-1268778f28.html) | 6 | 核对网孔、丝径或板厚、幅宽及数量 |
 
 客户点击「加入询价」后，可对比规格并复制询价清单。**网站不会自动发出询价。** 客户需将清单粘贴到自己的邮件或聊天应用并发送，销售人员通过相应渠道回复。
 
