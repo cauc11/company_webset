@@ -4639,6 +4639,973 @@
       ]
     }
   ],
+  "guides": [
+    {
+      "slug": "galvanized-wire-types",
+      "visible": true,
+      "title": {
+        "zh": "热镀锌丝和电镀锌丝，采购时怎么选？",
+        "en": "How to choose between hot-dip and electro-galvanized wire",
+        "ru": "Горячее или гальваническое цинкование проволоки?"
+      },
+      "description": {
+        "zh": "同样是 2.0 mm 镀锌丝，做露天围栏和室内五金件，验收重点不同。先看环境和加工方式，再比较每吨报价。",
+        "en": "A fence maker and a clip manufacturer both need 2.0 mm galvanized wire. One is concerned about rain. The other needs the finish to survive two bends. What should each buyer ask for?",
+        "ru": "В двух предложениях указана оцинкованная проволока 2,0 мм. Для забора под дождём и для скобы с двумя изгибами в помещении важны разные условия приёмки."
+      },
+      "image": "images/generated/web/GW-001-v3-1448.webp",
+      "productIds": [
+        "GW-001",
+        "GW-002",
+        "GW-003"
+      ],
+      "blocks": [
+        {
+          "heading": {
+            "zh": "一张照片分不出上锌量",
+            "en": "What a bright finish can hide",
+            "ru": "Что нельзя определить по блеску"
+          },
+          "text": {
+            "zh": "热镀锌时，钢丝通过熔融锌浴。电镀锌则在电解液中用电流把锌沉积到钢丝上。两种工艺都能让表面看起来整洁。照片可以帮助确认外观，却无法说明每平方米有多少锌。\n\n如果项目规定了工艺和最低上锌量，报价时两项都要写。只收到“热镀锌”三个字时，先请供应商补上对应丝径的镀层要求。",
+            "en": "Hot-dip wire passes through molten zinc. Electro-galvanizing deposits zinc from a solution using an electric current. Both routes can produce a clean-looking coil. A photograph can document the finish you like, but it cannot tell you how much zinc is on the wire.\n\nIf a fence specification names both a process and a minimum coating mass, put both on the enquiry. A reply that says only “hot-dip” leaves the second requirement open.",
+            "ru": "При горячем цинковании проволока проходит через расплав цинка. При гальваническом цинк осаждается из раствора под действием тока. По фотографии можно согласовать внешний вид, но нельзя определить массу цинка на квадратный метр.\n\nЕсли в проекте ограждения заданы способ нанесения и минимальная масса покрытия, внесите оба требования в запрос. Одного указания на горячее цинкование недостаточно."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "按实际用途对照",
+            "en": "Start with the job the wire has to do",
+            "ru": "Выберите условия, близкие к вашим"
+          },
+          "text": {
+            "zh": "做户外围栏，可先按项目规定的最低上锌量询热镀锌丝，确认切口和连接处如何防护。做室内五金件，若图纸允许电镀锌，可先取样，按实际弯曲半径试做。若装配后还要焊接或喷涂，询价时就说明后续工序。",
+            "en": "For an outdoor fence, start with a hot-dip option that meets the project’s coating requirement. Check how cut ends and joints will be protected. For the indoor clip, if the drawing allows electro-galvanizing, try a sample at the actual bend radius. Tell the supplier about any welding or painting that follows.",
+            "ru": "Для уличного ограждения сначала запросите проволоку горячего цинкования с указанной в проекте массой покрытия. Уточните, как защитить срезы и стыки. Для скобы в помещении, если чертёж допускает гальваническое цинкование, испытайте образец с рабочим радиусом гибки. Сообщите поставщику о последующей сварке или окраске."
+          },
+          "image": "",
+          "diagram": "",
+          "table": [
+            [
+              {
+                "zh": "用途",
+                "en": "Use",
+                "ru": "Задача"
+              },
+              {
+                "zh": "先比较",
+                "en": "First comparison",
+                "ru": "Что сравнить"
+              },
+              {
+                "zh": "请供应商确认",
+                "en": "Evidence to request",
+                "ru": "Что запросить"
+              }
+            ],
+            [
+              {
+                "zh": "户外围栏",
+                "en": "Outdoor fence",
+                "ru": "Забор на улице"
+              },
+              {
+                "zh": "热镀锌及高锌层方案",
+                "en": "Hot-dip and heavier coating options",
+                "ru": "Горячее цинкование и усиленное покрытие"
+              },
+              {
+                "zh": "各丝径的最低上锌量和检测方法",
+                "en": "Minimum g/m² for each diameter and the test method",
+                "ru": "Минимум в г/м² по каждому диаметру и метод проверки"
+              }
+            ],
+            [
+              {
+                "zh": "室内成形件",
+                "en": "Indoor clip",
+                "ru": "Скоба для помещения"
+              },
+              {
+                "zh": "电镀锌样品与现用样品",
+                "en": "Electro-galvanized sample and current wire",
+                "ru": "Образец с гальваническим покрытием и текущую проволоку"
+              },
+              {
+                "zh": "按相同弯曲半径加工后的表面",
+                "en": "Finish after forming to the same bend radius",
+                "ru": "Вид после гибки с одинаковым радиусом"
+              }
+            ],
+            [
+              {
+                "zh": "连续编网",
+                "en": "Mesh weaving",
+                "ru": "Плетение сетки"
+              },
+              {
+                "zh": "满足镀层要求的两种样线",
+                "en": "Two samples meeting the coating requirement",
+                "ru": "Два образца с нужным покрытием"
+              },
+              {
+                "zh": "成品丝径公差、软硬度及放线表现",
+                "en": "Finished diameter tolerance, temper and payoff behaviour",
+                "ru": "Допуск готового диаметра, жёсткость и размотку"
+              }
+            ]
+          ]
+        },
+        {
+          "heading": {
+            "zh": "两个报价差在哪？",
+            "en": "A price difference worth investigating",
+            "ru": "Как сопоставить две цены"
+          },
+          "text": {
+            "zh": "举个比价例子。A 只写“2.0 mm，热镀锌，25 kg/盘”。B 列出了最低上锌量、检测方法和每盘净重。要让两份报价可比，先请 A 补齐缺项，再确认双方的 2.0 mm 是否都指镀后成品直径。\n\n如果产品还要折弯，保留一件合格成品作为对照。按同样的工序试做，记录在哪个弯角出现擦伤或镀层变化。",
+            "en": "Consider two offers. A says “2.0 mm, hot-dip, 25 kg coils.” B also specifies a minimum zinc mass, a test method and net coil weight. Ask A to fill those gaps and check that both diameters refer to the finished, coated wire. Only then compare the prices per net tonne on the same delivery terms.\n\nIf you bend the wire, keep an accepted finished part beside the trial piece. Use the same tooling and note where any scuffing or change in the coating appears.",
+            "ru": "Пример сравнения. Вариант А указывает 2,0 мм, горячее цинкование и бухты по 25 кг. Вариант Б также содержит минимум цинка, метод испытания и массу нетто. Уточните эти позиции у поставщика А. Проверьте, что оба диаметра указаны после цинкования, и сравните цены за тонну нетто при одинаковых условиях поставки.\n\nДля проверки гибки сравните образец с принятой деталью после обработки на той же оснастке. Отметьте участки с потёртостями или изменением покрытия."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "发给欧刻的第一份资料",
+            "en": "What to send our wire workshop",
+            "ru": "С чего начать запрос в OUKE METAL"
+          },
+          "text": {
+            "zh": "欧刻自有工厂生产热镀锌丝和电镀锌丝。若旧标签只剩一部分，先发照片和用途，标注哪些条件必须沿用、哪些可以协商。若要求批次检测记录，询价时列明要看哪些项目，订货前确认能提供的资料。",
+            "en": "OUKE METAL makes both types of galvanized wire in its own workshop. If your old label is partly unreadable, send the photo with the application. Mark the requirements you must keep and those you can change. For lot-specific test results, tell us which measurements you need so we can confirm the available documentation before you order.",
+            "ru": "На собственном заводе OUKE METAL выпускают проволоку обоих типов. Если этикетка сохранилась частично, пришлите её фото и опишите применение. Отметьте обязательные требования и допустимые изменения. Если нужны данные испытаний по партии, перечислите показатели заранее, чтобы согласовать документы до заказа."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        }
+      ],
+      "enquiry": {
+        "zh": "我们采购户外围栏用镀锌丝，镀后直径 2.0 mm，每盘净重 25 kg。请按附件核对镀层要求，分别列明工艺、最低上锌量、试验方法和可提供的批次资料。数量 ____，目的港 ____。",
+        "en": "Please quote galvanized wire for outdoor fencing, 2.0 mm finished diameter, 25 kg net per coil. Check the attached coating requirement and list the process, minimum zinc mass, test method and available lot records. Quantity ____. Destination port ____.",
+        "ru": "Просим рассчитать проволоку для наружного ограждения. Диаметр после цинкования 2,0 мм, масса нетто 25 кг на бухту. Сверьте покрытие с приложением. Укажите способ цинкования, минимальную массу цинка, метод проверки и доступные документы на партию. Объём ____. Порт ____."
+      },
+      "sources": [
+        {
+          "url": "https://www.usitc.gov/publications/701_731/pub4323.pdf#page=57",
+          "label": {
+            "zh": "美国国际贸易委员会 · 镀锌钢丝制造工艺，PDF",
+            "en": "USITC · Galvanized steel wire production, PDF",
+            "ru": "USITC · Производство оцинкованной проволоки, PDF"
+          }
+        },
+        {
+          "url": "https://www.iso.org/standard/74866.html",
+          "label": {
+            "zh": "ISO 7989-2 · 钢丝镀锌层和锌合金镀层",
+            "en": "ISO 7989-2 · Zinc and zinc-alloy coatings on steel wire",
+            "ru": "ISO 7989-2 · Цинковые покрытия и покрытия из сплавов цинка на проволоке"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wire-diameter-and-zinc-coating",
+      "visible": true,
+      "title": {
+        "zh": "镀锌丝线径、公差和上锌量怎么写进采购单？",
+        "en": "How to specify wire diameter and zinc coating mass",
+        "ru": "Как указать диаметр проволоки, допуск и массу цинка"
+      },
+      "description": {
+        "zh": "“2 毫米、厚锌层”还缺几个关键数字。用一行采购示例区分成品丝径、允许偏差、镀层质量和钢丝强度。",
+        "en": "“2 mm wire, heavy zinc” leaves a mesh mill guessing. Specify the finished diameter, its tolerance and the minimum zinc coating mass so two suppliers can quote the same wire.",
+        "ru": "Для заявки «проволока 2 мм, усиленное покрытие» нужно уточнить диаметр после цинкования, допуск и минимальную массу цинка."
+      },
+      "image": "images/generated/web/GW-003-v3-1448.webp",
+      "productIds": [
+        "GW-003",
+        "GW-004",
+        "GW-012"
+      ],
+      "blocks": [
+        {
+          "heading": {
+            "zh": "2.00 mm 量的是哪一层？",
+            "en": "Where is the 2.00 mm measured?",
+            "ru": "На каком этапе измеряют 2,00 мм?"
+          },
+          "text": {
+            "zh": "穿导丝孔或送入编网机时，设备接触的是含镀层的成品。若图纸标的是钢芯直径，应把钢芯和成品要求分列。向供应商说明单位与测量位置，避免把线规号直接当毫米使用。\n\n举例，图纸要求成品 2.00 ± 0.03 mm，允许区间就是 1.97–2.03 mm。这个公差只用于演示计算。实际订单应以图纸或双方确认的要求为准。",
+            "en": "A wire guide sees the finished outside diameter, including the coating. A drawing for a steel core may refer to an earlier manufacturing stage. Label the measurement point on the drawing. If a customer specifies gauge, include the gauge system and its agreed metric equivalent.\n\nFor a worked example, a drawing calling for 2.00 ± 0.03 mm after coating gives an interval of 1.97 to 2.03 mm. Use the tolerance on your approved drawing for acceptance. The numbers here illustrate the calculation.",
+            "ru": "Через направляющую проходит готовая проволока с покрытием. На чертеже может быть указан диаметр стальной основы до нанесения цинка. Разнесите эти размеры по разным строкам. Если размер задан калибром, укажите систему калибров и согласованное значение в миллиметрах.\n\nПример расчёта. При размере 2,00 ± 0,03 мм после цинкования допустимый интервал составит от 1,97 до 2,03 мм. Это учебный пример. Для приёмки используйте согласованный чертёж."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "四个指标分开写",
+            "en": "Four fields that prevent a quote mismatch",
+            "ru": "Четыре поля для сопоставимых предложений"
+          },
+          "text": {
+            "zh": "锌层质量按单位表面积用 g/m² 表示。不能从成品直径反推出镀层质量，也不能把镀层等级当成抗拉强度等级。",
+            "en": "Coating mass in g/m² describes how much zinc covers a unit of wire surface. Two wires can share an outside diameter and have different zinc masses. Ask for a separate value or a defined coating class for every size.",
+            "ru": "Масса покрытия в г/м² показывает количество цинка на единицу площади поверхности. При одинаковом наружном диаметре масса цинка может различаться. Укажите значение или класс покрытия для каждого диаметра отдельно."
+          },
+          "image": "",
+          "diagram": "",
+          "table": [
+            [
+              {
+                "zh": "采购字段",
+                "en": "Field",
+                "ru": "Параметр"
+              },
+              {
+                "zh": "写法示例或单位",
+                "en": "Entry or unit",
+                "ru": "Запись или единицы"
+              },
+              {
+                "zh": "要消除的歧义",
+                "en": "What to clarify",
+                "ru": "Что уточнить"
+              }
+            ],
+            [
+              {
+                "zh": "成品直径",
+                "en": "Diameter",
+                "ru": "Диаметр"
+              },
+              {
+                "zh": "mm，含公差",
+                "en": "mm with tolerance",
+                "ru": "мм с допуском"
+              },
+              {
+                "zh": "镀前还是镀后",
+                "en": "Before or after coating",
+                "ru": "До или после покрытия"
+              }
+            ],
+            [
+              {
+                "zh": "上锌量",
+                "en": "Zinc mass",
+                "ru": "Масса цинка"
+              },
+              {
+                "zh": "最低值 g/m² 或指定等级",
+                "en": "Minimum g/m² or specified class",
+                "ru": "Минимум г/м² или класс"
+              },
+              {
+                "zh": "标准版本与检验方法",
+                "en": "Standard, edition and test method",
+                "ru": "Стандарт, редакция и метод"
+              }
+            ],
+            [
+              {
+                "zh": "力学性能",
+                "en": "Mechanical properties",
+                "ru": "Механика"
+              },
+              {
+                "zh": "抗拉强度 MPa、伸长率 %",
+                "en": "Tensile strength in MPa, elongation in %",
+                "ru": "Прочность при растяжении в МПа, удлинение в %"
+              },
+              {
+                "zh": "绑扎、弯折还是编网",
+                "en": "Tying, bending or weaving",
+                "ru": "Вязка, гибка или плетение"
+              }
+            ],
+            [
+              {
+                "zh": "单位包装",
+                "en": "Pack weight",
+                "ru": "Упаковка"
+              },
+              {
+                "zh": "kg/盘或 kg/轴",
+                "en": "kg per coil or spool",
+                "ru": "кг на бухту или катушку"
+              },
+              {
+                "zh": "是否扣除包装和线轴",
+                "en": "Net wire mass and tare",
+                "ru": "Масса нетто и тара"
+              }
+            ]
+          ]
+        },
+        {
+          "heading": {
+            "zh": "公差合格，为什么还要试机？",
+            "en": "The diameter fits. Will the wire feed?",
+            "ru": "Диаметр подходит. Как проверить подачу?"
+          },
+          "text": {
+            "zh": "手工拧扎看柔韧性，制网看送丝和成形。即使直径相同，软硬状态、盘型和放线方向也会影响试用判断。可记录现用丝的标签和放线架尺寸，用同一台设备、同一工序对比试样。\n\n欧刻的高锌层镀锌丝 GW-003 参考范围为 1.60–4.00 mm。细丝订单请单列，逐一确认能否满足锌层和加工要求。",
+            "en": "A hand tie and a woven panel put different demands on the same diameter. Match the temper, coil geometry and payoff direction to the process. Keep the current coil label and record how the trial wire feeds on the same machine with the same setup.\n\nOur GW-003 heavy-coating range lists 1.60–4.00 mm for selection. If your order also includes finer wire, give it a separate line. We can check its coating and forming requirements independently.",
+            "ru": "Для ручной вязки важна гибкость, а при плетении — стабильная подача. Учтите жёсткость, размеры бухты и направление размотки. Сохраните этикетку и сравните образец с текущей проволокой на одном станке при одинаковой настройке.\n\nОриентировочный диапазон GW-003 с усиленным покрытием составляет 1,60–4,00 мм. Более тонкую проволоку укажите отдельной строкой для проверки покрытия и условий гибки."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "如何核对供方回复",
+            "en": "Make the supplier’s reply easy to audit",
+            "ru": "Как проверить ответ поставщика"
+          },
+          "text": {
+            "zh": "假设采购单要求每个试样的上锌量都不低于 80 g/m²，三个结果分别是 75、80、85 g/m²。平均值正好是 80，但第一件仍未达到单件要求。这里的数字仅为算例。是否复验、整批如何判定，要看双方约定的验收规则。\n\n收到报价后，逐行标出“已确认”和“需补充”。若供方只给出锌层平均值，而合同要求最低值，请先确认判定规则、抽样方式和批次标识，再决定是否接受。",
+            "en": "Suppose the purchase order requires at least 80 g/m² on each test piece. Three results of 75, 80 and 85 g/m² average exactly 80. The first piece still falls short. These figures are illustrative. Use the agreed sampling and retest rules to decide how to handle the lot.\n\nMark each line as confirmed or open. If the offer states an average coating mass where your contract sets a minimum, ask how the lot will be sampled and judged. Agree on the lot identifier that will link a coil label to any inspection record.",
+            "ru": "Допустим, по заказу на каждом образце должно быть не менее 80 г/м². Результаты 75, 80 и 85 г/м² дают среднее 80 г/м², но первый образец не соответствует условию. Значения условные. Решение по партии принимают по согласованным правилам отбора образцов и повторных испытаний.\n\nОтметьте согласованные и открытые позиции. Если вместо требуемого минимума поставщик указал среднее значение, согласуйте правила отбора образцов и оценки партии. Уточните, какой номер связывает этикетку бухты с результатами контроля."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        }
+      ],
+      "enquiry": {
+        "zh": "请按每种丝径分别报价。用途 ____，镀后丝径及公差 ____ mm，最低上锌量 ____ g/m² 或标准及等级 ____，抗拉强度 ____ MPa，每盘净重 ____ kg。请列出可核对的试验方法和批号。",
+        "en": "Please quote each wire size separately. Use ____ · coated diameter and tolerance ____ mm · minimum zinc mass ____ g/m² or standard and class ____ · tensile strength ____ MPa · net mass ____ kg per coil. Please identify the test method and lot marking.",
+        "ru": "Просим дать цены по каждому диаметру. Назначение ____ · диаметр с покрытием и допуск ____ мм · минимум цинка ____ г/м² либо стандарт и класс ____ · прочность при растяжении ____ МПа · нетто ____ кг на бухту. Укажите метод испытаний и маркировку партии."
+      },
+      "sources": [
+        {
+          "url": "https://www.iso.org/standard/74866.html",
+          "label": {
+            "zh": "ISO 7989-2 · 钢丝镀层单位面积质量与检测范围",
+            "en": "ISO 7989-2 · Scope of coating mass and testing requirements",
+            "ru": "ISO 7989-2 · Масса покрытия и испытания"
+          }
+        },
+        {
+          "url": "https://store.astm.org/a0641_a0641m-19r25.html",
+          "label": {
+            "zh": "ASTM A641/A641M · 盘装镀锌碳钢丝适用范围",
+            "en": "ASTM A641/A641M · Scope for zinc-coated carbon steel wire in coils",
+            "ru": "ASTM A641/A641M · Область применения для проволоки в бухтах"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wire-spool-dimensions",
+      "visible": true,
+      "title": {
+        "zh": "轴装镀锌丝怎么量线轴？五个尺寸和一个方向",
+        "en": "Will a 5 kg wire spool fit? Five dimensions to check",
+        "ru": "Подойдёт ли катушка на 5 кг? Пять размеров для проверки"
+      },
+      "description": {
+        "zh": "两只线轴都装 5 kg 细丝，仍可能装不上同一台机器。以 0.38 mm 镀锌丝为例，照图量轴孔、挡边、筒芯和两个宽度。",
+        "en": "Two spools hold the same 5 kg of wire. One slides onto your shaft. The other catches on the guard. A photo of the empty spool with five dimensions can flag that risk before an order.",
+        "ru": "Две катушки вмещают по 5 кг проволоки. Одна встаёт на вал, другая задевает кожух. Чтобы заранее проверить посадку, снимите пять размеров пустой катушки."
+      },
+      "image": "images/generated/web/GW-008-v2-1448.webp",
+      "productIds": [
+        "GW-008",
+        "GW-007",
+        "GW-012"
+      ],
+      "blocks": [
+        {
+          "heading": {
+            "zh": "从现用空轴开始",
+            "en": "Start with an empty spool that fits",
+            "ru": "Возьмите подходящую пустую катушку"
+          },
+          "text": {
+            "zh": "找一只已经从设备上取下、使用正常的空轴，先拍端面，再拍侧面。量具和被测边缘放在同一平面。用毫米把读数标在图上，机台型号和旧标签另拍一张。\n\n先量 A、B、D，判断能否装入。再量 C 和 E，说明绕线空间。若有定位销孔、键槽或异形轴孔，另外标出尺寸与位置。",
+            "en": "Use a spare, empty spool that has already been removed from the machine. Take an end view and a side view. Keep the ruler in the plane of the edge you are measuring and write the values in millimetres on the photos. Include the old label and machine model.\n\nMeasure A, B and D first to check the mounting envelope. C and E describe the space for winding. If the spool has a drive hole, keyway or shaped bore, add a close-up with dimensions and its position.",
+            "ru": "Возьмите пустую катушку, уже снятую со станка. Сфотографируйте её с торца и сбоку. Держите линейку в плоскости измеряемой кромки и подпишите размеры в миллиметрах. Приложите старую этикетку и укажите модель станка.\n\nСначала измерьте A, B и D для проверки посадки. Размеры C и E определяют пространство для намотки. Отдельно покажите размеры и положение шпоночного паза, приводного отверстия или фигурной посадки."
+          },
+          "image": "",
+          "diagram": "spool",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "最容易量错的是两个宽度",
+            "en": "Why the two widths matter",
+            "ru": "Почему нужны две ширины"
+          },
+          "text": {
+            "zh": "如果只写“宽 100 mm”，工厂无法判断这是挡边外侧的总宽，还是两片挡边之间的净宽。请对照下表分别标注。\n\n读线轴目录时先找尺寸顺序。例如，Sonoco 的标准线轴表按挡边直径、绕线净宽、筒芯直径列数，对应上图的 B、C、E。只拿到这三个数字，还要补问轴孔 A 和总宽 D，才能核对放线架。不同厂家的字母标记可能不同。",
+            "en": "“100 mm wide” could describe the space between the flanges or the full width across them. A winding machine needs the first number. A mounting bracket may depend on the second. Label both.\n\nHere is how to read a supplier’s catalogue. Sonoco lists standard wire spools by flange diameter, traverse and barrel diameter. On our sketch that is B × C × E. A three-number listing still leaves two questions for your machine operator. What is the bore (A)? How much room is there between the supports for the overall width (D)?",
+            "ru": "Запись «ширина 100 мм» может означать расстояние между щеками или габаритную ширину. Для намотки нужен первый размер, а для установки между опорами важен второй.\n\nПроверьте порядок размеров в каталоге. Например, Sonoco для стандартных катушек указывает диаметр щеки, ширину намотки и диаметр барабана. На нашей схеме это B × C × E. Для проверки на станке остаётся уточнить диаметр отверстия A и полную ширину D. Обозначения у разных производителей могут отличаться."
+          },
+          "image": "",
+          "diagram": "",
+          "table": [
+            [
+              {
+                "zh": "代号",
+                "en": "Mark",
+                "ru": "Код"
+              },
+              {
+                "zh": "量哪里",
+                "en": "Measure",
+                "ru": "Где измерить"
+              },
+              {
+                "zh": "核对什么",
+                "en": "Check against",
+                "ru": "С чем сверить"
+              }
+            ],
+            [
+              {
+                "zh": "A",
+                "en": "A",
+                "ru": "A"
+              },
+              {
+                "zh": "轴孔内径",
+                "en": "Inside diameter of the bore",
+                "ru": "Диаметр посадочного отверстия"
+              },
+              {
+                "zh": "设备轴或适配套",
+                "en": "Shaft or adaptor",
+                "ru": "Вал или переходная втулка"
+              }
+            ],
+            [
+              {
+                "zh": "B",
+                "en": "B",
+                "ru": "B"
+              },
+              {
+                "zh": "挡边最大外径",
+                "en": "Largest flange diameter",
+                "ru": "Наружный диаметр щеки"
+              },
+              {
+                "zh": "护罩和周边间隙",
+                "en": "Guard clearance",
+                "ru": "Зазор до кожуха"
+              }
+            ],
+            [
+              {
+                "zh": "C",
+                "en": "C",
+                "ru": "C"
+              },
+              {
+                "zh": "两挡边内侧距离",
+                "en": "Distance between inner faces",
+                "ru": "Между внутренними плоскостями щёк"
+              },
+              {
+                "zh": "可用绕线宽度",
+                "en": "Available winding width",
+                "ru": "Ширина намотки"
+              }
+            ],
+            [
+              {
+                "zh": "D",
+                "en": "D",
+                "ru": "D"
+              },
+              {
+                "zh": "线轴最外端总宽",
+                "en": "Full width across outermost faces",
+                "ru": "Полная ширина по крайним точкам"
+              },
+              {
+                "zh": "安装支架间距",
+                "en": "Space between supports",
+                "ru": "Расстояние между опорами"
+              }
+            ],
+            [
+              {
+                "zh": "E",
+                "en": "E",
+                "ru": "E"
+              },
+              {
+                "zh": "筒芯外径",
+                "en": "Outside diameter of the barrel",
+                "ru": "Наружный диаметр барабана"
+              },
+              {
+                "zh": "起绕直径",
+                "en": "Starting winding diameter",
+                "ru": "Начальный диаметр намотки"
+              }
+            ]
+          ]
+        },
+        {
+          "heading": {
+            "zh": "放线方向和满轴重量",
+            "en": "Draw an arrow and check the loaded weight",
+            "ru": "Отметьте направление и проверьте массу"
+          },
+          "text": {
+            "zh": "“顺时针”从另一端看就会变成“逆时针”。在照片上标出观察端，画一支箭头指出丝从哪里引出。若要求排线方式或最大绕线外径，请一并标出。\n\n5 kg 指线材净重。举例，空轴若重 0.6 kg，满轴就是 5.6 kg。设备的承重限制要按满轴重量核对，包装箱重量另算。",
+            "en": "“Clockwise” reverses when you look from the other end. On the end-view photo, mark the side facing the operator and draw an arrow where the wire leaves the spool. Note any limit on the wound diameter and any layer-winding requirement.\n\nIf the wire weighs 5 kg and the empty spool weighs 0.6 kg, the loaded spool weighs 5.6 kg. These are example values. Compare the loaded weight with the equipment limit and keep transport packaging separate.",
+            "ru": "Если смотреть с другого торца, направление «по часовой стрелке» меняется. Отметьте сторону оператора и нарисуйте на фото стрелку в месте схода проволоки. Укажите ограничения по наружному диаметру намотки и требования к укладке витков.\n\nНапример, при массе проволоки 5 кг и пустой катушки 0,6 кг общая масса составит 5,6 кг. Именно её сверяют с пределом нагрузки размотчика. Транспортную упаковку учитывают отдельно."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "把首轴试用写进采购条件",
+            "en": "What to verify on the first spool",
+            "ru": "Что проверить на первой катушке"
+          },
+          "text": {
+            "zh": "以 GW-008 为例，100 轴、每轴净重 5 kg，共 500 kg 线材。可先请欧刻按照片核对线轴，确认首轴试用条件。试用时记录安装、放线方向和换层处的走丝情况。批量采购时保留确认过的线轴图和包装标识。",
+            "en": "For 100 spools at 5 kg net, your order contains 500 kg of wire. Ask OUKE METAL to review the spool drawing for GW-008 and confirm whether a trial spool is available. Record fit, unwind direction and how the wire feeds at layer changes. Keep the accepted drawing revision and packing label with the repeat order.",
+            "ru": "В 100 катушках по 5 кг нетто будет 500 кг проволоки. Попросите OUKE METAL сверить чертёж для GW-008 и уточнить возможность пробной поставки. Зафиксируйте посадку, направление размотки и подачу при переходе между слоями. Сохраните согласованный чертёж и этикетку для повторного заказа."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        }
+      ],
+      "enquiry": {
+        "zh": "GW-008 轴装镀锌细丝询价。丝径 0.38 mm，5 kg 净重/轴，共 100 轴。A ____、B ____、C ____、D ____、E ____ mm。附件标明放线方向。镀层要求 ____，设备允许满轴重量 ____ kg。请确认线轴是否匹配及试轴条件。",
+        "en": "Please quote GW-008 galvanized wire, 0.38 mm, 5 kg net per spool, 100 spools. Dimensions in mm are A ____, B ____, C ____, D ____, E ____. The attached photo shows the payoff direction. Coating requirement ____. Maximum loaded weight ____ kg. Can you check fit and confirm trial spool availability?",
+        "ru": "Просим рассчитать GW-008, оцинкованная проволока 0,38 мм, 5 кг нетто на катушку, 100 катушек. Размеры в мм по схеме A ____, B ____, C ____, D ____, E ____. Направление схода на фото. Покрытие ____. Допустимая полная масса ____ кг. Просим проверить посадку и возможность пробной поставки."
+      },
+      "sources": [
+        {
+          "url": "https://www.sonoco.com/sites/default/files/technical-files/_Sonoco_Spools_and_Reels.pdf",
+          "label": {
+            "zh": "Sonoco · 线轴尺寸与术语示例，PDF",
+            "en": "Sonoco · Spool dimensions and terminology, PDF",
+            "ru": "Sonoco · Размеры и обозначения катушек, PDF"
+          }
+        },
+        {
+          "url": "https://www.iwmesh.com/technical-wire/",
+          "label": {
+            "zh": "IWM · 细丝线轴尺寸表",
+            "en": "IWM · Fine wire spool dimensions",
+            "ru": "IWM · Таблица размеров катушек для тонкой проволоки"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "buying-galvanized-wire-from-a-factory",
+      "visible": true,
+      "title": {
+        "zh": "从工厂采购镀锌丝，如何比价、验样和复购？",
+        "en": "Buying galvanized wire from a factory in four steps",
+        "ru": "Закупка оцинкованной проволоки от образца до повторного заказа"
+      },
+      "description": {
+        "zh": "同样十吨货，25 kg 小盘和 250 kg 大盘的换盘次数、搬运和包装成本都不同。用一份采购清单把这些差别写进报价。",
+        "en": "Ten tonnes can arrive as 400 coils or 40. That one choice changes how your crew unloads, stores and feeds the wire. Settle it before you compare the price per tonne.",
+        "ru": "Десять тонн могут прийти в 400 или в 40 бухтах. Условия разгрузки, хранения и подачи будут разными. Согласуйте упаковку до сравнения цен за тонну."
+      },
+      "image": "images/generated/web/GW-007-v3-1448.webp",
+      "productIds": [
+        "GW-007",
+        "GW-006",
+        "GW-008",
+        "GW-001"
+      ],
+      "blocks": [
+        {
+          "heading": {
+            "zh": "先算一遍车间怎么用",
+            "en": "Count the coils your team will handle",
+            "ru": "Посчитайте, сколько бухт нужно переместить"
+          },
+          "text": {
+            "zh": "举例，10,000 kg 线材按每盘净重 25 kg 分装是 400 盘，按 250 kg 分装是 40 盘。经销商可能希望按箱分货，编网厂可能更在意停机换盘的频率。大盘方案还要对照堆放空间、搬运设备和放线架承重。\n\n欧刻自有工厂生产镀锌丝。询价时说明是零售分装还是整盘上机，我们就能先核对盘重、内外径和包装形式。",
+            "en": "A 10,000 kg enquiry works out to 400 coils at 25 kg net or 40 at 250 kg. A distributor splitting orders between branches may prefer small packs. A mesh plant may value fewer changeovers. Check the larger coil against your storage space, handling equipment and payoff stand before asking for a bulk price.\n\nOUKE METAL produces galvanized wire in its own factory. Tell us whether you resell the pack or mount the coil on a line. We can then check the weight, inside and outside diameters and packing format together.",
+            "ru": "Пример расчёта для 10 000 кг проволоки. При 25 кг нетто получится 400 бухт, при 250 кг — 40. Дистрибьютору может быть удобнее мелкая фасовка. Заводу сетки важна частота смены бухт. Для крупных бухт проверьте место хранения, грузоподъёмность оборудования и размеры размотчика.\n\nOUKE METAL выпускает оцинкованную проволоку на своём заводе. Сообщите, как вы будете продавать или разматывать проволоку. Мы сверим массу, внутренний и наружный диаметры бухты и упаковку."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "把两份报价放到同一张表",
+            "en": "Give each supplier the same four lines",
+            "ru": "Разошлите одинаковую форму запроса"
+          },
+          "text": {
+            "zh": "如果报价里没说明计重方式、包装和交货地点，即使单价写得很精确，也难以算出到货成本。请供应商逐行注明偏差和未包含的项目。",
+            "en": "A low unit price is hard to evaluate if packaging, freight or the basis of weight is left open. Ask each supplier to mark exceptions and exclusions against the same four lines. Keep a copy of the reply with the sample.",
+            "ru": "Если не определены упаковка, доставка и порядок взвешивания, сравнивать цену сложно. Попросите поставщиков отметить отклонения и исключения по каждой строке. Ответ сохраните вместе с образцом."
+          },
+          "image": "",
+          "diagram": "",
+          "table": [
+            [
+              {
+                "zh": "项目",
+                "en": "Line",
+                "ru": "Пункт"
+              },
+              {
+                "zh": "询价时写清",
+                "en": "Your request",
+                "ru": "Что указать"
+              },
+              {
+                "zh": "报价时核实",
+                "en": "Check the reply",
+                "ru": "Что проверить"
+              }
+            ],
+            [
+              {
+                "zh": "线材",
+                "en": "Wire",
+                "ru": "Проволока"
+              },
+              {
+                "zh": "用途、成品丝径及公差、强度",
+                "en": "Use, finished diameter, tolerance and strength",
+                "ru": "Назначение, диаметр, допуск, прочность"
+              },
+              {
+                "zh": "采用的标准或图纸版本",
+                "en": "Drawing or standard revision",
+                "ru": "Редакция чертежа или стандарта"
+              }
+            ],
+            [
+              {
+                "zh": "镀层",
+                "en": "Coating",
+                "ru": "Покрытие"
+              },
+              {
+                "zh": "工艺、最低上锌量或等级",
+                "en": "Process, minimum mass or class",
+                "ru": "Способ, минимум цинка или класс"
+              },
+              {
+                "zh": "检测方法和批次记录",
+                "en": "Test method and lot records",
+                "ru": "Метод контроля и данные партии"
+              }
+            ],
+            [
+              {
+                "zh": "包装",
+                "en": "Packing",
+                "ru": "Упаковка"
+              },
+              {
+                "zh": "净重、盘型、托盘、唛头",
+                "en": "Net weight, coil size, pallet and markings",
+                "ru": "Нетто, габариты, поддон, маркировка"
+              },
+              {
+                "zh": "皮重和数量允许偏差",
+                "en": "Tare and quantity tolerance",
+                "ru": "Масса тары и допуск количества"
+              }
+            ],
+            [
+              {
+                "zh": "交付",
+                "en": "Delivery",
+                "ru": "Поставка"
+              },
+              {
+                "zh": "数量、币种、交货地点和日期",
+                "en": "Quantity, currency, named place and date",
+                "ru": "Объём, валюта, место и дата"
+              },
+              {
+                "zh": "运费、包装费及交期起算点",
+                "en": "Freight, packing charges and when lead time starts",
+                "ru": "Фрахт, расходы на тару и начало отсчёта срока"
+              }
+            ]
+          ]
+        },
+        {
+          "heading": {
+            "zh": "怎样让样品有参考价值",
+            "en": "Turn a sample into a reference you can reuse",
+            "ru": "Как сделать образец полезным для приёмки"
+          },
+          "text": {
+            "zh": "为什么要约定复购时如何核对同一规格？美国国际贸易委员会 2012 年的镀锌钢丝采购调查中，50 家答复该项的企业里有 48 家认为产品一致性非常重要。把这件事落到订单上，可以先向供应商要一张空白标签样稿，确认哪一栏能把盘号、规格和批次记录对应起来。\n\n样丝可以用来观察折弯和表面，但几米短样无法代表整盘放线。需要连续上机时，可询问按实际盘型试单的条件。记录样品编号、设备、加工工序和判断合格的标准。\n\n看厂时，可以要求查看与拟购产品对应的收线、打包和标签环节。提前约定是否能视频查看、是否能提供与订单批次相符的检验资料。",
+            "en": "Consistency matters most on the second order. In a 2012 U.S. International Trade Commission survey of galvanized wire buyers, 48 of 50 respondents rated product consistency very important. Turn that concern into a simple check. Request a blank coil label and ask which field connects the coil to the agreed specification and lot record.\n\nA short sample can show how the wire bends and how the surface looks after forming. It cannot show how a full coil pays off. If uninterrupted feeding matters, ask about a trial in the intended pack. Record the sample ID, machine setup and what counts as a pass.\n\nFor a workshop review, ask to see winding, packing and the label format for your product. Confirm video availability and which inspection records can be linked to your shipment.",
+            "ru": "В опросе покупателей оцинкованной проволоки, опубликованном Комиссией по международной торговле США в 2012 году, 48 из 50 ответивших на этот вопрос отметили особую важность стабильности характеристик. Как это проверить при повторной закупке? Запросите образец этикетки и уточните, какое поле связывает бухту со спецификацией и документами на партию.\n\nКороткий отрезок поможет проверить гибку и поверхность. Для оценки размотки целой бухты запросите пробную партию в нужной упаковке. Запишите номер образца, настройки станка и критерии приёмки.\n\nПри знакомстве с заводом попросите показать намотку, упаковку и этикетку вашего изделия. Заранее согласуйте видеопоказ и перечень документов, которые можно связать с партией."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "复购时避免只写“同上次”",
+            "en": "What to keep for a repeat order",
+            "ru": "Что сохранить для следующей закупки"
+          },
+          "text": {
+            "zh": "留存双方确认的规格单、样品编号、标签照片和允许替换的项目。下次发单时标出变化，例如只改每盘净重，其他要求按已确认版本执行。这样一来，即使采购员换人，双方仍然知道该对照什么。",
+            "en": "File the agreed specification, sample ID, a photo of the label and any permitted substitutions together. On the next order, highlight exactly what changed. “Same drawing revision, coil weight changed from 25 to 50 kg” is something a new buyer and the factory can both verify.",
+            "ru": "Сохраните согласованную спецификацию, номер образца, фотографию этикетки и перечень допустимых замен. При повторном заказе перечислите изменения. Например, редакция чертежа прежняя, масса бухты меняется с 25 до 50 кг. Тогда обе стороны смогут проверить условия."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        }
+      ],
+      "enquiry": {
+        "zh": "我们计划采购 ____ 吨镀锌丝，用于 ____。附件为规格和现用包装。请分别报价 ____ kg/盘与 ____ kg/盘，列出净重、包装费、交货地点、交期起算条件、试单方式和可提供的检验资料。",
+        "en": "We plan to buy ____ tonnes of galvanized wire for ____. Please compare ____ kg and ____ kg net coils against the attached specification. Show packing charges, delivery terms and destination, when lead time starts, trial options and available inspection records.",
+        "ru": "Планируем закупить ____ т оцинкованной проволоки для ____. Просим сравнить бухты по ____ и ____ кг нетто по приложенной спецификации. Укажите расходы на упаковку, место и условия поставки, начало отсчёта срока, условия пробного заказа и доступные документы контроля."
+      },
+      "sources": [
+        {
+          "url": "https://www.usitc.gov/publications/701_731/pub4323.pdf#page=69",
+          "label": {
+            "zh": "美国国际贸易委员会 · 2012 年镀锌钢丝采购调查，表 II-6，PDF",
+            "en": "USITC · Galvanized steel wire buyer survey, May 2012, Table II-6, PDF",
+            "ru": "USITC · Опрос покупателей оцинкованной проволоки, май 2012 г., таблица II-6, PDF"
+          }
+        },
+        {
+          "url": "https://store.astm.org/a0641_a0641m-19r25.html",
+          "label": {
+            "zh": "ASTM A641/A641M · 盘装镀锌碳钢丝规范范围",
+            "en": "ASTM A641/A641M · Scope of the specification for galvanized carbon steel wire in coils",
+            "ru": "ASTM A641/A641M · Требования к оцинкованной углеродистой проволоке в бухтах"
+          }
+        },
+        {
+          "url": "https://www.iso.org/standard/74866.html",
+          "label": {
+            "zh": "ISO 7989-2 · 钢丝锌及锌合金镀层要求",
+            "en": "ISO 7989-2 · Coatings on steel wire and wire products",
+            "ru": "ISO 7989-2 · Покрытия стальной проволоки и изделий из неё"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "stainless-steel-filter-selection",
+      "visible": true,
+      "title": {
+        "zh": "更换不锈钢工业滤芯，除了过滤精度还要核对什么？",
+        "en": "How to match a replacement stainless steel filter element",
+        "ru": "Как подобрать сменный фильтроэлемент из нержавеющей стали"
+      },
+      "description": {
+        "zh": "两支滤芯外径相同、标签都写 10 μm，仍可能无法互换。先核对接口与密封，再看截留效率、压差和工况。",
+        "en": "Two cartridges fit the same housing and both labels say 10 μm. Will they protect the process equally well? Start with the seal, then check how each rating was measured.",
+        "ru": "Два фильтроэлемента входят в один корпус, оба имеют маркировку 10 мкм. Чтобы оценить взаимозаменяемость, проверьте уплотнения и способ определения тонкости фильтрации."
+      },
+      "image": "images/generated/web/FT-005-v3-1448.webp",
+      "productIds": [
+        "FT-005",
+        "CF-004",
+        "FT-003",
+        "FT-004"
+      ],
+      "blocks": [
+        {
+          "heading": {
+            "zh": "先拍接口和密封，再量总长",
+            "en": "Start at the seal, then measure the body",
+            "ru": "Начните с уплотнения и присоединений"
+          },
+          "text": {
+            "zh": "优先使用设备图纸、备件清单或已拆下的洁净备件。拍下铭牌和两个端面，标出螺纹、法兰或插入式接口。记录密封所在位置、尺寸和材质。如果一端封闭，照片也要包括这一端。\n\n下图只表示基本尺寸。注明总长是否含接头。对有台阶或不同内径的端盖，分别标出定位面和密封面的尺寸。",
+            "en": "Use the equipment drawing, a parts list or a clean spare already removed from service. Photograph the nameplate and both ends, including a closed end. Identify the thread, flange or push-fit connection. Mark where the seal sits and record its dimensions and material if known.\n\nThe sketch covers the basic envelope. State whether the overall length includes the connector. If the end cap has a step, record the locating diameter and sealing diameter separately.",
+            "ru": "Возьмите чертёж, ведомость запчастей или чистый запасной элемент, уже снятый с оборудования. Сфотографируйте маркировку и оба торца, включая глухой. Укажите резьбу, фланец или вставное соединение. Отметьте посадку, размеры и материал уплотнения, если он известен.\n\nНа схеме показаны основные размеры. Уточните, входит ли в длину присоединительная часть. Для ступенчатой крышки отдельно укажите посадочный и уплотнительный диаметры."
+          },
+          "image": "",
+          "diagram": "filter",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "把“10 μm”变成可核对的要求",
+            "en": "Ask what the 10 μm rating means",
+            "ru": "Уточните, что означает маркировка 10 мкм"
+          },
+          "text": {
+            "zh": "滤网的几何孔径和滤芯在特定试验下的颗粒截留效率是两个指标。询价时同时写明目标粒径、要求的效率和测试方法。若只有标签照片，先把这些字段标成待确认。\n\n举例，按相同计数规则和等体积样液，在指定粒径及以上，上游计到 1,000 颗、下游 10 颗，示例截留率为 99%。若下游为 100 颗，就只有 90%。这些数字只说明计算方式，不代表任何在售滤芯的性能。",
+            "en": "A geometric mesh opening and a particle removal efficiency describe different properties. Ask for the particle size, removal efficiency at that size and test method. If you only have a label, flag the missing fields for review.\n\nConsider equal sample volumes and the same counting method. At or above the chosen particle size, 1,000 particles upstream and 10 downstream give 99% removal. With 100 downstream the figure falls to 90%. This example explains the arithmetic. It makes no performance claim for a particular cartridge.",
+            "ru": "Геометрический размер ячейки и эффективность задержания частиц описывают разные свойства. Запросите размер частиц, эффективность при этом размере и метод испытания. Если есть только этикетка, отметьте, что ещё нужно проверить.\n\nПример для равных объёмов пробы и одного метода подсчёта. При заданном размере частиц и крупнее до фильтра насчитали 1 000 частиц, после него 10. Эффективность составляет 99%. Если после фильтра 100 частиц, результат равен 90%. Эти цифры иллюстрируют расчёт и не характеризуют конкретный фильтроэлемент."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        },
+        {
+          "heading": {
+            "zh": "系统压力和滤芯压差分开填",
+            "en": "Separate line pressure from differential pressure",
+            "ru": "Разделите давление в системе и перепад на элементе"
+          },
+          "text": {
+            "zh": "系统压力描述管路的压力水平。压差 ΔP 是两个指定测压点之间的压力差。请标出测点位置，注明读数是否包含壳体和管件的损失。清洁、堵塞和反洗的条件应分别核实。\n\n例如，Pall 在 S 系列 PSS 滤芯资料里把正向和反向的耐压差条件分开列出。若设备有反洗，请让供应商按拟选型号分别确认两个方向的限制。参考资料中其他型号的数据不能直接用于替换件。",
+            "en": "Line pressure tells you the pressure in the system. Differential pressure, ΔP, is the difference between two pressure readings. Mark the measuring points so the supplier knows whether the reading includes losses in the housing or fittings. Report clean, loaded and reverse-flow conditions separately.\n\nFor an example of what to look for, the Pall S Series PSS data sheet distinguishes forward and reverse flow limits. If your unit backwashes, ask for both limits on the proposed replacement, with flow direction marked on the drawing. Ratings apply to the specific element described in each data sheet.",
+            "ru": "Давление в системе характеризует рабочую линию. Перепад ΔP равен разности давлений в двух точках. Покажите расположение точек замера, чтобы было понятно, входят ли потери в корпусе и арматуре. Отдельно укажите условия для чистого и загрязнённого элемента и обратного потока.\n\nНапример, в документации Pall на элементы PSS серии S отдельно указаны ограничения для прямого и обратного потока. При обратной промывке запросите оба предела для предлагаемой модели и обозначьте направления на чертеже. Значения для другого элемента переносить на замену нельзя."
+          },
+          "image": "",
+          "diagram": "",
+          "table": [
+            [
+              {
+                "zh": "工况",
+                "en": "Condition",
+                "ru": "Условие"
+              },
+              {
+                "zh": "提供什么",
+                "en": "Send",
+                "ru": "Что указать"
+              },
+              {
+                "zh": "便于核对",
+                "en": "Why it matters",
+                "ru": "Что проверяют"
+              }
+            ],
+            [
+              {
+                "zh": "工艺介质",
+                "en": "Process fluid",
+                "ru": "Среда"
+              },
+              {
+                "zh": "成分、浓度、温度及清洗液",
+                "en": "Composition, concentration, temperature and cleaning fluid",
+                "ru": "Состав, концентрация, температура и промывочная жидкость"
+              },
+              {
+                "zh": "滤材、端盖、密封的相容性",
+                "en": "Compatibility of media, end caps and seals",
+                "ru": "Совместимость материала, крышек и уплотнений"
+              }
+            ],
+            [
+              {
+                "zh": "正常流量",
+                "en": "Normal flow",
+                "ru": "Рабочий расход"
+              },
+              {
+                "zh": "流量、黏度及对应温度",
+                "en": "Flow rate, viscosity and temperature",
+                "ru": "Расход, вязкость и температура"
+              },
+              {
+                "zh": "指定流量下的初始压降",
+                "en": "Initial pressure drop at the stated flow",
+                "ru": "Начальный перепад при данном расходе"
+              }
+            ],
+            [
+              {
+                "zh": "负载变化",
+                "en": "Loading",
+                "ru": "Загрязнение"
+              },
+              {
+                "zh": "系统压力和允许压差，分列单位",
+                "en": "System pressure and allowable ΔP with units",
+                "ru": "Давление в системе и допустимый ΔP с единицами"
+              },
+              {
+                "zh": "滤芯结构与支撑要求",
+                "en": "Element construction and support",
+                "ru": "Конструкция элемента и опоры"
+              }
+            ],
+            [
+              {
+                "zh": "反洗（如有）",
+                "en": "Backwash, if used",
+                "ru": "Обратная промывка"
+              },
+              {
+                "zh": "反向压差及清洗条件",
+                "en": "Reverse ΔP and cleaning conditions",
+                "ru": "Обратный перепад и условия очистки"
+              },
+              {
+                "zh": "反向流动下能否使用",
+                "en": "Suitability for reverse flow",
+                "ru": "Пригодность для обратного потока"
+              }
+            ]
+          ]
+        },
+        {
+          "heading": {
+            "zh": "什么时候值得先拿一支样件？",
+            "en": "When to request a fit sample",
+            "ru": "Когда запросить пробный образец"
+          },
+          "text": {
+            "zh": "替换折波滤芯可以从 FT-005 开始，直筒式滤网可查看 CF-004。把旧件图纸和上面的工况一起发来，我们会列出已经匹配的项目和还需要确认的尺寸。若密封面或接口资料不齐，可先商议样件配合检查。\n\n装配合适只是其中一项。请由设备负责人按工况和适用的检测资料确认材料、耐温、压差和过滤表现，再批准替换。",
+            "en": "For a pleated cartridge, start with FT-005. For a straight mesh cylinder, see CF-004. Send OUKE METAL the drawing and service conditions together. Ask us to identify matched dimensions and any open points. If the sealing face is unclear, discuss a fit sample before ordering a batch.\n\nA fit test checks geometry. Have the responsible equipment engineer review material compatibility, temperature limits, pressure differentials and filtration evidence for the intended duty before approving a substitute.",
+            "ru": "Для гофрированного элемента начните с FT-005, для сетчатого цилиндра — с CF-004. Отправьте в OUKE METAL чертёж и условия работы. Попросите указать совпадающие размеры и открытые вопросы. Если размеры уплотнительной поверхности неизвестны, обсудите образец для проверки посадки.\n\nПроверка посадки подтверждает геометрию. До согласования замены ответственный инженер должен проверить совместимость материалов, допустимые температуры, перепады давления и данные испытаний фильтрации."
+          },
+          "image": "",
+          "diagram": "",
+          "table": []
+        }
+      ],
+      "enquiry": {
+        "zh": "需要替换不锈钢滤芯，型号 ____，数量 ____。附件为铭牌、端面和密封照片。长/外径/内径 ____ mm，介质 ____，流量 ____，温度 ____，系统压力 ____，最大压差 ____，过滤目标 ____ μm、效率 ____、方法 ____。请列出待确认项及可提供的测试资料。",
+        "en": "Please review a replacement stainless steel element, model ____, quantity ____. Nameplate and seal photos attached. L/OD/ID ____ mm. Fluid ____, flow ____, temperature ____, line pressure ____, maximum ΔP ____. Target ____ μm at ____% efficiency by ____. Please flag missing data and list available test evidence.",
+        "ru": "Требуется сменный фильтроэлемент из нержавеющей стали. Модель ____, количество ____. Прилагаем фото маркировки и уплотнения. L/OD/ID ____ мм. Среда ____, расход ____, температура ____, давление ____, предельный ΔP ____. Цель ____ мкм при эффективности ____%, метод ____. Просим уточнить недостающие данные и доступные результаты испытаний."
+      },
+      "sources": [
+        {
+          "url": "https://www.donaldson.com/content/dam/donaldson/engine-hydraulics-bulk/literature/north-america/bulk-fluids/F111540-ENG/Comparing-Micron-Ratings-Technical-Sheet.pdf",
+          "label": {
+            "zh": "Donaldson · 液体过滤精度与截留效率，PDF",
+            "en": "Donaldson · Comparing micron ratings in liquid filtration, PDF",
+            "ru": "Donaldson · Сравнение тонкости фильтрации жидкостей, PDF"
+          }
+        },
+        {
+          "url": "https://www.pall.com/content/dam/pall/oil-gas/literature-library/non-gated/fc_S_Series_PSS_E20c.pdf",
+          "label": {
+            "zh": "Pall · 金属滤芯压差及材料数据示例，PDF",
+            "en": "Pall · Example of differential pressure and materials data for metal elements, PDF",
+            "ru": "Pall · Пример данных о перепаде давления и материалах металлических элементов, PDF"
+          }
+        }
+      ]
+    }
+  ],
   "imageVariants": {
     "images/factory-illustrations/web/factory-delivery-1448.webp": {
       "480": "images/factory-illustrations/web/factory-delivery-480.webp",

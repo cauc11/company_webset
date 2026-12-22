@@ -3,6 +3,7 @@ import json, os, secrets, threading, webbrowser, zipfile, io
 import re
 from http.client import HTTPConnection, HTTPException
 import seo
+import guides
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
@@ -16,7 +17,7 @@ def atomic(path, content):
     temp.write_text(content, encoding='utf-8')
     os.replace(temp, path)
 
-def validate(data):
+def validate(data, publishing=False):
     if not isinstance(data, dict): raise ValueError('备份必须是网站内容对象')
     if data.get('version') != 1 or not isinstance(data.get('site'), dict):
         raise ValueError('无效的网站数据')
@@ -94,6 +95,7 @@ def validate(data):
             translation(item.get('title'));translation(item.get('description'))
             if not isinstance(item.get('image'),str) or not isinstance(item.get('productIds'),list): raise ValueError('图文项目字段缺失')
             if any(product_id not in {p['id'] for p in data['products']} for product_id in item['productIds']): raise ValueError('关联产品不存在')
+    guides.validate(data, publishing)
     def walk(value):
         if isinstance(value, dict):
             for k,v in value.items():
@@ -126,11 +128,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path=urlparse(self.path).path
         # Drafts and publication share the renderer, including localized product selection.
-        if parse_qs(urlparse(self.path).query).get('preview')==['1'] and re.fullmatch(r'/(?:zh|en|ru)/[^/]+\.html|/js/catalog-(?:zh|en|ru)\.js',path):
+        if parse_qs(urlparse(self.path).query).get('preview')==['1'] and re.fullmatch(r'/(?:zh|en|ru)/(?:guides/)?[^/]+\.html|/js/catalog-(?:zh|en|ru)\.js',path):
             with LOCK:
                 draft=json.loads((ROOT/'data/draft.json').read_text(encoding='utf-8'))
                 translations=json.loads((ROOT/'data/translations.json').read_text(encoding='utf-8'))
-                result=seo.build(draft,translations).get(path[1:])
+                result=seo.build(draft,translations,preview=True).get(path[1:])
             if result is None: return self.send_error(404)
             mime='application/javascript' if path.endswith('.js') else 'text/html'
             if mime=='text/html':
@@ -150,10 +152,14 @@ class Handler(SimpleHTTPRequestHandler):
             with LOCK, zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
                 published=json.loads((ROOT/'data/published.json').read_text(encoding='utf-8'))
                 generated=seo.publish(ROOT,published)
+                public=guides.public_data(published)
                 image_paths={seo.BRAND_LOGO,published['site'].get('heroImage','')}
                 image_paths.update(p.get('image','') for p in published['products'])
                 image_paths.update(c.get('image','') for c in published['categories'])
                 image_paths.update(item.get('image','') for section in published['sections'] if section['visible'] for item in section['items'])
+                for guide in public.get('guides',[]):
+                    image_paths.add(guide.get('image',''))
+                    image_paths.update(block.get('image','') for block in guide['blocks'])
                 image_paths.update(seo.share_image(src) for src in tuple(image_paths) if src)
                 variants=published.get('imageVariants',{})
                 for source in tuple(image_paths):
@@ -170,7 +176,10 @@ class Handler(SimpleHTTPRequestHandler):
                     z.writestr('_headers',headers.replace("script-src 'self'", "script-src 'self' https://connect.facebook.net"))
                 else:
                     z.write(ROOT/'_headers','_headers')
-                z.write(ROOT/'data/published.json','content-backup.json')
+                if public==published:
+                    z.write(ROOT/'data/published.json','content-backup.json')
+                else:
+                    z.writestr('content-backup.json',json.dumps(public,ensure_ascii=False,indent=2))
             self.send_response(200);self.send_header('Content-Type','application/zip');self.send_header('Content-Disposition','attachment; filename="wire-portal.zip"');self.end_headers();self.wfile.write(buffer.getvalue());return
         if path.startswith('/data/') or path.endswith(('.py','.cjs','.cmd')): return self.send_error(403)
         return super().do_GET()
@@ -191,14 +200,14 @@ class Handler(SimpleHTTPRequestHandler):
                     (ROOT/'images/uploads').mkdir(exist_ok=True)
                     (ROOT/relative).write_bytes(raw)
                     return self.reply({'path':relative})
-                data=json.loads(raw);validate(data)
+                data=json.loads(raw);validate(data,publishing=path=='/api/publish')
                 payload=json.dumps(data,ensure_ascii=False,indent=2)
                 if path=='/api/save': atomic(ROOT/'data/draft.json',payload)
                 elif path=='/api/publish':
                     seo.publish(ROOT,data)
                     atomic(ROOT/'data/draft.json',payload)
                     atomic(ROOT/'data/published.json',payload)
-                    atomic(ROOT/'js/content.js','window.SITE_DATA = '+json.dumps(data,ensure_ascii=False)+';')
+                    atomic(ROOT/'js/content.js','window.SITE_DATA = '+json.dumps(guides.public_data(data),ensure_ascii=False)+';')
                 else: return self.reply({'error':'接口不存在'},404)
             self.reply({'ok':True})
         except (ValueError,KeyError,TypeError) as e: self.reply({'error':str(e)},400)

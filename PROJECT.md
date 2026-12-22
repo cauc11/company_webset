@@ -141,13 +141,19 @@
 
 「企业与三语文案」→「正式网站地址」当前使用 `https://oukemetalworks.com`。若实际部署在子目录，需要把子目录也写进去。该字段接受 HTTPS 地址，不应带账号密码、查询参数或锚点。修改后需重新发布、导出和部署。
 
-每种语言有首页、产品中心、联系页、分类页和产品详情页。按当前数据每种语言共 `3 + 4 + 33 = 40` 个页面。[站点地图](https://oukemetalworks.com/sitemap.xml) 共列 120 个三语规范网址，另有根目录和 `products/` 内的 6 个兼容入口，故当前包内共有 126 个 HTML 文件。产品增删后数量会变化。
+每种语言有首页、产品中心、联系页、分类页和产品详情页。原发布基线每种语言共 `3 + 4 + 33 = 40` 个页面，[站点地图](https://oukemetalworks.com/sitemap.xml) 对应 120 个三语规范网址。另有根目录和 `products/` 内的 6 个兼容入口，共 126 个 HTML 文件。若启用五篇指南，三语再增加 3 个列表页和 15 个正文页，共 138 个规范网址、144 个 HTML 文件。发布数量以实际可见内容为准。
 
 - 文件名由类型、规范化的编号和原始编号哈希的前 10 位组成。例子为 `zh/product-gw-008-4a416d526f.html`。只改产品名称不会改变路径。旧链接的匹配规则见 [js/site.js](js/site.js)。
 - 设置正式地址后，生成器写入规范地址 `canonical`、语言对应关系 `hreflang`、站点地图和 `robots.txt`。正式地址为空时页面标注 `noindex,follow`，不生成站点地图。站点地图能列出网址，实际收录及排名需另查搜索平台。
 - 中、英、俄首页都通过 `site.homeSeo` 单独配置搜索标题、描述和品牌短行。后台的「首屏标题」与搜索标题分开，后台没有独立的 `homeSeo` 编辑框。维护这类字段时，先备份，在草稿数据中调整并重新加载后台检查，之后按正常发布流程同步。
 - 首页介绍品牌和主营业务，产品中心方便比较不同品类，分类页说明选型依据。产品页用产品名称生成标题，用介绍生成摘要，并在正文展示同一段介绍。修改产品介绍时优先说明用途、区别和询价所需尺寸。没有确认的供货范围、资质和检测结果不要写成承诺。
 - 部署后可在 [Google Search Console](https://search.google.com/search-console) 选择官网资源，进入「效果」→「查询数」，点击具体查询词，再切到「网页」，核对客户搜到的页面。比较展示、点击率和平均排名时使用等长周期，按目标市场和页面分别查看。站点地图的发现数量与网页索引报告的更新时间可能不同。
+
+#### 技术指南
+
+通过[后台维护指南](使用说明.md#guides)。列表为 `{语言}/guides/index.html`，正文为 `{语言}/guides/{slug}.html`。切换语言沿用同一简称。草稿用本机服务附加 `?preview=1` 访问，标记为 `noindex`，不发起对外分享。发布版有正式地址时使用文章标题、摘要和封面生成分享信息与 Article 结构化数据，未选封面时分享图回退到首屏图或品牌图。分享链接指向正式地址，部署后再测试。
+
+关联产品列表为双向入口。隐藏全部文章时，站点导航、页脚和产品页都不显示相关入口。旧版数据可以不含 `guides`。删除、隐藏或更改网址简称后，再次生成会依据清单移除旧的指南页面。外部旧链接不会自动跳转。隐藏的指南不写入公开 `js/content.js` 和导出包的 `content-backup.json`，本机备份应保留原始草稿和图片。
 
 ### 5.3 企业主页、验证标签与广告统计分开管理
 
@@ -170,6 +176,7 @@
 | [admin.html](admin.html)、[js/admin.js](js/admin.js)、`css/admin.css` | 后台界面、拖拽、撤销、校验、导入导出 | 修改内容请从浏览器后台进入 |
 | [server.py](server.py) | 本机 HTTP 服务、保存、预览、图片上传、发布、导出 | 默认只在本机运行 |
 | [seo.py](seo.py) | 生成三语页面、兼容入口、产品索引、搜索和分享信息 | 模板结构与静态页面相关改动从这里排查 |
+| [guides.py](guides.py)、[css/guides.css](css/guides.css) | 技术指南校验、路由、正文、三列表格、尺寸图和关联产品入口 | 配合后台编辑、预览、导出和隐藏测试 |
 | `data/draft.json`、`data/published.json` | 当前草稿和本地发布数据 | 两者可能合法不同，不要用旧发布文件直接覆盖草稿 |
 | `data/translations.json`、`js/i18n.js` | 静态生成和旧版字段使用的翻译资源 | 改通用规格标签时检查两处及产品自定义标签 |
 | `data/seo-manifest.json` | 上一次生成的文件清单 | 由生成器维护，用于清除已失效的生成页 |
@@ -197,6 +204,8 @@
 | `products[].specs` | 以规格键组织的对象。新格式包含三语 `label` 和 `value`，兼容旧式三语值 |
 | `sections[]` | 首页模块的顺序、类型、`visible`、`columns`、`ratio` 和 `items` |
 | `sections[].items[].productIds` | 有序关联的产品编号列表。首项决定普通关联卡片的主链接 |
+| `guides[]` | 可选，按顺序保存 `slug`、`visible`、三语标题与摘要、封面、`blocks`、`enquiry`、`productIds` 与 `sources` |
+| `guides[].blocks[]` | 小标题、正文、可选图片与测量图。可选表格首行为表头，各行三列，每格有中、英、俄三语文字 |
 | `imageVariants` | 源图片对应的宽度和相对路径映射 |
 
 规格键也决定显示方式。例如 `diameter` 可出现在详情页的重点参数中，`enquiry` 单独生成「详细询价清单」。对比索引略过 `enquiry` 和 `confirmation`。新增一个显示名相同的自定义参数不会自动获得这些特殊行为。需要调整已有规格时，尽量保留原来的键。
@@ -337,7 +346,7 @@ git ls-remote origin refs/heads/main
 ### 9.1 Python
 
 ```powershell
-python -m unittest -v test_buyers test_seo test_version_manager
+python -m unittest -v test_buyers test_seo test_version_manager test_guides
 python test_server.py
 ```
 
@@ -374,6 +383,7 @@ files = seo.build(published, read('data/translations.json'))
 print('Draft equals published:', read('data/draft.json') == published)
 print('Categories:', len(published['categories']))
 print('Products:', len(published['products']))
+print('Visible guides:', sum(a['visible'] for a in published.get('guides', [])))
 print('HTML:', sum(name.endswith('.html') for name in files))
 print('Sitemap:', 'sitemap.xml' in files)
 '@ | python -

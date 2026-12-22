@@ -28,6 +28,9 @@ class SEOTests(unittest.TestCase):
         self.data['site']['publicUrl']='https://example.org/company'
         self.translations=json.loads((ROOT/'data/translations.json').read_text(encoding='utf-8'))
         self.files=seo.build(self.data,self.translations)
+        visible=sum(a['visible'] for a in self.data.get('guides',[]))
+        self.localized_count=3*(3+len(self.data['products'])+len(self.data['categories'])+
+                                (visible+1 if visible else 0))
     def test_home_metadata_is_localized_and_separate_from_hero(self):
         site=self.data['site']
         site.pop('homeSeo',None)
@@ -46,7 +49,7 @@ class SEOTests(unittest.TestCase):
 
     def test_localized_pages_and_reciprocal_links(self):
         localized=[name for name in self.files if name.split('/')[0] in seo.LANGS]
-        self.assertEqual(len(localized),3*(3+len(self.data['products'])+len(self.data['categories'])))
+        self.assertEqual(len(localized),self.localized_count)
         for name in localized:
             page=Page(self.files[name]);lang=name.split('/')[0]
             self.assertEqual(page.lang,lang)
@@ -81,7 +84,7 @@ class SEOTests(unittest.TestCase):
         tree=ET.fromstring(self.files['sitemap.xml'])
         urls=[el.text for el in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         self.assertEqual(len(urls),len(set(urls)))
-        self.assertEqual(len(urls),3*(3+len(self.data['products'])+len(self.data['categories'])))
+        self.assertEqual(len(urls),self.localized_count)
         self.assertIn('Sitemap: https://example.org/company/sitemap.xml',self.files['robots.txt'])
         self.data['site']['publicUrl']=''
         files=seo.build(self.data,self.translations)
@@ -93,6 +96,8 @@ class SEOTests(unittest.TestCase):
             root=Path(folder);(root/'data').mkdir();(root/'data/translations.json').write_text(json.dumps(self.translations),encoding='utf-8')
             seo.publish(root,self.data)
             old=self.data['products'].pop();self.data['site']['publicUrl']=''
+            for guide in self.data.get('guides',[]):
+                guide['productIds']=[p for p in guide['productIds'] if p!=old['id']]
             seo.publish(root,self.data)
             self.assertFalse((root/'en'/seo.filename('product',old['id'])).exists())
             self.assertFalse((root/'sitemap.xml').exists())

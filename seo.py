@@ -1,5 +1,6 @@
 """Dependency-free localized static page generator, run on publication/export."""
 import hashlib
+import guides
 import html
 import json
 import posixpath
@@ -181,7 +182,7 @@ def buyer_index(data,lang,routes,translations):
                                  if k not in ('confirmation','enquiry')]))
     return 'window.OUKE_PRODUCTS = '+json.dumps(items,ensure_ascii=True,separators=(',',':'))+';\n'
 
-def build(data, translations):
+def build(data, translations, preview=False):
     base=base_url(data['site'])
     verification,pixel,policy=meta_options(data['site'])
     show_needs=any(section['id']=='find-by-need' and section['visible'] and section['items']
@@ -192,6 +193,7 @@ def build(data, translations):
             'categories':{key:filename('category',key) for key in categories},
             'products':{key:filename('product',key) for key in products}}
     pages=[('home',None),('catalog',None),('contact',None)]+[('categories',key) for key in categories]+[('products',key) for key in products]
+    articles=guides.register(data,routes,pages)
     def pagefile(kind,key): return routes[kind][key] if key is not None else routes[kind]
     def render(lang,kind,key,destination,legacy=False):
         w=TEXT[lang];brand=tr(data['site']['brand'],lang)
@@ -351,6 +353,9 @@ def build(data, translations):
               <p class="found" role="status" hidden></p><div class="cards">{catalog_cards(items)}</div>
               <div class="catalog-help"><a class="button" href="{inquiry_url(intent="help")}">{u("不确定规格？咨询选型","Get help choosing","Помощь с подбором")}{arrow}</a>
               <a class="text-action" href="{inquiry_url(intent="trade")}">{u("批量采购与经销合作","Wholesale & distribution","Оптовые закупки")}{arrow}</a></div></main>'''
+        elif kind in ('guides','articles'):
+            url=base+'/'+lang+'/'+pagefile(kind,key) if base and not preview else ''
+            title,description,body=guides.render(kind,key,articles,products,lang,t,u,href,image,url,'factory' in sections)
         elif kind=='products':
             p=products[key];title=t(p['name'])
             specs=list(product_specs(p,lang,translations))
@@ -385,7 +390,7 @@ def build(data, translations):
               <a class="sample" href="{inquiry_url(key,"sample")}">{sample}{arrow}</a>{checklist}</section>
               <div class="spec-head"><h2 id="specs">{w[8]}</h2><button type="button" data-pdf hidden>{icon("file")}{sheet}</button></div>
               <table>{rows}</table><div class="actions"><a class="button" href="{inquiry}">{w[4]}{arrow}</a>{pick(key)}</div></div></div>
-              <div class="print-contact">{esc(brand)} · {esc(next(iter(contact_values(site,'email')),''))}</div></main>'''
+              {guides.related(articles,key,lang,t,href)}<div class="print-contact">{esc(brand)} · {esc(next(iter(contact_values(site,'email')),''))}</div></main>'''
         else:
             title=w[3];description=w[3]+' — '+brand
             contacts=contact_groups(site,lang)
@@ -399,8 +404,11 @@ def build(data, translations):
         language_links=''.join(f'<a href="{href(kind,key,l)}" hreflang="{l}" lang="{l}" class="{"selected" if l==lang else ""}"{current if l==lang else ""}>{label}</a>' for l,label in zip(LANGS,('中文','EN','RU')))
         logo_path=relative(BRAND_LOGO)
         factory_nav=f'<a href="{href()}#factory">{u("工厂","Factory","Завод")}</a>' if 'factory' in sections else ''
-        header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a>{factory_nav}<a href="{href()}#about">{w[2]}</a><a class="nav-contact" href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
-        footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></div><div class="footer-links"><a href="{href("catalog")}">{w[1]}</a><a href="{href("contact")}">{w[3]}</a>{fb}</div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
+        guide_nav=f'<a href="{href("guides")}">{guides.LABEL[lang]}</a>' if articles else ''
+        header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a>{guide_nav}{factory_nav}<a href="{href()}#about">{w[2]}</a><a class="nav-contact" href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
+        footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></div><div class="footer-links"><a href="{href("catalog")}">{w[1]}</a>{guide_nav}<a href="{href("contact")}">{w[3]}</a>{fb}</div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
+        if kind in ('guides','articles'):
+            home_meta={'title':title+' | OUKE METAL'}
         page_title = home_meta.get('title') or (' '.join(title.split()) + ' | ' + brand)
         description = home_meta.get('description') or description
         head=f'<meta name="description" content="{esc(description[:300])}">'
@@ -410,23 +418,28 @@ def build(data, translations):
             head+=''.join(f'<link rel="alternate" hreflang="{l}" href="{esc(base+"/"+l+"/"+pagefile(kind,key))}">' for l in LANGS)
             head+=f'<link rel="alternate" hreflang="x-default" href="{esc(base+"/en/"+pagefile(kind,key))}">'
             head+=f'<meta property="og:url" content="{esc(canonical)}">'
-        if not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
-        head+=f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(page_title)}"><meta property="og:description" content="{esc(description[:300])}">'
+        if preview or not base or (legacy and kind=='catalog'): head+='<meta name="robots" content="noindex,follow">'
+        og_type='article' if kind=='articles' else 'website'
+        head+=f'<meta property="og:type" content="{og_type}"><meta property="og:title" content="{esc(page_title)}"><meta property="og:description" content="{esc(description[:300])}">'
         if base:
             source=site.get('heroImage')
             if kind=='products': source=products[key].get('image')
             if kind=='categories': source=categories[key].get('image')
+            if kind=='articles': source=articles[key].get('image')
+            if kind=='guides': source=next(iter(articles.values())).get('image')
             cover=share_image(source or site.get('heroImage') or BRAND_LOGO)
             image_url=base+'/'+quote(cover, safe='/')
             locale=u('zh_CN','en_US','ru_RU')
             head+=f'<meta property="og:site_name" content="{esc(brand)}"><meta property="og:locale" content="{locale}">'
-            head+=f'<meta property="og:image" content="{esc(image_url)}"><meta property="og:image:alt" content="{esc(title if kind in ("products","categories") and source else brand)}">'
+            head+=f'<meta property="og:image" content="{esc(image_url)}"><meta property="og:image:alt" content="{esc(title if kind in ("products","categories","articles","guides") and source else brand)}">'
             if kind=='home':
                 head+=organization(site,base,brand)
+            if kind=='articles':
+                head+=guides.structured(title,description,lang,brand,canonical,image_url)
         if verification and destination=='index.html':
             head+=f'<meta name="facebook-domain-verification" content="{esc(verification)}">'
         script_names=['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']
-        if not legacy and kind not in ('home','contact'):
+        if not legacy and kind in ('catalog','categories','products'):
             script_names.extend([f'catalog-{lang}.js','buyer.js'])
             if kind=='products': script_names.append('datasheet.js')
         script_names.append('contact-actions.js')
@@ -434,7 +447,8 @@ def build(data, translations):
             script_names.append('meta-consent.js')
             head+=f'<meta name="ouke-pixel" content="{pixel}"><meta name="ouke-policy" content="{esc(policy)}">'
         scripts=''.join(f'<script src="{relative("js/"+name)}"></script>' for name in script_names)
-        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><title>{esc(page_title)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}"></head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
+        guide_css=f'<link rel="stylesheet" href="{relative("css/guides.css")}">' if articles else ''
+        return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><title>{esc(page_title)}</title>{head}<link rel="stylesheet" href="{relative("css/site.css")}">{guide_css}</head><body><div id="app">{header}{body}{footer}</div>{scripts}</body></html>'
     output={}
     for lang in LANGS:
         output[f'js/catalog-{lang}.js']=buyer_index(data,lang,routes,translations)
@@ -459,6 +473,7 @@ def build(data, translations):
     return output
 
 def publish(root,data):
+    guides.validate(data, publishing=True)
     translations=json.loads((root/'data/translations.json').read_text(encoding='utf-8'))
     output=build(data,translations)
     manifest=root/'data/seo-manifest.json'
@@ -469,7 +484,7 @@ def publish(root,data):
     # Only remove known generated pages within this project, never user media.
     for name in set(previous)-set(output):
         target=(root/name).resolve()
-        if target.is_relative_to(root.resolve()) and (name=='sitemap.xml' or re.fullmatch(r'(zh|en|ru)/[^/]+\.html',name)):
+        if target.is_relative_to(root.resolve()) and (name=='sitemap.xml' or re.fullmatch(r'(zh|en|ru)/(?:guides/)?[^/]+\.html',name)):
             target.unlink(missing_ok=True)
     manifest.write_text(json.dumps(list(output)),encoding='utf-8')
     return list(output)

@@ -54,9 +54,9 @@ assert(render({...custom,phones:[]},'ru').includes('WhatsApp</dt>'));
 assert(!render({...custom,whatsapp:''},'en').includes('Export sales'));
 console.log('PASS: shared WhatsApp number, legacy contacts, localized custom labels and defaults');
 
-async function checkCopy(mobile,allowClipboard){
+async function checkCopy(mobile,allowClipboard,value='sales@example.com',lang='en'){
  let action,feedback,selected=false;
- const text={textContent:'sales@example.com'}, label={textContent:'Copy'},writes=[];
+ const text={textContent:value}, label={textContent:'Copy'},writes=[];
  const field={querySelector:()=>text,append:el=>{feedback=el}};
  const button={hidden:true,closest:()=>field,querySelector:()=>label,classList:{add(){},remove(){}},
    addEventListener:(type,handler)=>{if(type==='click')action=handler}};
@@ -64,7 +64,7 @@ async function checkCopy(mobile,allowClipboard){
   clearTimeout(){},setTimeout(){},navigator:{userAgent:mobile?'iPhone':'Desktop',clipboard:{writeText:async value=>{
    if(!allowClipboard)throw Error('Clipboard unavailable');writes.push(value);
   }}},
-  document:{documentElement:{lang:'en'},querySelectorAll:()=>[button],
+  document:{documentElement:{lang},querySelectorAll:()=>[button],
    createElement:()=>({classList:{add(){},remove(){}},setAttribute(){}}),
    createRange:()=>({selectNodeContents(node){assert.equal(node,text)}})},
   window:{getSelection:()=>({removeAllRanges(){},addRange(){selected=true}})}
@@ -72,9 +72,15 @@ async function checkCopy(mobile,allowClipboard){
  vm.runInNewContext(fs.readFileSync('js/contact-actions.js','utf8'),ctx);
  assert(!button.hidden);
  await action();
- if(allowClipboard){assert.deepEqual(writes,['sales@example.com']);assert.equal(label.textContent,'Copied')}
- else{assert(selected);assert(feedback.textContent.includes('selected'))}
+ if(allowClipboard){assert.deepEqual(writes,[value]);assert.equal(label.textContent,{en:'Copied',zh:'已复制',ru:'Скопировано'}[lang])}
+ else{assert(selected);assert(feedback.textContent.includes({en:'selected',zh:'选中',ru:'выделен'}[lang]))}
 }
-Promise.all([checkCopy(true,true),checkCopy(false,true),checkCopy(false,false),checkCopy(true,false)])
- .then(()=>console.log('PASS: desktop and mobile copy and manual selection fallback'))
+const checks=[checkCopy(true,true),checkCopy(false,true),checkCopy(false,false),checkCopy(true,false)];
+for(const guide of JSON.parse(fs.readFileSync('data/draft.json','utf8')).guides||[]){
+ for(const lang of ['zh','en','ru']){
+  checks.push(checkCopy(false,true,guide.enquiry[lang],lang),checkCopy(true,false,guide.enquiry[lang],lang));
+ }
+}
+Promise.all(checks)
+ .then(()=>console.log('PASS: contact and guide text, multilingual copy and manual selection fallback'))
  .catch(error=>{console.error(error);process.exitCode=1});

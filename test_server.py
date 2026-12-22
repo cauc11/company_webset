@@ -47,7 +47,8 @@ with tempfile.TemporaryDirectory() as tmp:
         for page in ('index.html','zh/index.html','en/index.html','ru/index.html'):
             expected=logo if '/' not in page else '../'+logo
             assert package.read(page).count(f'src="{expected}"'.encode())==2
-        assert json.loads(package.read('content-backup.json'))==draft
+        import guides
+        assert json.loads(package.read('content-backup.json'))==guides.public_data(draft)
         for page in ['index.html','catalog.html','contact.html','products/wire-mesh.html']: assert package.read(page)
         assert b'https://example.org/company/en/index.html' in package.read('sitemap.xml')
         assert b'rel="canonical"' in package.read('en/index.html')
@@ -67,6 +68,31 @@ with tempfile.TemporaryDirectory() as tmp:
             assert (b'class="facebook-link"' in main)==bool(draft['site'].get('facebook'))
             assert b'target="_blank"' not in contact
         assert 'js/contact-actions.js' in package.namelist()
+        # Exercise the guide lifecycle only in this test's temporary directory.
+        from test_guides import example
+        extra=example(draft['products'][0]['id'])
+        block_image=post('/api/upload',image,token,True)
+        extra['blocks'][0]['image']=block_image['path']
+        isolated=dict(draft,guides=[extra])
+        post('/api/save',isolated,token)
+        path='/en/guides/fit-check.html'
+        assert b'Five measurements en' in get(path+'?preview=1')
+        assert b'sharer.php' not in get(path+'?preview=1')
+        assert path[1:] not in zipfile.ZipFile(io.BytesIO(get('/api/export'))).namelist()
+        post('/api/publish',isolated,token)
+        exported=zipfile.ZipFile(io.BytesIO(get('/api/export')))
+        assert b'sharer.php' in exported.read(path[1:])
+        assert b'guides/index.html' in exported.read('ru/index.html')
+        assert 'css/guides.css' in exported.namelist()
+        assert exported.read(block_image['path'])==image
+        extra['visible']=False
+        post('/api/publish',isolated,token)
+        hidden=zipfile.ZipFile(io.BytesIO(get('/api/export')))
+        assert b'Five measurements en' not in hidden.read('js/content.js')
+        assert b'Five measurements en' not in hidden.read('content-backup.json')
+        assert path[1:] not in hidden.namelist()
+        assert block_image['path'] not in hidden.namelist()
+        assert not (site/path[1:]).exists()
         duplicate=copy.deepcopy(draft)
         duplicate['site']['emails']=['sales@example.com','Sales@example.com']
         for invalid in [[],{'version':1},dict(draft,products=draft['products']+[draft['products'][0]]),duplicate]:

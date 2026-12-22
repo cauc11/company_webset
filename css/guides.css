@@ -1,0 +1,120 @@
+/* Shared navigation only when the site includes public guides. */
+.nav nav{flex-wrap:wrap;gap:8px clamp(12px,1.45vw,24px)}
+.nav nav a{white-space:nowrap}
+@media(min-width:851px) and (max-width:1140px){
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav nav{order:3;width:100%;justify-content:center;gap:10px 26px}
+  .nav .languages{margin-left:auto}
+}
+@media(max-width:850px){.nav nav{gap:6px 12px;max-width:100%;justify-content:center}}
+@media(max-width:610px){
+  .nav nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;align-items:stretch}
+  .nav nav a{display:grid;place-content:center;text-align:center;white-space:normal;line-height:1.2;min-height:35px;padding:4px}
+}
+.guide-library,.guide-reader{max-width:1160px;padding:40px 0 72px;overflow-wrap:anywhere}
+.guide-heading{margin-bottom:32px}
+.guide-heading h1{margin:8px 0 14px}
+.guide-heading p,.guide-cover p{color:var(--muted);font-size:clamp(16px,1.25vw,19px);line-height:1.65;max-width:68ch}
+.guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.guide-card{overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:white}
+.guide-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:43% 1fr;align-items:center;background:var(--mist)}
+.guide-card:first-child>a{height:100%}
+.guide-card:first-child h2{font-size:clamp(24px,2.5vw,36px)}
+.guide-card>div{padding:clamp(18px,2.1vw,34px);flex:1;display:flex;flex-direction:column;align-items:start}
+.guide-card h2{font-size:clamp(21px,1.8vw,27px);margin:9px 0 12px;line-height:1.25}
+.guide-card p{color:var(--muted);margin-bottom:16px}
+.guide-next,.guide-share{color:var(--accent);font-weight:650;line-height:1.42;display:inline-block}
+.guide-next:hover,.guide-share:hover,.guide-products a:hover,.guide-related a:hover{text-decoration:underline;text-underline-offset:4px}
+.guide-card .guide-next{margin-top:auto}
+.guide-card .guide-photo{aspect-ratio:16/10;min-height:100%}
+.guide-card:first-child .guide-photo{height:100%;aspect-ratio:auto}
+.guide-photo{overflow:hidden;background:var(--mist);position:relative}
+.guide-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.guide-cover{display:grid;grid-template-columns:minmax(0,1fr) 39%;align-items:center;gap:clamp(24px,4vw,66px);padding:32px 0 38px;border-bottom:1px solid var(--line)}
+.guide-reader .back{margin:0;color:var(--accent)}
+.guide-cover h1{font-size:clamp(31px,3.3vw,49px);line-height:1.14;text-wrap:balance;margin:14px 0 18px}
+.guide-cover .guide-photo{aspect-ratio:4/3;border-radius:10px}
+.guide-cover .guide-next{margin-top:16px}
+.guide-cover.no-photo,.guide-card.no-photo{display:block}
+.guide-cover.no-photo h1{max-width:30ch}
+.guide-layout{display:grid;grid-template-columns:minmax(190px,25%) minmax(0,760px);gap:clamp(28px,5vw,84px);padding-top:40px}
+.guide-layout aside>div{position:sticky;top:32px}
+.guide-layout aside strong{display:block;margin-bottom:10px}
+.guide-layout aside a{display:flex;gap:10px;font-size:15px;line-height:1.42;padding:10px 0;color:var(--muted)}
+.guide-layout aside b{font-size:12px;letter-spacing:.04em;padding-top:2px;color:var(--accent)}
+.guide-layout aside .guide-share{border-top:1px solid var(--line);padding-top:17px;margin-top:12px;color:var(--accent)}
+.guide-layout aside a:hover{color:var(--accent)}
+.guide-body{font-size:17px;line-height:1.78;min-width:0}
+.guide-body section{margin:0 0 38px;scroll-margin-top:24px}
+.guide-body h2,.guide-related h2{font-size:clamp(22px,2vw,29px);line-height:1.24;letter-spacing:-.016em;margin:0 0 14px}
+.guide-body p{white-space:pre-line;margin:0 0 15px;color:#29484d}
+.guide-table{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:22px 0 0}
+.guide-table table{margin:0;width:100%;border-collapse:collapse;table-layout:fixed;color:var(--ink)}
+.guide-table th,.guide-table td{font-size:15px;padding:14px 15px;line-height:1.55;text-align:left;vertical-align:top;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.guide-table tr:last-child>*{border-bottom:0}
+.guide-table thead th{background:var(--deep);color:white;width:auto}
+.guide-table th:first-child{width:25%}
+.guide-table tbody th{font-weight:600;background:var(--mist);color:var(--ink)}
+.guide-cell-label{display:none}
+.guide-diagram{margin:20px 0;background:#f3f8f6;border:1px solid var(--line);border-radius:10px;padding:20px}
+.guide-diagram svg{display:block;width:100%;max-width:570px;margin:auto}
+.guide-diagram figcaption{font-size:14px;color:var(--muted);margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.guide-diagram ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:5px 0 0;padding:0}
+.guide-diagram b{color:var(--accent);margin-right:3px}
+.guide-body .guide-photo{margin-top:20px;border-radius:8px}
+.guide-body .guide-photo img{height:auto;max-height:560px;object-fit:contain}
+.guide-body .guide-enquiry{margin-top:24px;background:var(--mist);border-left:4px solid var(--accent);border-radius:3px 10px 10px 3px;padding:clamp(18px,2.5vw,30px)}
+.guide-enquiry .copy-field{display:block;max-width:100%}
+.guide-enquiry .contact-value{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;margin-bottom:20px}
+.guide-enquiry .actions{gap:16px;font-size:15px}
+.guide-enquiry button[data-contact-copy]{background:var(--accent);color:white;padding:10px 17px;font-size:15px}
+.guide-enquiry .copy-feedback:not(.voice-only){display:block;position:static}
+.guide-products a,.guide-related a{display:flex;align-items:baseline;gap:15px;padding:14px 0;border-top:1px solid var(--line);color:var(--accent);font-weight:600}
+.guide-products a b{color:var(--muted);font-size:13px;white-space:nowrap}
+.guide-products a span,.guide-related a span{margin-left:auto}
+.guide-related{margin-top:40px}
+.guide-sources{font-size:14px;color:var(--muted)}
+.guide-sources h2{font-size:18px;color:var(--ink)}
+.guide-sources ul{list-style:none;padding:0;margin:0}
+.guide-sources a{display:inline-block;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+ .guide-reader,.guide-library{padding:25px 0 44px}
+ .guide-layout{display:block;padding-top:20px}
+ .guide-layout aside{margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:12px}
+ .guide-layout aside>div{position:static}
+ .guide-layout aside a{padding:6px 0}
+ .guide-layout aside .guide-share{padding-top:8px;margin-top:6px}
+ .guide-cover{grid-template-columns:1fr;gap:18px;padding:20px 0}
+ .guide-cover .guide-photo{width:100%;max-width:520px;max-height:330px}
+ .guide-body{font-size:16px}
+ .guide-cards{gap:18px}
+ .guide-card:first-child{display:flex}
+ .guide-card:first-child .guide-photo{aspect-ratio:16/10}
+ .guide-card:first-child>a{height:auto}
+}
+@media(max-width:650px){
+ .guide-cards{grid-template-columns:minmax(0,1fr)}
+ .guide-cover h1{font-size:29px}
+ .guide-table td,.guide-table th{font-size:14px;padding:10px}
+ .guide-diagram{padding:10px}
+ .guide-body section{margin-bottom:28px}
+ .guide-products a{gap:9px}
+}
+@media screen and (max-width:560px){
+ .guide-table td,.guide-table th{padding:10px 7px}
+ .guide-table .guide-comparison,.guide-comparison tbody{display:block}
+ .guide-comparison thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .guide-comparison tbody tr{display:block;padding-bottom:7px}
+ .guide-comparison tbody tr>:is(th,td){display:grid;grid-template-columns:34% minmax(0,1fr);gap:13px;width:100%;padding:8px 14px;border:0;line-height:1.45}
+ .guide-comparison tbody tr>th:first-child{width:100%;background:var(--deep);color:white;padding-block:11px;margin-bottom:5px}
+ .guide-cell-label{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+ th .guide-cell-label{color:#cff2e6}
+}
+@media print{
+ .guide-layout{display:block}
+ .guide-layout aside,.guide-reader .back,.guide-reader .actions,.guide-next,.guide-related{display:none}
+ .guide-body{font-size:11pt}
+ .guide-table table{min-width:0}
+ .guide-table thead th{color:black}
+ .guide-table tr,.guide-diagram,.guide-enquiry{break-inside:avoid}
+}
