@@ -63,15 +63,29 @@ function search(){
       tr('未找到匹配产品，请尝试其他关键词或咨询选型。','No matches. Try another term or ask for help below.','Нет совпадений. Измените запрос или обратитесь за подбором.');
     filters.forEach(f=>f.setAttribute('aria-pressed',String(f===active)));
   }
-  field.addEventListener('input',refresh);
-  filters.forEach(f=>f.addEventListener('click',()=>{active=active===f?null:f;refresh()}));
+  function changed(){
+    refresh();
+    // Remember filters only on this history entry, without changing the URL.
+    try{history.replaceState({...history.state,oukeSearch:{text:field.value,filter:filters.indexOf(active)}},'')}catch{}
+  }
+  function restore(){
+    const saved=history.state?.oukeSearch;
+    if(typeof saved?.text==='string'){
+      field.value=saved.text;
+      active=filters[saved.filter]||null;
+    }
+    refresh();
+  }
+  field.addEventListener('input',changed);
+  filters.forEach(f=>f.addEventListener('click',()=>{active=active===f?null:f;changed()}));
+  // Browsers may restore form values after pageshow, including without a page cache.
+  window.addEventListener('pageshow',()=>requestAnimationFrame(restore));
   $('.search').hidden=false;
   $('.use-filter').hidden=filters.length===0;
-  refresh();
+  restore();
 }
 function selection(){
-  // Only the selected catalogue codes are kept, for this tab and deployment.
-  const storageKey='ouke.items:'+new URL('../',location.href).pathname+':'+preview;
+  const drafts=window.OUKE_ENQUIRY,storageKey=drafts.items;
   let ids=[];
   try{
     const saved=JSON.parse(sessionStorage.getItem(storageKey)||'[]');
@@ -96,14 +110,24 @@ function selection(){
     const field=node('textarea','','list-text');
     heading.textContent=tr('询价清单','Enquiry list','Список для запроса');
     field.setAttribute('aria-label',heading.textContent);
-    field.value=request(ids.map(id=>products.get(id)));
+    const selection=ids.slice();
+    field.value=drafts.read(selection)??request(selection.map(id=>products.get(id)));
     field.rows=8;
     const status=node('p','', 'list-status');
     status.setAttribute('role','status');
+    const hint=node('p','','list-hint');
+    function remember(){
+      const saved=drafts.save(selection,field.value);
+      hint.textContent=saved?
+        tr('清单暂存在本标签页，清空选品时删除。','Saved in this tab until you clear the list.','Запрос хранится в этой вкладке до очистки списка.'):
+        tr('当前页无法暂存。离开前请先将正文粘贴到邮件或聊天中。','Storage unavailable. Paste your message into an email or chat before leaving.','Сохранение недоступно. Вставьте текст в письмо или чат до ухода со страницы.');
+    }
+    remember();
+    field.addEventListener('input',()=>{status.textContent='';remember()});
     const copy=button(tr('复制询价清单','Copy enquiry','Копировать запрос'),async()=>{
       try{
         await navigator.clipboard.writeText(field.value);
-        status.textContent=tr('已复制，请粘贴到自己的邮件或聊天应用中。','Copied. Paste into your email or chat app.','Скопировано. Вставьте в письмо или чат.');
+        status.textContent=tr('已复制。请先粘贴正文，再复制号码或邮箱。','Copied. Paste the message before copying a phone number or email address.','Скопировано. Вставьте текст до копирования номера или адреса.');
         signal('copy_click',ids);
       }catch{
         field.focus();field.select();
@@ -111,8 +135,8 @@ function selection(){
       }
     },'button');
     const contact=node('a',tr('查看联系方式','View contacts','Контакты'),'plain');
-    contact.href=urlFor('contact.html');
-    tableBox.replaceChildren(field,status);
+    contact.href=urlFor('contact.html?intent=enquiry');
+    tableBox.replaceChildren(field,hint,status);
     actions.replaceChildren(copy,contact);
     if(!modal.open)modal.showModal();
   }
@@ -136,6 +160,7 @@ function selection(){
     actions.replaceChildren(button(tr('继续选购','Keep browsing','Назад к выбору'),()=>modal.close(),'plain'),button(ask.textContent,prepare,'button'));
   }
   function update(){
+    if(!ids.length)drafts.clear();
     try{sessionStorage.setItem(storageKey,JSON.stringify(ids))}catch{}
     picks.forEach(b=>{
       const selected=ids.includes(b.dataset.pick);
@@ -145,6 +170,7 @@ function selection(){
     view.textContent=(ids.length>1?compare:review)+' ('+ids.length+')';
     ask.textContent=ids.length>1?tr('合并询价','Prepare enquiry','Общий запрос'):quote;
     if(modal.open){if(ids.length)renderTable();else modal.close()}
+    if(!ids.length)tableBox.replaceChildren();
   }
   function toggle(id){
     if(!products.has(id))return;

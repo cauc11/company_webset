@@ -14,7 +14,7 @@ LOCK = threading.Lock()
 
 def atomic(path, content):
     temp = path.with_suffix(path.suffix + '.tmp')
-    temp.write_text(content, encoding='utf-8')
+    temp.write_bytes(content.encode('utf-8'))
     os.replace(temp, path)
 
 def validate(data, publishing=False):
@@ -145,7 +145,11 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if path=='/api/session': return self.reply({'token':TOKEN})
+        if path=='/api/session':
+            with LOCK:
+                draft=json.loads((ROOT/'data/draft.json').read_text(encoding='utf-8'))
+                published=json.loads((ROOT/'data/published.json').read_text(encoding='utf-8'))
+            return self.reply({'token':TOKEN,'unpublished':draft!=published})
         if path=='/api/draft': return self.reply(json.loads((ROOT/'data/draft.json').read_text(encoding='utf-8')))
         if path=='/api/export':
             buffer=io.BytesIO()
@@ -169,7 +173,7 @@ class Handler(SimpleHTTPRequestHandler):
                     if asset.is_relative_to((ROOT/'images').resolve()) and asset.is_file(): z.write(asset,name)
                 for folder in ('css','js','products'):
                     for p in (ROOT/folder).rglob('*'):
-                        if p.is_file() and p.name!='admin.js' and p.relative_to(ROOT).as_posix() not in generated: z.write(p,p.relative_to(ROOT))
+                        if p.is_file() and p.name not in ('admin.js','admin.css','image-upload.js') and p.relative_to(ROOT).as_posix() not in generated: z.write(p,p.relative_to(ROOT))
                 for name in generated: z.write(ROOT/name,name)
                 if seo.meta_options(published['site'])[1] and published['site'].get('publicUrl'):
                     headers=(ROOT/'_headers').read_text(encoding='utf-8')
@@ -207,7 +211,6 @@ class Handler(SimpleHTTPRequestHandler):
                     seo.publish(ROOT,data)
                     atomic(ROOT/'data/draft.json',payload)
                     atomic(ROOT/'data/published.json',payload)
-                    atomic(ROOT/'js/content.js','window.SITE_DATA = '+json.dumps(guides.public_data(data),ensure_ascii=False)+';')
                 else: return self.reply({'error':'接口不存在'},404)
             self.reply({'ok':True})
         except (ValueError,KeyError,TypeError) as e: self.reply({'error':str(e)},400)

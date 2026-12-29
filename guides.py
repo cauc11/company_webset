@@ -71,10 +71,19 @@ def validate(data, publishing=False):
 
 
 def public_data(data):
-    """Hidden drafts must not be shipped in the public JSON backup or JS."""
-    if 'guides' not in data:
-        return data
-    return {**data, 'guides':[a for a in data['guides'] if a['visible']]}
+    """Keep hidden sections, articles and their private media references in the editor."""
+    public={**data,'sections':[s for s in data['sections'] if s['visible']]}
+    if 'guides' in data:
+        public['guides']=[a for a in data['guides'] if a['visible']]
+    if 'imageVariants' in data:
+        visible={data['site'].get('heroImage')}
+        visible.update(p.get('image') for p in data['products']+data['categories'])
+        visible.update(item.get('image') for section in public['sections'] for item in section['items'])
+        for article in public.get('guides',[]):
+            visible.add(article.get('image'))
+            visible.update(block.get('image') for block in article['blocks'])
+        public['imageVariants']={src:v for src,v in data['imageVariants'].items() if src in visible}
+    return public
 
 
 def register(data, routes, pages):

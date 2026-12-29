@@ -52,12 +52,12 @@
       },
       "en": {
         "title": "Galvanized Wire Manufacturer in China | OUKE METAL",
-        "description": "OUKE METAL makes hot-dip and electro-galvanized steel wire in China. Choose coils, spools or cut lengths. We also supply industrial filters and custom wire mesh.",
+        "description": "OUKE METAL makes hot-dip and electro-galvanized steel wire in China. Choose coils, spools or cut lengths. We supply industrial filters and custom wire mesh.",
         "brandLine": "OUKE METAL"
       },
       "ru": {
         "title": "Оцинкованная проволока от производителя в Китае | OUKE METAL",
-        "description": "OUKE METAL выпускает оцинкованную проволоку в Китае. Выберите поставку в бухтах, на катушках или в отрезках. Также поставляем сетку и промышленные фильтроэлементы.",
+        "description": "OUKE METAL выпускает в Китае оцинкованную проволоку в бухтах, на катушках и в отрезках. Поставляем также металлическую сетку и промышленные фильтроэлементы.",
         "brandLine": "OUKE METAL"
       }
     },
@@ -4650,7 +4650,7 @@
       },
       "description": {
         "zh": "同样是 2.0 mm 镀锌丝，做露天围栏和室内五金件，验收重点不同。先看环境和加工方式，再比较每吨报价。",
-        "en": "A fence maker and a clip manufacturer both need 2.0 mm galvanized wire. One is concerned about rain. The other needs the finish to survive two bends. What should each buyer ask for?",
+        "en": "A fence maker faces rain. A clip maker needs two tight bends. Both buy 2.0 mm wire. How should their zinc coating requirements differ?",
         "ru": "В двух предложениях указана оцинкованная проволока 2,0 мм. Для забора под дождём и для скобы с двумя изгибами в помещении важны разные условия приёмки."
       },
       "image": "images/generated/web/GW-001-v3-1448.webp",
@@ -4807,9 +4807,9 @@
         {
           "url": "https://www.iso.org/standard/74866.html",
           "label": {
-            "zh": "ISO 7989-2 · 钢丝镀锌层和锌合金镀层",
-            "en": "ISO 7989-2 · Zinc and zinc-alloy coatings on steel wire",
-            "ru": "ISO 7989-2 · Цинковые покрытия и покрытия из сплавов цинка на проволоке"
+            "zh": "ISO 7989-2:2021 · 钢丝镀锌层和锌合金镀层",
+            "en": "ISO 7989-2:2021 · Zinc and zinc-alloy coatings on steel wire",
+            "ru": "ISO 7989-2:2021 · Цинковые покрытия и покрытия из сплавов цинка на проволоке"
           }
         }
       ]
@@ -4824,7 +4824,7 @@
       },
       "description": {
         "zh": "“2 毫米、厚锌层”还缺几个关键数字。用一行采购示例区分成品丝径、允许偏差、镀层质量和钢丝强度。",
-        "en": "“2 mm wire, heavy zinc” leaves a mesh mill guessing. Specify the finished diameter, its tolerance and the minimum zinc coating mass so two suppliers can quote the same wire.",
+        "en": "“2 mm wire, heavy zinc” leaves a mesh mill guessing. Specify the finished diameter, tolerance and minimum zinc coating mass to compare quotes.",
         "ru": "Для заявки «проволока 2 мм, усиленное покрытие» нужно уточнить диаметр после цинкования, допуск и минимальную массу цинка."
       },
       "image": "images/generated/web/GW-003-v3-1448.webp",
@@ -4990,9 +4990,9 @@
         {
           "url": "https://www.iso.org/standard/74866.html",
           "label": {
-            "zh": "ISO 7989-2 · 钢丝镀层单位面积质量与检测范围",
-            "en": "ISO 7989-2 · Scope of coating mass and testing requirements",
-            "ru": "ISO 7989-2 · Масса покрытия и испытания"
+            "zh": "ISO 7989-2:2021 · 钢丝镀层单位面积质量与检测范围",
+            "en": "ISO 7989-2:2021 · Scope of coating mass and testing requirements",
+            "ru": "ISO 7989-2:2021 · Масса покрытия и испытания"
           }
         },
         {
@@ -5015,7 +5015,7 @@
       },
       "description": {
         "zh": "两只线轴都装 5 kg 细丝，仍可能装不上同一台机器。以 0.38 mm 镀锌丝为例，照图量轴孔、挡边、筒芯和两个宽度。",
-        "en": "Two spools hold the same 5 kg of wire. One slides onto your shaft. The other catches on the guard. A photo of the empty spool with five dimensions can flag that risk before an order.",
+        "en": "Two spools hold 5 kg of wire. One fits the shaft, the other catches on the guard. Measure five dimensions and check the payoff direction before ordering.",
         "ru": "Две катушки вмещают по 5 кг проволоки. Одна встаёт на вал, другая задевает кожух. Чтобы заранее проверить посадку, снимите пять размеров пустой катушки."
       },
       "image": "images/generated/web/GW-008-v2-1448.webp",
@@ -5223,7 +5223,7 @@
       },
       "description": {
         "zh": "同样十吨货，25 kg 小盘和 250 kg 大盘的换盘次数、搬运和包装成本都不同。用一份采购清单把这些差别写进报价。",
-        "en": "Ten tonnes can arrive as 400 coils or 40. That one choice changes how your crew unloads, stores and feeds the wire. Settle it before you compare the price per tonne.",
+        "en": "Ten tonnes of wire can arrive in 400 coils or 40. Compare coil weights, sample checks and delivery terms before you compare the price per tonne.",
         "ru": "Десять тонн могут прийти в 400 или в 40 бухтах. Условия разгрузки, хранения и подачи будут разными. Согласуйте упаковку до сравнения цен за тонну."
       },
       "image": "images/generated/web/GW-007-v3-1448.webp",
@@ -5406,9 +5406,9 @@
         {
           "url": "https://www.iso.org/standard/74866.html",
           "label": {
-            "zh": "ISO 7989-2 · 钢丝锌及锌合金镀层要求",
-            "en": "ISO 7989-2 · Coatings on steel wire and wire products",
-            "ru": "ISO 7989-2 · Покрытия стальной проволоки и изделий из неё"
+            "zh": "ISO 7989-2:2021 · 钢丝锌及锌合金镀层要求",
+            "en": "ISO 7989-2:2021 · Coatings on steel wire and wire products",
+            "ru": "ISO 7989-2:2021 · Покрытия стальной проволоки и изделий из неё"
           }
         }
       ]
@@ -5423,8 +5423,8 @@
       },
       "description": {
         "zh": "两支滤芯外径相同、标签都写 10 μm，仍可能无法互换。先核对接口与密封，再看截留效率、压差和工况。",
-        "en": "Two cartridges fit the same housing and both labels say 10 μm. Will they protect the process equally well? Start with the seal, then check how each rating was measured.",
-        "ru": "Два фильтроэлемента входят в один корпус, оба имеют маркировку 10 мкм. Чтобы оценить взаимозаменяемость, проверьте уплотнения и способ определения тонкости фильтрации."
+        "en": "Two cartridges fit the same housing and both say 10 μm. Compare seals, test methods and operating conditions before choosing a replacement.",
+        "ru": "Два картриджа подходят к корпусу и имеют маркировку 10 мкм. Как сравнить уплотнения, методы испытаний и условия работы перед заменой?"
       },
       "image": "images/generated/web/FT-005-v3-1448.webp",
       "productIds": [

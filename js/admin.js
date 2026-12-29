@@ -153,7 +153,19 @@ if($('#product-search'))$('#product-search').oninput=e=>{document.querySelectorA
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});$('#language').onchange=e=>{lang=e.target.value;refresh()};$('#undo').onclick=()=>{if(history.length){data=history.pop();dirty=true;render();status('已撤销，保存后生效。','dirty')}};
 $('#save').onclick=()=>save().catch(e=>status(e.message,'error'));$('#publish').onclick=()=>{if(confirm('将当前内容发布到本地访客网站？线上服务器需上传导出包后更新。'))save(true).catch(e=>status(e.message,'error'))};
 $('#preview').onclick=async()=>{const win=window.open('about:blank','site-preview');try{await save();if(win)win.location.href='index.html?preview=1';else status('浏览器阻止了预览窗口，请允许弹出窗口后重试。','error')}catch(e){win?.close();status(e.message,'error')}};
-$('#export').onclick=e=>{if(dirty&&!confirm('存在未保存修改。导出只包含已发布内容，仍要继续吗？'))e.preventDefault()};
+$('#export').onclick=async e=>{
+ e.preventDefault();
+ if(busy){status('保存或发布正在进行中，请完成后再导出。','dirty');return}
+ try{
+   const response=await fetch('/api/session',{cache:'no-store'});
+   if(!response.ok)throw Error('无法核对发布版本，请检查本地服务。');
+   const session=await response.json();
+   if(session.token!==token)throw Error('管理服务已重启，请先备份当前草稿并刷新管理页。');
+   if(busy)return;
+   if((dirty||session.unpublished!==false)&&!confirm('当前草稿有未发布的修改。导出的 ZIP 只包含上一次发布到本地的版本。\n\n要导出最新内容，请点「取消」，先点「发布到本地网站」，再导出 ZIP。\n\n仍要导出上一次发布的版本吗？'))return;
+   window.location.assign($('#export').href);
+ }catch(error){status(error.message,'error')}
+};
 $('#backup').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='wire-portal-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('#import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const imported=JSON.parse(await file.text());if(!confirm('用此备份替换当前草稿？已发布网站保持不变。'))return;await api('/api/save',imported);checkpoint();data=imported;dirty=false;render();status('备份已导入并保存为草稿。请确认图片文件也已迁移。')}catch(err){status('导入失败：'+err.message,'error')}e.target.value=''};
 window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});

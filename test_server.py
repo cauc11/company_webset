@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
         initial_contacts={lang:(site/lang/'contact.html').read_bytes() for lang in labels}
         post('/api/save',draft,token)
         assert json.loads(get('/api/draft'))==draft
+        assert json.loads(get('/api/session'))['unpublished'] is True
         for language, label in labels.items():
             path=f'/{language}/contact.html'
             assert (label+'</dt>').encode() in get(path+'?preview=1')
@@ -36,11 +37,25 @@ with tempfile.TemporaryDirectory() as tmp:
         assert (site/'js/content.js').read_bytes()==published
         image=(site/'images/galvanized-wire/gw-001.jpg').read_bytes()
         upload=post('/api/upload',image,token,True);assert get('/'+upload['path'])==image
+        hidden_section=next(s for s in draft['sections'] if s['items'] and s['type']!='categories')
+        hidden_section['visible']=False
+        hidden_section['title']['en']='EDITOR_ONLY_SECTION'
+        private_upload=post('/api/upload',image,token,True)['path']
+        hidden_section['items'][0]['image']=private_upload
         draft['site']['heroImage']=upload['path'];post('/api/publish',draft,token)
+        assert json.loads(get('/api/session'))['unpublished'] is False
+        assert b'EDITOR_ONLY_SECTION' in get('/api/draft') and b'EDITOR_ONLY_SECTION' not in get('/js/content.js')
         assert b'Integration Test' in get('/js/content.js')
         package=zipfile.ZipFile(io.BytesIO(get('/api/export')))
         assert 'admin.html' not in package.namelist() and 'server.py' not in package.namelist()
-        assert package.read('_headers').decode().splitlines()==['/*',"  Content-Security-Policy: script-src 'self'"]
+        headers=package.read('_headers').decode()
+        assert "script-src 'self'; frame-ancestors 'self'" in headers
+        assert 'X-Content-Type-Options: nosniff' in headers and 'Referrer-Policy: strict-origin-when-cross-origin' in headers
+        assert 'js/enquiry.js' in package.namelist()
+        assert private_upload not in package.namelist()
+        assert 'css/admin.css' not in package.namelist() and 'js/image-upload.js' not in package.namelist()
+        for name in ['js/content.js','content-backup.json']:
+            assert b'EDITOR_ONLY_SECTION' not in package.read(name) and private_upload.encode() not in package.read(name)
         assert upload['path'] in package.namelist()
         logo='images/branding/ouke-logo-v1.png'
         assert package.read(logo)==(site/logo).read_bytes()

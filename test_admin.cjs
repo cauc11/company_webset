@@ -5,6 +5,18 @@ const ctx={console,URL,Blob,setTimeout,crypto:require('crypto').webcrypto,window
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/i18n.js','utf8'),ctx);vm.runInContext(fs.readFileSync('js/admin.js','utf8'),ctx);
 setImmediate(async()=>{
  assert(node('#editor').innerHTML.includes('首页布局'));
+ const initialFetch=ctx.fetch;
+ let warned=false,downloaded=false;
+ node('#export').href='/api/export';
+ ctx.window.location={assign(url){assert.strictEqual(url,'/api/export');downloaded=true}};
+ ctx.fetch=async url=>({ok:true,json:async()=>({token:'test',unpublished:true})});
+ ctx.confirm=msg=>{warned=msg.includes('发布到本地网站');return false};
+ await node('#export').onclick({preventDefault(){}});
+ assert(warned&&!downloaded);
+ ctx.fetch=async url=>({ok:true,json:async()=>({token:'test',unpublished:false})});
+ await node('#export').onclick({preventDefault(){}});
+ assert(downloaded);
+ ctx.fetch=initialFetch;
  const defaults={zh:'WhatsApp / 电话',en:'WhatsApp / Phone',ru:'WhatsApp / Телефон'};
  for(const tab of tabs){
   tab.onclick();

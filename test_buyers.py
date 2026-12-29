@@ -62,6 +62,9 @@ class BuyerTests(unittest.TestCase):
             self.assertIn('intent=trade',home)
             contact=files[f'{lang}/contact.html']
             self.assertIn('class="contact-directory"', contact)
+            self.assertIn('class="enquiry-context"',contact)
+            self.assertIn('js/enquiry.js',contact)
+            self.assertLess(catalog.index('js/enquiry.js'),catalog.index('js/buyer.js'))
             self.assertNotIn('js/buyer.js',contact)
             self.assertNotRegex(contact.split('<main')[1].split('class="social-profiles"')[0].split('</main>')[0],r'<(?:form|input|textarea|select|a)\b')
             for item in index:
@@ -71,6 +74,7 @@ class BuyerTests(unittest.TestCase):
                 self.assertNotIn('wa.me/',html)
                 self.assertIn('data-contact-copy',html)
                 self.assertIn('js/buyer.js',html)
+                self.assertLess(html.index('js/enquiry.js'),html.index('js/buyer.js'))
         assets={p.relative_to(ROOT).as_posix() for folder in ['images','css','js'] for p in (ROOT/folder).rglob('*')}
         self.assertEqual(invalid_links(files,set(files)|assets),[])
 

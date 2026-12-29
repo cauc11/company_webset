@@ -36,7 +36,7 @@
 3. 一款产品点「整理询价单」，多款点「合并询价」。在弹窗里填写数量、用途、规格及目的地，点「复制询价清单」。
 4. 点「查看联系方式」，选择销售邮箱或 WhatsApp。打开自己的邮件或聊天应用，粘贴清单并附上图纸或照片，最后由客户点发送。
 
-浏览器在 `sessionStorage` 暂存的是所选产品编号。询价文字在弹窗中临时编辑，离开前应先复制。若还要复制邮箱或号码，**先把清单粘贴到邮件正文或记事本**，避免剪贴板被第二次复制覆盖。销售人员在对应渠道收件，后台没有订单列表、聊天收件箱或邮件发送服务。
+浏览器在当前标签页的 `sessionStorage` 暂存产品编号和清单正文，按部署目录、预览状态、语言与所选产品组合区分。清空选品或移除最后一项时删除该站点当前模式下的清单。客户从弹窗进入「查看联系方式」可再复制正文。若浏览器禁止暂存，离开前请先把正文粘贴到邮件或聊天中。网站不将询价内容写入网址或发送给销售人员，收发仍通过客户选择的渠道完成。
 
 <a name="workflow"></a>
 ## 2. 运行环境与数据流
@@ -184,7 +184,7 @@
 | 根目录三个 HTML 入口和 `products/` | 旧地址兼容与语言分流 | 保留旧入口，不手改生成的 HTML |
 | `js/content.js`、`js/seo-routes.js`、`js/catalog-*.js` | 发布快照、路由和三语选型索引 | 随发布更新，不单独手改 |
 | `js/site.js`、`js/localized.js` | 旧入口跳转、记住语言、预览参数和缺图处理 | 改语言逻辑时核对明确语言网址与根入口 |
-| `js/buyer.js`、`js/datasheet.js` | 筛选、对比、询价单、规格 PDF | 运行测试并在浏览器检查完整路径 |
+| `js/buyer.js`、`js/enquiry.js`、`js/datasheet.js` | 筛选、对比、询价暂存、联系页提示、规格 PDF | 运行 `node test_enquiry.cjs` 并在浏览器检查完整路径 |
 | `js/contact-actions.js`、`js/scroll-controls.js`、`js/meta-consent.js` | 复制联系方式、置顶置底、统计同意设置 | 注意手机和电脑行为 |
 | `js/image-upload.js`、`images/`、`css/site.css` | 上传处理、素材、访客页面样式 | 核对比例、响应式图片和三语长文本 |
 | [version_manager.py](version_manager.py)、[修改记录.md](修改记录.md) | 记录每次修改、提交本地版本和备份历史 | 见[版本管理说明](版本管理说明.md) |
@@ -254,7 +254,7 @@
 1. 双击 ZIP，第一层应直接看到 `index.html`、`catalog.html`、`contact.html`、`zh/`、`en/`、`ru/`、`images/`、`js/` 和 `css/` 等。不要在外面再套一层项目目录。
 2. 复核 `images/branding/ouke-logo-v1.png`、本次更换的图片、三语索引、`_headers` 和 `robots.txt`。设置正式网址后还应有 `sitemap.xml`。
 3. 包中不应出现 `.git/`、`admin.html`、`js/admin.js`、`server.py`、`data/draft.json` 或内部操作手册。导出会收集 `css/`、`js/` 和 `products/` 内的文件，避免把个人笔记或临时文件放在这些目录。
-4. 导出包带有 `content-backup.json` 和 `js/content.js`。它们可被访客下载，包含已发布数据中的隐藏文字。隐藏模块的专用图片不一定随包导出。**内容保密不能依赖隐藏开关。**
+4. 导出包带有 `content-backup.json` 和 `js/content.js`，两者可被访客下载。静态生成时会排除隐藏的首页模块和指南，只供隐藏内容使用的图片也会从 ZIP 中排除。其他可见产品或栏目仍引用的图片会保留。完整迁移请保留本地项目和图片，不要只依赖公开包。
 5. 如需留存证据，在 PowerShell 中使用下列示例核对校验值。将路径替换成刚确认的实际下载位置。
 
 ```powershell

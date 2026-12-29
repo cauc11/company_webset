@@ -95,6 +95,43 @@ def share_image(source):
     return source
 
 
+def image_size(source):
+    """Read the intrinsic size from a local upload header, without an imaging dependency."""
+    if not re.fullmatch(r'images/(?:[\w-]+/)*[\w-]+\.(?:png|webp|jpe?g)',source,re.I):
+        return None
+    try:
+        with (Path(__file__).parent/source).open('rb') as f:
+            header=f.read(30)
+            if len(header)<24: return None
+            if header.startswith(b'\x89PNG\r\n\x1a\n'):
+                return int.from_bytes(header[16:20],'big'),int.from_bytes(header[20:24],'big')
+            if header[8:12]==b'WEBP' and len(header)>=30:
+                kind=header[12:16]
+                if kind==b'VP8X':
+                    return 1+int.from_bytes(header[24:27],'little'),1+int.from_bytes(header[27:30],'little')
+                if kind==b'VP8 ':
+                    return int.from_bytes(header[26:28],'little')&16383,int.from_bytes(header[28:30],'little')&16383
+                if kind==b'VP8L':
+                    bits=int.from_bytes(header[21:25],'little')
+                    return 1+(bits&16383),1+((bits>>14)&16383)
+            if header.startswith(b'\xff\xd8'):
+                f.seek(2)
+                while f.read(1)==b'\xff':
+                    marker=f.read(1)
+                    while marker==b'\xff': marker=f.read(1)
+                    if marker in (b'',b'\xda',b'\xd9'): break
+                    length=int.from_bytes(f.read(2),'big')
+                    if length<2: break
+                    if marker[0] in (0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf):
+                        frame=f.read(5)
+                        if len(frame)==5:
+                            return int.from_bytes(frame[3:5],'big'),int.from_bytes(frame[1:3],'big')
+                        break
+                    f.seek(length-2,1)
+    except OSError:
+        return None
+
+
 def meta_options(site):
     token=site.get("metaDomainVerification","").strip()
     pixel=site.get("metaPixelId","").strip()
@@ -183,6 +220,7 @@ def buyer_index(data,lang,routes,translations):
     return 'window.OUKE_PRODUCTS = '+json.dumps(items,ensure_ascii=True,separators=(',',':'))+';\n'
 
 def build(data, translations, preview=False):
+    dimensions={}
     base=base_url(data['site'])
     verification,pixel,policy=meta_options(data['site'])
     show_needs=any(section['id']=='find-by-need' and section['visible'] and section['items']
@@ -223,7 +261,11 @@ def build(data, translations, preview=False):
                 sizes='(max-width: 800px) 100vw, 52vw' if hero else 'auto, '+sizes
                 responsive=f' srcset="{esc(candidates)}" sizes="{esc(sizes)}"'
             fallback=variants.get('800',src) if thumbnail_sizes else src
-            return f'<img src="{esc(relative(fallback))}" alt="{esc(alt)}"{loading}{responsive}>{label}'
+            if fallback not in dimensions:
+                dimensions[fallback]=image_size(fallback)
+            size=dimensions[fallback]
+            geometry=f' width="{size[0]}" height="{size[1]}"' if size and all(size) else ''
+            return f'<img src="{esc(relative(fallback))}" alt="{esc(alt)}"{geometry}{loading}{responsive}>{label}'
         def card(item,url=None,extra='',sizes=card_sizes(3),group_note='',catalog=False):
             raw=t(item.get('title',item.get('name',{})))
             name=esc(raw)
@@ -398,6 +440,7 @@ def build(data, translations, preview=False):
             directory=f'<div class="contact-directory">{contacts}</div>' if contacts else ("" if fb else f'<p>{w[11]}</p>')
             body=f'''<main class="wrap page contact"><div class="contact-sheet">
               <h1>{w[3]}</h1><p class="contact-brand">{esc(brand)}</p>
+              <aside class="enquiry-context" data-codes="{esc(json.dumps(list(products)))}" hidden><p></p></aside>
               {directory}<p class="contact-hint">{hint if contacts else ""}</p>{social}
               </div></main>'''
         current=' aria-current="page"'
@@ -407,10 +450,16 @@ def build(data, translations, preview=False):
         guide_nav=f'<a href="{href("guides")}">{guides.LABEL[lang]}</a>' if articles else ''
         header=f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{href()}"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></a><nav aria-label="{w[0]}"><a href="{href()}">{w[0]}</a><a href="{href("catalog")}">{w[1]}</a>{guide_nav}{factory_nav}<a href="{href()}#about">{w[2]}</a><a class="nav-contact" href="{href("contact")}">{w[3]}</a></nav><div class="languages">{language_links}</div></div></header>'
         footer=f'<footer><div class="wrap footer-grid"><div class="brand"><img class="brand-logo" src="{logo_path}" alt="OUKE" width="576" height="192"><span class="brand-name">{esc(brand)}</span></div><div class="footer-links"><a href="{href("catalog")}">{w[1]}</a>{guide_nav}<a href="{href("contact")}">{w[3]}</a>{fb}</div><p>© {date.today().year} {esc(brand)}</p></div></footer>'
-        if kind in ('guides','articles'):
-            home_meta={'title':title+' | OUKE METAL'}
-        page_title = home_meta.get('title') or (' '.join(title.split()) + ' | ' + brand)
+        subject=' '.join(title.split())
+        suffix=brand
+        if kind in ('guides','articles') or (brand=='Tianjin Ouke Metal Products Co., Ltd.' and len(subject+' | '+brand)>65):
+            suffix='OUKE METAL'
+        page_title=home_meta.get('title') or (subject if suffix=='OUKE METAL' and len(subject+' | '+suffix)>65 else subject+' | '+suffix)
         description = home_meta.get('description') or description
+        # Shorten only automatic search summaries, never the visible text, a unit or a sentence.
+        if kind in ('catalog','categories','products') and len(description)>160:
+            stops=[m.end() for m in re.finditer(r'[.!?。！？](?=\s|$)',description) if 48<=m.end()<=160]
+            if stops: description=description[:stops[-1]]
         head=f'<meta name="description" content="{esc(description[:300])}">'
         if base and not (legacy and kind=='catalog'):
             canonical=base+'/'+lang+'/'+pagefile(kind,key)
@@ -439,6 +488,8 @@ def build(data, translations, preview=False):
         if verification and destination=='index.html':
             head+=f'<meta name="facebook-domain-verification" content="{esc(verification)}">'
         script_names=['i18n.js','content.js','seo-routes.js','site.js','scroll-controls.js'] if legacy else ['localized.js','scroll-controls.js']
+        if not legacy and kind in ('catalog','categories','products','contact'):
+            script_names.append('enquiry.js')
         if not legacy and kind in ('catalog','categories','products'):
             script_names.extend([f'catalog-{lang}.js','buyer.js'])
             if kind=='products': script_names.append('datasheet.js')
@@ -476,11 +527,12 @@ def publish(root,data):
     guides.validate(data, publishing=True)
     translations=json.loads((root/'data/translations.json').read_text(encoding='utf-8'))
     output=build(data,translations)
+    output['js/content.js']='window.SITE_DATA = '+json.dumps(guides.public_data(data),ensure_ascii=False)+';'
     manifest=root/'data/seo-manifest.json'
     previous=json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else []
     for name,content in output.items():
         target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-        temp=target.with_suffix(target.suffix+'.tmp');temp.write_text(content,encoding='utf-8');temp.replace(target)
+        temp=target.with_suffix(target.suffix+'.tmp');temp.write_bytes(content.encode('utf-8'));temp.replace(target)
     # Only remove known generated pages within this project, never user media.
     for name in set(previous)-set(output):
         target=(root/name).resolve()
